@@ -510,6 +510,147 @@ details.igold>summary h3{color:var(--ink2)}
 .login{max-width:400px;margin:12vh auto;padding:30px}
 .login h1{font-size:30px;letter-spacing:.16em;font-weight:800}
 .loading{display:grid;place-items:center;min-height:50vh;color:var(--ink3);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700}
+/* ===================== 2026-11-30 split hub: VERUS look + sidebar ===================== */
+:root{
+  --bg:#0A1618; --bg-glow:#123b38; --panel:#12292C; --panel2:#163236; --field:#0b1a1c;
+  --ink:#F2F4F1; --ink2:#B9C6C4; --ink3:#7f8f8d;
+  --line:rgba(201,212,210,.10); --line2:rgba(201,212,210,.18);
+  --mint:#21D8B9; --mint2:#0F8479; --mintInk:#05221f; --mintSoft:rgba(33,216,185,.13);
+  --reach:#21D8B9; --trust:#7FA8FF; --sell:#F3B95F;
+}
+body{background:radial-gradient(1200px 700px at 85% -10%,#123b38 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0f2c2a 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.btn.primary{background:radial-gradient(120% 140% at 50% 0%,#0F8479 0%,#07504A 55%,#053432 100%);border-color:rgba(33,216,185,.35);box-shadow:none}
+.btn.primary:hover{box-shadow:0 0 22px rgba(33,216,185,.25)}
+.btn:hover{border-color:rgba(33,216,185,.45)}
+.card{background:linear-gradient(180deg,rgba(18,41,44,.85),rgba(15,33,36,.85));border-color:var(--line)}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.shell.side-home{grid-template-columns:1fr}
+.shell.side-home .sbar{display:none}
+.sbar{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px calc(16px + env(safe-area-inset-bottom,0px));border-right:1px solid var(--line);background:rgba(10,22,24,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:3px;z-index:20}
+.sb-head{display:flex;align-items:center;gap:10px;margin:0 6px 4px;cursor:pointer}
+.sb-head img.ph{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.sb-head img.logo{height:22px}
+.sb-head b{font-weight:800;font-size:16px;letter-spacing:-.02em;display:block;line-height:1.15}
+.sb-head small{font-size:11px;color:var(--ink3)}
+.sb-switch{font-size:11.5px;color:var(--ink3);margin:6px 8px 16px;display:flex;gap:10px;flex-wrap:wrap}
+.sb-switch button{border:0;background:none;color:var(--ink2);font-weight:600;cursor:pointer;padding:0;font-size:11.5px}
+.sb-switch button:hover{color:var(--mint)}
+.sb-nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:var(--ink2);font-weight:600;font-size:14px;border:0;background:none;cursor:pointer;text-align:left;width:100%}
+.sb-nav:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.sb-nav.on{background:linear-gradient(180deg,rgba(33,216,185,.16),rgba(33,216,185,.06));color:var(--ink);box-shadow:inset 0 0 0 1px rgba(33,216,185,.25)}
+.sb-nav i{font-style:normal;width:18px;text-align:center;opacity:.9;flex:none}
+.sb-nav .badge{margin-left:auto}
+.sb-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line)}
+.sb-foot .tiny{line-height:1.35}
+.mainw{min-width:0}
+.mainw main{max-width:1500px}
+#subtabs:empty{display:none}
+#subtabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1500px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+#subtabs button{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;cursor:pointer}
+#subtabs button.on{background:var(--mintSoft);color:var(--ink);border-color:rgba(33,216,185,.45)}
+header.top{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sbar{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none;gap:4px}
+  .sbar::-webkit-scrollbar{display:none}
+  .sb-head{margin:0 6px 0 0;flex:none}.sb-head b,.sb-head small{display:none}
+  .sb-switch{margin:0 6px;flex:none;flex-wrap:nowrap}
+  .sb-nav{width:auto;flex:none;padding:8px 11px;font-size:13px;white-space:nowrap}
+  .sb-foot{display:none}
+}
+/* home */
+.home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:40px 16px}
+.home h1{font-size:30px;color:var(--ink2);letter-spacing:-.02em}
+.home-panes{display:flex;gap:36px;flex-wrap:wrap;justify-content:center}
+.pane{width:400px;max-width:calc(100vw - 32px);height:430px;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;position:relative;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s;color:var(--ink);font:inherit}
+.pane:hover{transform:translateY(-4px);border-color:rgba(33,216,185,.45)}
+.pane::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,var(--glow),transparent 70%);pointer-events:none}
+.pane .ring{width:210px;height:210px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,rgba(255,255,255,.55),var(--glow),rgba(255,255,255,.08),rgba(255,255,255,.55));box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative}
+.pane .ring img.ph{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pane .ring .vp{width:100%;height:100%;border-radius:50%;background:radial-gradient(120% 120% at 50% 0%,#0F8479,#07504A 55%,#053432);display:grid;place-items:center}
+.pane .ring .vp img{width:100px}
+.pane h2{font-size:32px;position:relative}
+@media (max-width:560px){.pane{height:300px;gap:18px}.pane .ring{width:140px;height:140px}.pane .ring .vp img{width:66px}.pane h2{font-size:24px}}
+/* verus shared bits */
+.v-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.v-st{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;background:rgba(255,255,255,.07);color:var(--ink2)}
+.v-st.posted{background:rgba(33,216,185,.15);color:var(--mint)}
+.v-st.sched{background:rgba(127,168,255,.15);color:#a9c3ff}
+.v-st.appr{background:rgba(243,185,95,.16);color:var(--warn)}
+.v-st.chg{background:rgba(255,122,107,.16);color:var(--danger)}
+.v-dec{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.v-dec{display:inline-block;width:auto}.v-dec.v-p2{background:var(--mint);color:var(--mintInk)}.v-dec.v-hook{background:var(--warn);color:#2a1c05}.v-dec.v-drop{background:rgba(255,122,107,.2);color:var(--danger)}.v-dec.v-wait{background:rgba(255,255,255,.07);color:var(--ink3)}
+.v-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.v-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.v-day h4{color:var(--ink);letter-spacing:-.01em;text-transform:none;font-size:15px;margin:0 4px 8px;display:flex;justify-content:space-between}
+.v-day.today h4{color:var(--mint)}
+.v-slot{min-height:150px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.v-card{padding:11px 12px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;gap:7px;flex:1;border-left:3px solid var(--c,var(--line2));background:linear-gradient(180deg,rgba(18,41,44,.9),rgba(15,33,36,.9));border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:border-color .15s}
+.v-card:hover{border-top-color:rgba(33,216,185,.4);border-right-color:rgba(33,216,185,.4);border-bottom-color:rgba(33,216,185,.4)}
+.v-card .t{font-weight:800;font-size:14px;line-height:1.25;letter-spacing:-.01em}
+.v-card .foot{margin-top:auto;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.v-empty{flex:1;border:1px dashed var(--line2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:12px;cursor:pointer;background:none;padding:10px;text-align:center}
+.v-empty:hover{border-color:rgba(33,216,185,.45);color:var(--ink2)}
+@media (max-width:1100px){.v-week{grid-template-columns:repeat(2,minmax(0,1fr))}.v-slot{min-height:110px}}
+@media (max-width:560px){.v-week{grid-template-columns:1fr}}
+.v-grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.v-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.v-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.v-grid2,.v-grid3{grid-template-columns:1fr}}
+@media (max-width:560px){.v-grid4{grid-template-columns:1fr}}
+.v-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.v-row.sel{border-color:rgba(33,216,185,.4);background:rgba(33,216,185,.06)}
+.v-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.v-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--line2);color:var(--ink2);background:rgba(255,255,255,.03);cursor:pointer}
+.v-chip.on{background:var(--mintSoft);border-color:rgba(33,216,185,.45);color:var(--ink)}
+.v-chip small{color:var(--ink3);font-weight:600}
+.v-star{border:0;background:none;cursor:pointer;font-size:16px;color:var(--ink3);padding:2px 4px}
+.v-star.on{color:var(--mint)}
+.v-av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:10px;color:#05221f;flex:none}
+.v-steps{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.v-step{flex:1;min-width:110px;border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.v-step b{display:block;font-size:13px;margin-top:2px}
+.v-step small{color:var(--ink3);font-size:11px}
+.v-rule{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.03);font-size:13px;color:var(--ink2)}
+.v-rule .ed{margin-left:auto;display:flex;gap:2px;flex:none}
+.v-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.v-style{display:flex;flex-direction:column;gap:6px}
+.v-style .im{aspect-ratio:9/16;max-height:300px;border-radius:14px;overflow:hidden;background:#071513;border:1px solid var(--line2);position:relative;cursor:zoom-in}
+.v-style .im img{width:100%;height:100%;object-fit:cover;display:block}
+.v-style .nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px}
+.v-pick{margin-left:auto;border:0;background:none;cursor:pointer;font-weight:800;font-size:14px;color:var(--ink3)}
+.v-pick.star{color:var(--mint)}.v-pick.never{color:var(--danger)}
+.v-board{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.v-col{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:8px;min-height:300px}
+.v-col h4{color:var(--ink);text-transform:none;letter-spacing:-.01em;font-size:14px;margin:0 4px 4px;display:flex;gap:6px;align-items:baseline}
+.v-k{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(18,41,44,.95),rgba(15,33,36,.95));border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.v-k:hover{border-color:rgba(33,216,185,.4)}
+.v-k b{font-size:13.5px;line-height:1.25}
+.v-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.v-table th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700;text-align:left;padding:8px 8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.v-table td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.v-table tr.click{cursor:pointer}.v-table tr.click:hover td{background:rgba(255,255,255,.02)}
+.v-kpi .n{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.v-kpi .s{font-size:12px;color:var(--mint)}
+.v-bar{height:5px;border-radius:3px;display:inline-block;vertical-align:middle;margin-left:6px}
+.v-msgs{display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 290px);min-height:300px;overflow-y:auto;padding-right:4px}
+.v-msg{display:flex;gap:12px;align-items:flex-start}
+.v-msg .tx{color:var(--ink2);margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.v-msg .tx b.men{color:var(--mint)}
+.v-note{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.v-ts{border:1px solid rgba(33,216,185,.4);color:var(--mint);background:none;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;cursor:pointer;flex:none}
+.v-video{width:100%;max-height:560px;border-radius:18px;background:#000;display:block}
+.v-hidden{filter:blur(6px);user-select:none}
+.v-tg{width:38px;height:22px;border-radius:11px;position:relative;flex:none;border:0;cursor:pointer;background:rgba(255,255,255,.12)}
+.v-tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#B9C6C4;transition:left .15s}
+.v-tg.on{background:var(--mint)}.v-tg.on::after{left:19px;background:var(--mintInk)}
+.v-use{border:0;background:none;cursor:pointer;font-weight:800;font-size:13px;padding:4px 8px;border-radius:8px}
+.v-use.yes{color:var(--mint)}.v-use.asked{color:var(--warn)}.v-use.no{color:var(--danger)}
+.v-use:hover{background:rgba(255,255,255,.05)}
+del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
+@media (max-width:900px){.v-rulesgrid,.v-chatgrid{grid-template-columns:1fr!important}}
+.home{min-height:calc(100vh - 80px)}
 </style>
 </head>
 <body>
@@ -691,7 +832,7 @@ function compressImage(file, max, quality) {
 }
 
 // ---------- stores ----------
-const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube'];
+const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms'];
 
 const idb = {
   _db:null, mem:new Map(),
@@ -745,8 +886,8 @@ class FirebaseStore {
 // ---------- app state ----------
 let store = null;
 const S = {
-  settings:null, followers:[], weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
-  me:null, view: (h => ({review:'stats'})[h] || (h && h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1} ? h : 'calendar'))(location.hash.slice(1)), loaded:new Set(),
+  settings:null, followers:[], messages:[], vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
+  me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^v_[a-z]+$/.test(h)) ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
   cal:{ month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: todayISO() },
   idf:{ q:'', series:'', showScheduled:false, review:'all', who:(()=>{ try{ return localStorage.getItem('verus_idwho')||'all'; }catch{ return 'all'; } })() },
   ytwho:(()=>{ try{ return localStorage.getItem('verus_ytwho')||'all'; }catch{ return 'all'; } })(),
@@ -816,35 +957,7 @@ const SITES = {
 };
 const siteOf = v => Object.keys(SITES).find(k => SITES[k].views.some(x=>x[0]===v)) || 'hub';
 let lastHub = 'calendar', lastReview = 'weekly';
-function renderShell(){
-  const app = $('#app'), site = siteOf(S.view);
-  if (site==='hub') lastHub = S.view; if (site==='review') lastReview = S.view;
-  if (!$('#view')) app.innerHTML = `<header class="top" id="hdr"></header><main id="view"></main>`;
-  const due = S.posts.filter(statsDue).length;
-  const banner = '';
-  const brand = label => `<div class="brand"><div class="wm"><b>VERUS</b><i>PERFORMANCE</i></div><span class="div"></span><span class="lbl">${label}</span></div>`;
-  let bar, tabs;
-  if (site==='hub') {
-    bar = brand('CONTENT HUB');
-    tabs = HUB.map(([k,l]) => `<button data-act="nav" data-v="${k}" class="${S.view===k?'on':''}">${l}${k==='stats'&&due?`<span class="badge">${due}</span>`:''}</button>`).join('')
-      + `<span class="tab-gap"></span>`
-      + Object.entries(SITES).map(([k,x]) => `<button class="site-link" data-act="site" data-site="${k}">${x.title} <span aria-hidden="true">→</span></button>`).join('');
-  } else {
-    bar = `<button class="back" data-act="back" aria-label="Back to the Content Hub">←</button>${brand(SITES[site].title.toUpperCase())}`;
-    const vs = SITES[site].views;
-    tabs = vs.length > 1 ? vs.map(([k,l]) => `<button data-act="nav" data-v="${k}" class="${S.view===k?'on':''}">${l}</button>`).join('')
-      : `<button data-act="back" class="site-link">← Back to the Content Hub</button>`;
-  }
-  $('#hdr').className = 'top ' + (site==='hub' ? '' : 'sub-site');
-  $('#hdr').innerHTML = `${banner}<div class="bar">${bar}<div class="sp"></div><div id="userchip" class="userchip"></div></div><nav class="tabs" id="tabs">${tabs}</nav>`;
-  const uc = $('#userchip');
-  if (store.mode==='demo') {
-    const names = S.settings.members.map(m=>m.name).filter(Boolean);
-    uc.innerHTML = `<span class="avatar">${esc(initials(S.me.name))}</span><select data-chg="demoUser" aria-label="Who's using the hub" style="width:auto;min-height:30px;padding:3px 8px">${names.map(n=>`<option ${n===S.me.name?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
-  } else {
-    uc.innerHTML = `<span class="avatar">${esc(initials(S.me.name))}</span><span>${esc(S.me.name)}</span>`;
-  }
-}
+// renderShell is defined in the split-hub block below
 function renderView(){
   const v = $('#view'); if (!v) return;
   const fn = VIEWS[S.view] || VIEWS.calendar;
@@ -2057,7 +2170,768 @@ function viewSettings(){
   </div>`;
 }
 
+// =====================================================================
+// SPLIT HUB (2026-11-30): home page, sidebar, VERUS Performance side, shared chat
+// VERUS data lives in its own collections (v*), Daniel's data is untouched.
+// =====================================================================
+const VSTAGE = {reach:{n:'Reach',c:'#21D8B9'}, trust:{n:'Trust',c:'#7FA8FF'}, sell:{n:'Sell',c:'#F3B95F'}};
+const VSTATUS = ['Idea','Scripting','Script approval','To film','Making','For approval','Changes asked','Scheduled','Posted'];
+const VST_CLS = {'Posted':'posted','Scheduled':'sched','Script approval':'appr','For approval':'appr','Changes asked':'chg'};
+const VAPPR = ['Script approval','For approval','Changes asked'];
+const VPLAT = [['ig','Instagram'],['tt','TikTok'],['fb','Facebook'],['yt','YouTube']];
+const VMET = [['views','Views'],['reach','Reach'],['likes','Likes'],['comments','Comments'],['shares','Shares'],['saves','Saves'],['follows','Follows']];
+const VDAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const VTEMPLATE = {'Mon-AM':6,'Mon-PM':1,'Tue-AM':4,'Tue-PM':9,'Wed-AM':2,'Wed-PM':7,'Thu-AM':5,'Thu-PM':3,'Fri-AM':10,'Fri-PM':1,'Sat-AM':2,'Sat-PM':7,'Sun-AM':3,'Sun-PM':11};
+const VDEF = () => ({approvers:['Daniel','Gemma'], lines:{p2:5, drop:2}, callHours:24, paperDue:'Monday 10:00', dropDue:'Monday 10:00', approveBy:'Sunday 20:00', template:{...VTEMPLATE}, lastSync:''});
+const vset = () => { const v = S.settings?.verus || {}; return {...VDEF(), ...v, lines:{...VDEF().lines, ...(v.lines||{})}, template:{...VTEMPLATE, ...(v.template||{})}}; };
+const AVC = {Milo:'#21D8B9', Daniel:'#7FA8FF', Gemma:'#F3B95F'};
+const vav = (n, s=22) => `<span class="v-av" title="${esc(n)}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${AVC[n]||'#B9C6C4'}">${esc(initials(n))}</span>`;
+const isApprover = () => vset().approvers.includes(S.me?.name);
+
+const VTOPIC_SEED = [
+  {n:1, name:'What would happen if…', stage:'reach', freq:'1–2 a week', look:'Fully animated', voices:true,
+   aimFunnel:'Reach and engagement. Judged on shares and saves.', aimBiz:'Insightful, interesting performance information that makes new athletes follow VERUS.',
+   rules:['Snappy and quick','Answers one question clearly per video','No source needed on screen','Timed appropriately','Ends on the real full-colour logo'],
+   sendIn:'The key numbers and information: what happens in the body, in order.',
+   steps:[['Idea','Milo'],['Numbers & info','Daniel / Gemma'],['Script','Milo'],['Script approval','Daniel / Gemma'],['Animation','Milo'],['Animation approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:2, name:'Challenges & debates', stage:'reach', freq:'2 a week (1 game + 1 debate)', look:'Riverside call, both faces on screen',
+   aimFunnel:'Reach: shares, comments and follows.', aimBiz:'Shows the coaches as sharp, fun and human.',
+   rules:['Filmed on Riverside, both faces on screen the whole time','Daniel and Gemma don\'t see the question until the call','Little time to prepare, no discussing with each other','Explain every decision made, if they can','Photos, text and numbers added by Milo or AI'],
+   sendIn:'Nothing: the question is a surprise.',
+   steps:[['Question','Milo (hidden)'],['Riverside call','Daniel & Gemma'],['Edit + graphics','Milo / AI'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:3, name:'Explanation & exploration', stage:'trust', freq:'2–3 a week', look:'Talking head, animation, motion graphics or a mix',
+   aimFunnel:'Trust: saves and follows.', aimBiz:'Education and credibility, and gets the coaches\' stories out.',
+   rules:['Tied to a motivation and an action','Any format: talking head, animation, motion graphics or a mix','Education first, stories welcome','One clear takeaway'],
+   sendIn:'A rundown of what you want to say (a voice note is fine).',
+   steps:[['Agree the idea','Together'],['Rundown','Daniel / Gemma'],['Script','Milo'],['Script approval','Daniel / Gemma'],['Film / animate','Milo'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:4, name:'Demonstrations', stage:'trust', freq:'1 a week', look:'Visuals explain the concept',
+   aimFunnel:'Trust: saves.', aimBiz:'Proves VERUS knows the science.',
+   rules:['Explain one concept clearly through visuals','More numbers and evidence based','Any format, the visuals do the work'],
+   sendIn:'The numbers and evidence for the visual.',
+   steps:[['Agree the idea','Together'],['Numbers & evidence','Daniel / Gemma'],['Script','Milo'],['Script approval','Daniel / Gemma'],['Make','Milo'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:5, name:'Research', stage:'trust', freq:'1 a week', look:'Animation or to camera with motion graphics',
+   aimFunnel:'Trust: saves and shares to teammates.', aimBiz:'Positions VERUS as evidence-led.',
+   rules:['One paper a week','Engaging and credible, never just reading it out','Every number checked before it goes on screen'],
+   sendIn:'This week\'s paper (PDF or link) and why it matters to clients.',
+   steps:[['Paper in','Daniel / Gemma'],['Analysis + fact sheet','Milo'],['Script','Milo'],['Script approval','Daniel / Gemma'],['Make','Milo'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:6, name:'Numbers', stage:'reach', freq:'When we have them', look:'Mainly carousels', voices:false,
+   aimFunnel:'Reach: shares and saves.', aimBiz:'Striking, accurate stats people pass on.',
+   rules:['Mainly carousels','Every number must be accurate and checked','Keep the source on file'],
+   sendIn:'Any stat, any time, with its source.',
+   steps:[['Number sent in','Anyone'],['Carousel','Milo'],['Check','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:7, name:'Podcast clips', stage:'trust', freq:'1 a week', look:'Clip or carousel',
+   aimFunnel:'Trust: episode listens and watches.', aimBiz:'Grows the podcast audience.',
+   rules:['A clip or a carousel','Always built to send people to the full episode','Option: an animation of a topic from the episode'],
+   sendIn:'Timestamps you liked from the episode (optional).',
+   steps:[['Episode out','Daniel'],['Pick moments','Milo'],['Clip or carousel','Milo'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:8, name:'Team insights', stage:'trust', freq:'Every 2–3 weeks', look:'Video or carousel',
+   aimFunnel:'Trust: comments and DMs.', aimBiz:'People learn who we are and feel comfortable reaching out.',
+   rules:['General questions, memories, likes and dislikes','No script needed','Video or carousel'],
+   sendIn:'Answers to this week\'s question.',
+   steps:[['Question','Milo'],['Answers','Team'],['Video or carousel','Milo'],['Scheduled','Milo']]},
+  {n:9, name:'Explainers', stage:'sell', freq:'1 a week', look:'Screen recording with a face circle, bottom corner',
+   aimFunnel:'Sell: link clicks and GAMEPLAN comments.', aimBiz:'Shows how simple and effective the service is, so people join.',
+   rules:['Face in a circle, bottom corner, over the screen','Show something a client gets in the service','Rough bullets, no strict script','Show simplicity and effectiveness'],
+   sendIn:'Rough bullets of what to talk about, plus the screen recording.',
+   steps:[['Topic','Together'],['Bullets','Daniel / Gemma'],['Screen + face recording','Daniel / Gemma'],['Edit','Milo'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+  {n:10, name:'Wins', stage:'sell', freq:'1 a week', look:'Carousel',
+   aimFunnel:'Sell: social proof.', aimBiz:'Members see people like them getting results.',
+   rules:['Members and staff','Approval every week','Can be whatever they said'],
+   sendIn:'This week\'s wins and the person\'s OK to share.',
+   steps:[['Wins in (Monday drop)','Daniel / Gemma'],['Permission','Each person'],['Carousel','Milo'],['Scheduled','Milo']]},
+  {n:11, name:'Testimonials', stage:'sell', freq:'Every 3 weeks or more', look:'Scripted, to camera',
+   aimFunnel:'Sell: applications.', aimBiz:'Proof that turns followers into clients.',
+   rules:['Scripted and precise','Centred and detailed','Only uses the client has said yes to'],
+   sendIn:'The rough script and the client\'s permission.',
+   steps:[['Rough script','Daniel / Gemma'],['Refined script','Milo'],['Script approval','Daniel / Gemma'],['Film','Daniel / Gemma'],['Approval','Daniel / Gemma'],['Scheduled','Milo']]},
+];
+
+const VIDEA_SEED = {"1": ["…you never ate breakfast before a morning game?", "…you stopped eating meat for a whole season?", "…you drank no water during a 90-minute match?", "…you slept 5 hours a night the week before a final?", "…you had three coffees before kick-off?", "…you skipped the meal after training?", "…you trained fasted every morning for a month?", "…you only drank sports drinks all day?", "…you ate nothing between games at a three-game tournament?", "…you swapped dinner for a protein shake every night?", "…you went out drinking the night after a match?", "…your teenager skipped lunch every school day before training?", "…you cut out carbs the week before a marathon?", "…you only ate protein for a week?"], "2": ["Blind ranking: pre-match snacks", "Draft your match-day plate on a €10 budget", "Fast Money: 5 nutrition questions in 20 seconds", "This or that: pasta or rice the night before", "Debate: half-time oranges, useful or just tradition?", "Debate: should kids have sports drinks at training?", "Guess the sugar: line up 5 drinks", "Blind taste: own-brand vs branded protein bar", "Rank the breakfasts for a 10am game", "Agree or disagree: rest days don't need carbs", "Daniel vs Gemma: who packs the better gear-bag lunch", "You decide: 1 hour to kick-off, only a petrol station. A or B?", "You decide: the team bus stops at a chipper. What do you order?", "Guess the price per 30g of protein"], "3": ["What is carb loading, and who actually needs it?", "What is glycogen? Your fuel tank, explained", "Why eat at least 2 hours before a game", "The recovery window: real or myth?", "Electrolytes: what they do and when you need them", "Dehydration: what 2% does to your performance", "Muscle protein synthesis in plain English", "RED-S: what every parent should know", "Caffeine timing: when it actually helps", "Fibre before a game: friend or foe?", "GI: fast and slow carbs, explained", "Creatine: what it is and isn't", "'Clean eating': why the term causes problems", "Periodised nutrition: eat for the work you're doing", "BCAAs: worth it or not?", "Self-talk: what you say to yourself after a miss", "Choking: why thinking about technique makes you miss", "The 10-second reset after a mistake", "Nerves vs excitement: say 'I'm excited'", "What you say in the car home after a game (for parents)", "Confidence comes from evidence, not hype"], "4": ["What 30g of protein looks like in 6 foods", "Sugar cubes in 6 sports and energy drinks", "How much sweat you lose in a session", "Your carb tank as a phone battery", "Training-day plate vs rest-day plate", "Caffeine: coffee vs energy drink vs pre-workout", "A €5 recovery meal from the supermarket", "Salt in a ready meal vs homemade", "What a heavy meal does 2 hours before a game", "Hydration check: the colour chart"], "5": ["Vitamin D in an Irish winter", "Protein before sleep", "Caffeine timing before training", "Carb mouth rinse", "Beetroot juice and endurance", "Creatine beyond the gym", "Fuelling and the menstrual cycle (Gemma)", "Low energy availability in young athletes", "Tart cherry and recovery", "Hydration in cold weather"], "6": ["Energy scores: week 1 vs week 8 (Weekly Pause)", "Average sleep across clients this week", "How many hit their hydration target", "The most common struggle this week", "Habit of the week: what most people stuck to", "How many youth athletes under-eat at breakfast (intake forms)"], "7": ["Clip: the strongest opinion in the episode", "Clip: the best story or practical tip", "Carousel: 5 lines from the episode", "Guest's 'one thing they'd change'", "Animated: one topic from the episode explained"], "8": ["Top 5 Irish athletes", "Favourite sports films", "The best match I've ever been at", "My own match-day routine", "What's in my fridge", "Food I can't stand", "The athlete who changed how I coach", "Why I became a performance nutritionist"], "9": ["Your first week in the 90-Day Programme", "The Weekly Pause: what the check-in looks like", "Inside a monthly live workshop", "How to apply in 2 minutes, and what we ask", "Who the 90-Day Programme is for, and who it isn't", "Learn, Apply, Reflect: how a week works", "Performance Recipe Playbook flick-through", "Marathon Nutrition Playbook: the 3 phases", "Nutrition for Youth Athletes: what parents get"], "10": ["A personal best", "A first marathon finished", "More energy through the work day", "A young athlete selected for a squad", "Back from injury, fuelled right", "A habit finally stuck"], "11": ["Their testimonial as a quote post"]};
+
+const vTopics = () => [...S.vtopics].sort((a,b)=>(+a.n)-(+b.n));
+const vTopic = n => S.vtopics.find(t=>+t.n===+n) || {n, name: +n ? 'Topic '+n : 'Pick a topic', stage:'reach', rules:[], steps:[], styles:[]};
+const vStage = n => VSTAGE[vTopic(n).stage] || VSTAGE.reach;
+const vTopicOpts = (sel, extra='') => extra + vTopics().map(t=>`<option value="${t.n}" ${+t.n===+sel?'selected':''}>${t.n}. ${esc(t.name)}</option>`).join('');
+const vTopicChip = n => `<span class="chip"><span class="v-dot" style="background:${vStage(n).c}"></span>${esc(vTopic(n).name)}</span>`;
+
+let vSeeding = false;
+async function maybeSeedVerus(){
+  if (vSeeding || !store || !S.settings || !S.loaded.has('vtopics')) return;
+  const needT = !S.vtopics.length && !S.settings.verus?.topicsSeeded;
+  const needS = !S.settings.verus || !S.settings.members.some(m=>m.name==='Gemma');
+  const needI = S.loaded.has('videas') && !S.settings.verus?.ideasSeeded;
+  if (!needT && !needS && !needI) return;
+  vSeeding = true;
+  try {
+    if (needT) for (const t of VTOPIC_SEED) await store.add('vtopics', {...t, voices: !!t.voices, styles:[], createdAt: Date.now()});
+    if (needI) { const have = new Set(S.videas.map(i=>i.title.toLowerCase())); let k = 0;
+      for (const [n, list] of Object.entries(VIDEA_SEED)) for (const title of list) { if (have.has(title.toLowerCase())) continue;
+        await store.add('videas', {title, topic:+n, format: (+n===6||+n===10)?'carousel':'reel', notes:'', favs:[], createdBy:'Idea bank', createdAt: Date.now() - (k++)*1000}); } }
+    await saveSettings(s => { s.verus = {...VDEF(), ...(s.verus||{}), topicsSeeded:true, ideasSeeded: s.verus?.ideasSeeded || needI || S.loaded.has('videas')}; if (!s.members.some(m=>m.name==='Gemma')) s.members.push({email:'', name:'Gemma'}); });
+  } finally { vSeeding = false; }
+}
+
+// ---------- shell ----------
+const sideOf = v => v==='home' ? 'home' : String(v).startsWith('v_') ? 'verus' : 'daniel';
+const DNAV = [['calendar','▦','Calendar'],['ideas','✦','Ideas'],['filming','🎥','Filming days'],['youtube','▶','YouTube'],['word','✉','Weekly Word'],['stats','▲','Stats'],['library','▤','Library'],['weekly','◷','Review'],['chat','💬','Chat'],['settings','⚙','Settings']];
+const VNAV = [['v_calendar','▦','Calendar'],['v_ideas','✦','Ideas'],['v_send','⇪','Send in'],['v_research','❒','Research'],['v_approval','◷','For approval'],['v_rules','☰','Rules & styles'],['v_stats','▲','Stats'],['v_film','🎥','Filming days'],['v_chat','💬','Chat'],['v_settings','⚙','Settings']];
+const SUBS = { weekly:[['weekly','Weekly'],['plan','Plan'],['reflections','Reflections']], v_send:[['v_send','Send in'],['v_drop','Monday drop'],['v_perms','Permissions']], v_research:[['v_research','Papers'],['v_flow','Paper → video']], v_rules:[['v_rules','Rules & styles'],['v_history','Edit history']] };
+const groupOf = v => Object.keys(SUBS).find(k => SUBS[k].some(x=>x[0]===v)) || v;
+function vMyApprovals(){
+  const me = S.me?.name;
+  if (isApprover()) return S.vposts.filter(p=>['Script approval','For approval'].includes(p.status) && (p.approvals||{})[me]!=='ok').length;
+  return S.vposts.filter(p=>p.status==='Changes asked').length;
+}
+function vSendWaiting(){
+  if (!isApprover()) return 0;
+  const wk = iso(mondayOf(new Date())); let n = 0;
+  if (!S.vdrops.some(d=>d.week===wk && d.by===S.me.name)) n++;
+  if (!S.vresearch.some(r=>r.week===wk)) n++;
+  return n;
+}
+function renderShell(){
+  const app = $('#app');
+  if (!$('#view')) app.innerHTML = `<div class="shell" id="shell"><aside class="sbar" id="sbar"></aside><div class="mainw"><div id="subtabs"></div><main id="view"></main></div></div>`;
+  const side = sideOf(S.view);
+  $('#shell').className = 'shell side-' + side;
+  if (side==='home') { $('#sbar').innerHTML = ''; $('#subtabs').innerHTML = ''; return; }
+  const nav = side==='verus' ? VNAV : DNAV, g = groupOf(S.view);
+  const due = S.posts.filter(statsDue).length;
+  const badge = k => { const n = k==='stats' ? due : k==='v_approval' ? vMyApprovals() : k==='v_send' ? vSendWaiting() : 0; return n ? `<span class="badge">${n}</span>` : ''; };
+  const head = side==='verus'
+    ? `<div class="sb-head" data-act="nav" data-v="home" title="Home"><img class="logo" src="verus-logo.svg" alt="VERUS Performance"></div>`
+    : `<div class="sb-head" data-act="nav" data-v="home" title="Home"><img class="ph" src="daniel.jpg" alt="" onerror="this.style.display='none'"><div><b>Daniel Davey</b><small>Content Hub</small></div></div>`;
+  const sw = `<div class="sb-switch"><button data-act="nav" data-v="${side==='verus'?'calendar':'v_calendar'}">⇄ ${side==='verus'?'Daniel Davey':'VERUS Performance'}</button><button data-act="nav" data-v="home">⌂ Home</button></div>`;
+  const items = nav.map(([k,i,l]) => `<button class="sb-nav ${g===k||S.view===k?'on':''}" data-act="nav" data-v="${k}"><i aria-hidden="true">${i}</i>${l}${badge(k)}</button>`).join('');
+  const me = S.me?.name || '';
+  const who = store?.mode==='demo'
+    ? `<select data-chg="demoUser" aria-label="Who's using the hub" style="width:auto;min-height:28px;padding:2px 6px;font-size:12px">${(S.settings?.members||[]).map(m=>m.name).filter(Boolean).map(n=>`<option ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select>`
+    : `<b>${esc(me)}</b>`;
+  const ls = side==='verus' ? vset().lastSync : S.settings?.lastSync; const sync = ls ? `Stats synced ${esc(ls)}` : 'Stats sync: not run yet';
+  $('#sbar').innerHTML = head + sw + items + `<div class="sb-foot">${vav(me||'?',30)}<div>${who}<div class="tiny">${sync}</div></div></div>`;
+  const sub = SUBS[g];
+  $('#subtabs').innerHTML = sub ? sub.map(([k,l]) => `<button class="${S.view===k?'on':''}" data-act="nav" data-v="${k}">${l}</button>`).join('') : '';
+}
+
+// ---------- home ----------
+function viewHome(){
+  return `<div class="home"><h1>Content Hub</h1><div class="home-panes">
+    <button class="pane" style="--glow:rgba(127,168,255,.35)" data-act="nav" data-v="calendar"><div class="ring"><img class="ph" src="daniel.jpg" alt=""></div><h2>Daniel Davey</h2></button>
+    <button class="pane" style="--glow:rgba(33,216,185,.4)" data-act="nav" data-v="v_calendar"><div class="ring"><div class="vp"><img src="vp.svg" alt=""></div></div><h2>VERUS Performance</h2></button>
+  </div></div>`;
+}
+
+// ---------- stats + calls ----------
+function vTotals(p){
+  const t = {}; VMET.forEach(([m])=>t[m]=0); let any = false;
+  for (const [pl] of VPLAT) { const s = p.stats?.[pl]; if (!s) continue; VMET.forEach(([m])=>{ if (s[m]!=null && s[m]!=='') { t[m] += +s[m]; any = true; } }); }
+  return any ? t : null;
+}
+function vRate(p, m){ const t = vTotals(p); if (!t) return null; const base = t.reach || t.views; return base ? t[m]/base*1000 : null; }
+function vHoursSince(p){ if (!p.date) return null; const d = parseISO(p.date); d.setHours(p.slot==='PM'?18:12, 0); return (Date.now()-d)/36e5; }
+function vCall(p){
+  if (p.status!=='Posted') return '';
+  if (p.callOverride) return p.callOverride;
+  const h = vHoursSince(p); if (h!=null && h < vset().callHours) return 'wait';
+  const r = vRate(p,'shares'); if (r==null) return 'wait';
+  const L = vset().lines; return r>=L.p2 ? 'p2' : r>=L.drop ? 'hook' : 'drop';
+}
+const VDEC = {p2:'Part 2', hook:'New hook', drop:'Drop', wait:'Waiting'};
+const vDec = c => c ? `<span class="v-dec v-${c}">${VDEC[c]}</span>` : '';
+const vSt = s => `<span class="v-st ${VST_CLS[s]||''}">${esc(s||'Idea')}</span>`;
+const f1 = n => n==null ? '—' : n.toFixed(1);
+const vHideFor = p => p.hidden && isApprover() && ['Idea','Scripting','To film'].includes(p.status);
+
+// ---------- calendar ----------
+function vCard(p){
+  const st = vStage(p.topic), t = vTotals(p), r = vRate(p,'shares'), hide = vHideFor(p);
+  return `<div class="v-card" style="--c:${st.c}" data-vact="openPost" data-id="${p.id}">
+    <span class="tiny" style="color:var(--ink2)">${p.slot||'AM'} · ${esc(vTopic(p.topic).name)}</span>
+    <span class="t ${hide?'v-hidden':''}">${esc(hide ? 'Hidden until the call' : (p.title||'Pick an idea'))}</span>
+    <div class="foot">${vSt(p.status)}${p.format==='carousel'?'<span class="chip">Carousel</span>':''}${p.crossFrom?'<span class="chip">from Daniel</span>':''}${t?`<span class="tiny">${fmtNum(t.views)} · ${f1(r)}/1k</span>`:''}${vDec(vCall(p))}</div></div>`;
+}
+function viewVCalendar(){
+  const mon = parseISO(S.vwk), days = [...Array(7)].map((_,i)=>iso(addDays(mon,i))), t = todayISO();
+  const wk = S.vposts.filter(p=>days.includes(p.date));
+  const cnt = {}; wk.forEach(p => { const k = vTopic(p.topic).stage; cnt[k] = (cnt[k]||0)+1; });
+  const tpl = vset().template, end = addDays(mon,6);
+  const label = `${mon.getDate()} ${mon.toLocaleDateString('en-IE',{month:'short'})} – ${end.getDate()} ${end.toLocaleDateString('en-IE',{month:'short',year:'numeric'})}`;
+  const col = (ds,i) => `<div class="v-day ${ds===t?'today':''}"><h4><span>${VDAYS[i]} ${parseISO(ds).getDate()}</span><span class="tiny">${ds===t?'today':''}</span></h4>${['AM','PM'].map(sl => {
+      const ps = S.vposts.filter(p=>p.date===ds && (p.slot||'AM')===sl); const tn = tpl[`${VDAYS[i]}-${sl}`];
+      return `<div class="v-slot">${ps.length ? ps.map(vCard).join('') : `<button class="v-empty" data-vact="newPost" data-date="${ds}" data-slot="${sl}" data-topic="${tn||''}"><b>＋ ${sl}</b>${tn?`<span>${esc(vTopic(tn).name)}</span>`:''}</button>`}</div>`; }).join('')}</div>`;
+  const toFilm = wk.filter(p=>p.status==='To film').length;
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Week of ${label}</div><h2>This week's ${wk.length}</h2></div>
+    ${Object.entries(VSTAGE).map(([k,s])=>`<span class="chip"><span class="v-dot" style="background:${s.c}"></span>${s.n} ${cnt[k]||0}</span>`).join('')}
+    <button class="btn sm" data-vact="wk" data-d="-7" aria-label="Previous week">‹</button><button class="btn sm" data-vact="wk" data-d="0">This week</button><button class="btn sm" data-vact="wk" data-d="7" aria-label="Next week">›</button>
+    <button class="btn sm" data-vact="fromDaniel">＋ From Daniel's side</button><button class="btn primary" data-vact="fillWeek">Fill empty slots from ideas</button></div>
+    <div class="v-week">${days.map(col).join('')}</div>
+    <div class="card pad row" style="margin-top:6px;gap:16px"><span class="v-label">Decision lines</span><span>${vDec('p2')} ${vset().lines.p2}+ shares per 1k reach</span><span>${vDec('hook')} ${vset().lines.drop}–${vset().lines.p2}</span><span>${vDec('drop')} under ${vset().lines.drop}</span><span class="tiny">called ${vset().callHours}h after posting</span>
+    <span style="margin-left:auto">${toFilm?`<button class="btn sm" data-act="nav" data-v="v_film">🎥 ${toFilm} to film this week</button>`:''}</span></div>`;
+}
+function vStatsInputs(d){
+  return `<div style="overflow-x:auto"><table class="v-table"><tr><th></th>${VMET.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${VPLAT.map(([pl,n])=>`<tr><td><b>${n}</b></td>${VMET.map(([m])=>`<td><input type="number" min="0" id="vs-${pl}-${m}" value="${d.stats?.[pl]?.[m] ?? ''}" style="min-width:72px;min-height:32px;padding:4px 8px"></td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+function vReadStats(m){
+  const st = {};
+  VPLAT.forEach(([pl]) => { const o = {}; VMET.forEach(([k]) => { const v = num($(`#vs-${pl}-${k}`,m).value); if (v!=null) o[k] = v; }); if (Object.keys(o).length) st[pl] = o; });
+  return st;
+}
+function openVPost(p={}){
+  const isNew = !p.id; const d = {topic:1, slot:'AM', status:'Idea', format:'reel', voice:'', ...p};
+  if (isNew && +d.topic===2 && d.hidden==null) d.hidden = true;
+  const m = openModal(`<div class="mh"><h3>${isNew?'New VERUS post':'Edit post'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb">
+      <div class="field"><label class="f" for="vp-title">Title</label><input id="vp-title" value="${esc(d.title||'')}" placeholder="e.g. What happens if you skip breakfast before a game?"></div>
+      <div class="grid2"><div class="field"><label class="f" for="vp-topic">Topic</label><select id="vp-topic">${vTopicOpts(d.topic, `<option value="0" ${!+d.topic?'selected':''}>— Pick a topic —</option>`)}</select></div>
+        <div class="field"><label class="f" for="vp-status">Status</label><select id="vp-status">${VSTATUS.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div class="grid3"><div class="field"><label class="f" for="vp-date">Date</label><input id="vp-date" type="date" value="${esc(d.date||'')}"></div>
+        <div class="field"><label class="f" for="vp-slot">Slot</label><select id="vp-slot"><option ${d.slot!=='PM'?'selected':''}>AM</option><option ${d.slot==='PM'?'selected':''}>PM</option></select></div>
+        <div class="field"><label class="f" for="vp-format">Format</label><select id="vp-format"><option value="reel" ${d.format!=='carousel'?'selected':''}>Reel</option><option value="carousel" ${d.format==='carousel'?'selected':''}>Carousel</option></select></div></div>
+      <div class="grid2"><div class="field"><label class="f" for="vp-voice">Voice</label><select id="vp-voice">${['','Milo','Daniel','Gemma','AI voice','Faces on camera'].map(v=>`<option value="${v}" ${v===(d.voice||'')?'selected':''}>${v||'—'}</option>`).join('')}</select></div>
+        <div class="field"><label class="f" for="vp-link">Video or file link</label><input id="vp-link" type="url" value="${esc(d.videoLink||'')}" placeholder="Drive, Frame.io or .mp4 link"></div></div>
+      <div class="field"><label class="f" for="vp-script">Script</label><textarea id="vp-script" rows="6" placeholder="Script, rundown or bullets">${esc(d.script||'')}</textarea></div>
+      <div class="field"><label class="f" for="vp-notes">Notes</label><textarea id="vp-notes" rows="3">${esc(d.notes||'')}</textarea></div>
+      <label class="row" style="gap:8px;margin-bottom:14px;flex-wrap:nowrap"><input type="checkbox" id="vp-hidden" ${d.hidden?'checked':''}> <span>Hide the title from Daniel and Gemma until it's filmed (challenges)</span></label>
+      <details class="sec sub"><summary class="sec-h"><b>Stats</b>&nbsp;<span class="tiny">filled in by the 6-hour sync, or type them in</span><span class="chev" aria-hidden="true"></span></summary><div class="sec-b">${vStatsInputs(d)}</div></details>
+      ${d.crossFrom?`<p class="tiny">Copied from Daniel's side.</p>`:''}${Object.keys(d.links||{}).length?`<p class="tiny">Posted: ${Object.entries(d.links).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k.toUpperCase())} ↗</a>`).join(' · ')}${d.statsAt?' · stats '+esc(new Date(d.statsAt).toLocaleString('en-IE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</p>`:''}
+      <div id="vp-err" class="err-msg"></div>
+    </div>
+    <div class="mf">${isNew?'':`<button class="btn danger" id="vp-del">Delete</button>`}<div class="sp"></div>
+      <button class="btn" id="vp-sendS">Send script for approval</button><button class="btn" id="vp-sendV">Send video for approval</button><button class="btn primary" id="vp-save">Save</button></div>`);
+  $('#vp-topic',m).onchange = e => { if (isNew) $('#vp-hidden',m).checked = +e.target.value===2; };
+  const collect = () => ({title: $('#vp-title',m).value.trim(), topic: +$('#vp-topic',m).value, status: $('#vp-status',m).value, date: $('#vp-date',m).value, slot: $('#vp-slot',m).value,
+    format: $('#vp-format',m).value, voice: $('#vp-voice',m).value, videoLink: $('#vp-link',m).value.trim(), script: $('#vp-script',m).value, notes: $('#vp-notes',m).value,
+    hidden: $('#vp-hidden',m).checked, stats: vReadStats(m)});
+  const save = async (extra={}) => {
+    const data = {...collect(), ...extra};
+    if (!data.title) { $('#vp-err',m).textContent = 'Give it a title first.'; return; }
+    if (data.status==='Posted' && !d.postedAt) data.postedAt = Date.now();
+    if (isNew) { data.createdAt = Date.now(); data.createdBy = S.me.name; data.version = data.version || 1; if (d.ideaId) data.ideaId = d.ideaId; if (d.crossFrom) data.crossFrom = d.crossFrom; if (d.researchId) data.researchId = d.researchId;
+      const id = await store.add('vposts', data); if (d.ideaId) await store.update('videas', d.ideaId, {postId:id}); if (d.researchId) await store.update('vresearch', d.researchId, {postId:id}); }
+    else await store.update('vposts', d.id, data);
+    closeModal(true); toast(extra.status ? `Sent for approval · Daniel and Gemma will see it in For approval` : 'Saved');
+  };
+  const nextVer = () => isNew ? 1 : (d.status==='Changes asked' ? (d.version||1)+1 : (d.version||1));
+  $('#vp-save',m).onclick = () => save();
+  $('#vp-sendS',m).onclick = () => save({status:'Script approval', approvals:{}, version: nextVer(), sentAt: Date.now()});
+  $('#vp-sendV',m).onclick = () => save({status:'For approval', approvals:{}, version: nextVer(), sentAt: Date.now()});
+  const del = $('#vp-del',m); if (del) del.onclick = async () => { if (!await askConfirm('Delete this post?')) return; await store.remove('vposts', d.id); if (d.ideaId) await store.update('videas', d.ideaId, {postId:''}); closeModal(true); toast('Deleted'); };
+  setTimeout(()=>$('#vp-title',m)?.focus(), 30);
+}
+async function vFillWeek(){
+  const mon = parseISO(S.vwk), tpl = vset().template, used = new Set(); let made = 0;
+  for (let i=0;i<7;i++){ const ds = iso(addDays(mon,i)); for (const sl of ['AM','PM']) {
+    if (S.vposts.some(p=>p.date===ds && (p.slot||'AM')===sl)) continue;
+    const tn = tpl[`${VDAYS[i]}-${sl}`]; if (!tn) continue;
+    const idea = S.videas.filter(x=>+x.topic===+tn && !x.postId && !used.has(x.id)).sort((a,b)=>(b.favs||[]).length-(a.favs||[]).length || (a.createdAt||0)-(b.createdAt||0))[0];
+    if (idea) used.add(idea.id);
+    const id = await store.add('vposts', {title: idea?.title || '', topic:+tn, date:ds, slot:sl, status:'Idea', format: idea?.format || (+tn===6||+tn===10?'carousel':'reel'), notes: idea?.notes || '', ideaId: idea?.id || '', hidden: +tn===2, version:1, createdBy:S.me.name, createdAt:Date.now()});
+    if (idea) await store.update('videas', idea.id, {postId:id});
+    made++; } }
+  toast(made ? `Filled ${made} slot${made===1?'':'s'} from the ideas` : 'Every slot already has a post');
+}
+function openFromDaniel(){
+  const list = S.posts.filter(p=>p.date && p.source!=='manual' && daysSince(p.date) <= 30).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const m = openModal(`<div class="mh"><h3>Post one of Daniel's to VERUS too</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="field"><label class="f" for="fd-post">Daniel's post</label><select id="fd-post">${list.map(p=>`<option value="${p.id}">${esc(fmtDay(p.date))} · ${esc(p.title)} (${esc(p.status)})</option>`).join('') || '<option value="">No recent posts</option>'}</select></div>
+    <div class="grid3"><div class="field"><label class="f" for="fd-date">VERUS date</label><input id="fd-date" type="date" value="${todayISO()}"></div><div class="field"><label class="f" for="fd-slot">Slot</label><select id="fd-slot"><option>AM</option><option>PM</option></select></div><div class="field"><label class="f" for="fd-topic">Topic</label><select id="fd-topic">${vTopicOpts(7)}</select></div></div>
+    <p class="tiny">It's added as its own VERUS post, so its stats are kept separately from Daniel's.</p></div>
+    <div class="mf"><div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="fd-go">Add to VERUS</button></div>`);
+  $('#fd-go',m).onclick = async () => { const o = S.posts.find(p=>p.id===$('#fd-post',m).value); if (!o) return;
+    await store.add('vposts', {title:o.title, topic:+$('#fd-topic',m).value, date:$('#fd-date',m).value, slot:$('#fd-slot',m).value, status: o.status==='Posted'||o.status==='Scheduled' ? 'Scheduled' : 'Making', format:o.format||'reel', crossFrom:o.id, version:1, createdBy:S.me.name, createdAt:Date.now()});
+    closeModal(true); toast('Added to the VERUS calendar'); };
+}
+
+// ---------- ideas ----------
+function viewVIdeas(){
+  const f = S.vif, me = S.me?.name;
+  let list = S.videas.slice();
+  const counts = {}; list.forEach(i => counts[i.topic] = (counts[i.topic]||0)+1);
+  if (f.topic!=='all') list = list.filter(i=>+i.topic===+f.topic);
+  if (f.who!=='all') list = list.filter(i=>(i.favs||[]).includes(f.who));
+  if (f.unused) list = list.filter(i=>!i.postId);
+  if (f.q) { const q = f.q.toLowerCase(); list = list.filter(i=>(i.title+' '+(i.notes||'')).toLowerCase().includes(q)); }
+  list.sort((a,b)=>(b.favs||[]).length-(a.favs||[]).length || (b.createdAt||0)-(a.createdAt||0));
+  const people = (S.settings?.members||[]).map(x=>x.name).filter(Boolean);
+  const card = i => { const mine = (i.favs||[]).includes(me);
+    return `<details class="card" style="margin-bottom:8px;overflow:hidden"><summary class="v-row" style="border:0;background:none;cursor:pointer;list-style:none;border-radius:0">
+      <span class="v-dot" style="background:${vStage(i.topic).c}"></span><b>${esc(i.title)}</b><span class="tiny">${esc(vTopic(i.topic).name)}</span>${i.postId?'<span class="chip">On the calendar</span>':''}
+      <span style="margin-left:auto;display:flex;gap:3px">${(i.favs||[]).map(n=>vav(n,20)).join('')}</span><button class="v-star ${mine?'on':''}" data-vact="fav" data-id="${i.id}" aria-label="Favourite">★</button></summary>
+      <div style="padding:0 16px 16px">${i.notes?`<p class="muted" style="margin:4px 0 10px;white-space:pre-wrap">${esc(i.notes)}</p>`:''}
+      ${i.link?`<p style="margin:0 0 10px"><a href="${esc(i.link)}" target="_blank" rel="noopener">Inspiration ↗</a></p>`:''}
+      <div class="row"><span class="tiny">Submitted by ${esc(i.createdBy||'—')}${i.createdAt?' · '+fmtDate(iso(new Date(i.createdAt))):''}</span><span style="margin-left:auto"></span>
+      ${i.postId?'':`<button class="btn sm primary" data-vact="ideaToCal" data-id="${i.id}">Add to calendar →</button>`}<button class="btn sm" data-vact="ideaEdit" data-id="${i.id}">Edit</button></div></div></details>`; };
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Ideas hub · ${S.videas.length} ideas</div><h2>Ideas by topic</h2></div>
+    <input type="search" placeholder="Search ideas" value="${esc(f.q)}" data-vchg="vifq" style="width:220px"><button class="btn primary" data-vact="ideaNew">＋ New idea</button></div>
+    <div class="v-chips"><button class="v-chip ${f.topic==='all'?'on':''}" data-vact="vif" data-k="topic" data-v="all">All <small>${S.videas.length}</small></button>${vTopics().map(t=>`<button class="v-chip ${+f.topic===+t.n?'on':''}" data-vact="vif" data-k="topic" data-v="${t.n}"><span class="v-dot" style="background:${VSTAGE[t.stage]?.c}"></span>${esc(t.name)} <small>${counts[t.n]||0}</small></button>`).join('')}</div>
+    <div class="v-chips"><span class="v-label">Favourites</span><button class="v-chip ${f.who==='all'?'on':''}" data-vact="vif" data-k="who" data-v="all">Everyone</button>${people.map(n=>`<button class="v-chip ${f.who===n?'on':''}" data-vact="vif" data-k="who" data-v="${esc(n)}">${vav(n,18)} ${esc(n)} ★ <small>${S.videas.filter(i=>(i.favs||[]).includes(n)).length}</small></button>`).join('')}
+    <button class="v-chip ${f.unused?'on':''}" data-vact="vif" data-k="unused" style="margin-left:10px">Not used yet</button></div>
+    ${list.length ? list.map(card).join('') : `<div class="card empty">No ideas here yet. Add one with ＋ New idea.</div>`}`;
+}
+function openVIdea(i={}){
+  const isNew = !i.id; const d = {topic: S.vif.topic!=='all' ? +S.vif.topic : 1, ...i};
+  const m = openModal(`<div class="mh"><h3>${isNew?'New idea':'Edit idea'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="field"><label class="f" for="vi-title">Idea</label><input id="vi-title" value="${esc(d.title||'')}" placeholder="e.g. What happens if you only sleep 5 hours before a final?"></div>
+    <div class="grid2"><div class="field"><label class="f" for="vi-topic">Topic</label><select id="vi-topic">${vTopicOpts(d.topic)}</select></div><div class="field"><label class="f" for="vi-format">Format</label><select id="vi-format"><option value="reel" ${d.format!=='carousel'?'selected':''}>Reel</option><option value="carousel" ${d.format==='carousel'?'selected':''}>Carousel</option></select></div></div>
+    <div class="field"><label class="f" for="vi-notes">Notes</label><textarea id="vi-notes" rows="5" placeholder="Hook, angle, numbers…">${esc(d.notes||'')}</textarea></div>
+    <div class="field"><label class="f" for="vi-link">Inspiration link</label><input id="vi-link" type="url" value="${esc(d.link||'')}"></div><div id="vi-err" class="err-msg"></div></div>
+    <div class="mf">${isNew?'':`<button class="btn danger" id="vi-del">Delete</button>`}<div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="vi-save">Save</button></div>`);
+  $('#vi-save',m).onclick = async () => { const data = {title:$('#vi-title',m).value.trim(), topic:+$('#vi-topic',m).value, format:$('#vi-format',m).value, notes:$('#vi-notes',m).value, link:$('#vi-link',m).value.trim()};
+    if (!data.title) { $('#vi-err',m).textContent = 'Write the idea first.'; return; }
+    if (isNew) await store.add('videas', {...data, favs:[S.me.name], createdBy:S.me.name, createdAt:Date.now()}); else await store.update('videas', d.id, data);
+    closeModal(true); toast('Saved'); };
+  const del = $('#vi-del',m); if (del) del.onclick = async () => { if (!await askConfirm('Delete this idea?')) return; await store.remove('videas', d.id); closeModal(true); };
+  setTimeout(()=>$('#vi-title',m)?.focus(), 30);
+}
+
+// ---------- send in ----------
+function vItemRow(x){
+  return `<div class="v-row" style="align-items:flex-start;${x.done?'opacity:.55':''}">${vav(x.by,22)}<div style="flex:1;min-width:0"><div class="tiny">${esc(x.by)} · ${new Date(x.at).toLocaleString('en-IE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+    ${x.text?`<div style="white-space:pre-wrap;margin-top:2px;font-size:13px;line-height:1.45">${esc(x.text)}</div>`:''}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Open link ↗</a>`:''}
+    ${x.img?`<img data-img="${thumb(x.img)}" alt="" data-vact="lb" data-full="${x.img}" style="display:block;margin-top:6px;max-width:160px;border-radius:10px;cursor:zoom-in">`:''}</div>
+    <button class="icon-btn" data-vact="sendDone" data-id="${x.id}" title="${x.done?'Mark as not used':'Mark as used'}">${x.done?'↺':'✓'}</button></div>`;
+}
+function viewVSend(){
+  const by = {}; S.vsend.forEach(x => (by[x.topic||0] ??= []).push(x));
+  Object.values(by).forEach(a=>a.sort((a,b)=>b.at-a.at));
+  const open = S.vsend.filter(x=>!x.done).length;
+  const card = (n, name, need) => { const items = by[n]||[]; const c = n ? vStage(n).c : 'var(--ink3)';
+    return `<div class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="flex-wrap:nowrap"><span class="v-dot" style="background:${c}"></span><h3 style="font-size:15px">${n?n+'. ':''}${esc(name)}</h3><span class="tiny" style="margin-left:auto">${items.filter(x=>!x.done).length} new</span></div>
+      <div class="muted" style="font-size:13px">${esc(need||'')}</div>${items.slice(0,2).map(vItemRow).join('')}
+      <button class="btn sm" style="align-self:flex-start;margin-top:auto" data-vact="sendIn" data-topic="${n}">⇪ Send in</button></div>`; };
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">What Daniel and Gemma send for each topic</div><h2>Send in</h2></div><span class="chip">${open} not used yet</span><button class="btn primary" data-vact="sendIn" data-topic="6">＋ Send a number</button></div>
+    <div class="v-grid4">${vTopics().map(t=>card(t.n, t.name, t.sendIn)).join('')}${card(0,'Anything else','Not sure where it goes? Send it here and Milo sorts it.')}</div>`;
+}
+function openSendIn(topic){
+  const m = openModal(`<div class="mh"><h3>Send in</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="field"><label class="f" for="si-topic">For</label><select id="si-topic">${vTopicOpts(topic, `<option value="0" ${+topic===0?'selected':''}>Not sure: Milo sorts it</option>`)}</select></div>
+    <p class="tiny" id="si-need" style="margin-top:-6px">${esc(vTopic(topic).sendIn||'')}</p>
+    <div class="field"><label class="f" for="si-text">Text</label><textarea id="si-text" rows="6" placeholder="Numbers, rundown, bullets, wins… (include the source for any number)"></textarea></div>
+    <div class="field"><label class="f" for="si-link">Link (PDF, voice note, video, Drive)</label><input id="si-link" type="url" placeholder="https://"></div>
+    <div class="field"><label class="f" for="si-img">Photo or screenshot</label><input id="si-img" type="file" accept="image/*"></div><div id="si-err" class="err-msg"></div></div>
+    <div class="mf"><div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="si-go">Send to Milo</button></div>`);
+  $('#si-topic',m).onchange = e => $('#si-need',m).textContent = vTopic(e.target.value).sendIn || '';
+  $('#si-go',m).onclick = async () => { const text = $('#si-text',m).value.trim(), link = $('#si-link',m).value.trim(), file = $('#si-img',m).files[0];
+    if (!text && !link && !file) { $('#si-err',m).textContent = 'Add some text, a link or a photo.'; return; }
+    $('#si-go',m).disabled = true; let img = ''; if (file) { try { img = await uploadImage(file); } catch(e){ toast('Photo failed: '+e.message,'err'); } }
+    await store.add('vsend', {topic:+$('#si-topic',m).value, text, link, img, by:S.me.name, at:Date.now(), done:false});
+    closeModal(true); toast('Sent to Milo'); };
+  setTimeout(()=>$('#si-text',m)?.focus(), 30);
+}
+const DROPF = [['wins','Wins this week','Wins'],['updates','Class & programme updates','Explainers'],['circle','New in Circle','Explainers'],['stories','Client stories','Testimonials'],['film','Anything to film?','Filming'],['numbers','Numbers you came across (with source)','Numbers']];
+function viewVDrop(){
+  const wk = iso(mondayOf(new Date())), me = S.me?.name, mine = S.vdrops.find(d=>d.week===wk && d.by===me) || {};
+  const aps = vset().approvers, others = S.vdrops.filter(d=>d.week===wk && d.by!==me);
+  const past = S.vdrops.filter(d=>d.week!==wk).sort((a,b)=>b.week.localeCompare(a.week));
+  const show = d => `<div class="card pad"><div class="row">${vav(d.by,26)}<b>${esc(d.by)}</b><span class="tiny">week of ${esc(fmtDay(d.week))}${d.at?' · sent '+new Date(d.at).toLocaleString('en-IE',{weekday:'short',hour:'2-digit',minute:'2-digit'}):''}</span></div>
+    ${DROPF.filter(([k])=>d[k]).map(([k,l,to])=>`<div style="margin-top:10px"><div class="row"><span class="v-label">${l}</span><span class="chip" style="color:var(--mint)">→ ${to}</span></div><div style="white-space:pre-wrap;margin-top:4px">${esc(d[k])}</div></div>`).join('')}</div>`;
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Every ${esc(vset().dropDue)} · 5 minutes · each fills their own</div><h2>Monday info drop</h2></div>
+    ${aps.map(n=>{ const s = S.vdrops.find(d=>d.week===wk && d.by===n); return `<span class="chip">${vav(n,16)} ${esc(n)} ${s?'<b style="color:var(--mint)">✓ sent</b>':'· not yet'}</span>`; }).join('')}</div>
+    <div class="v-grid2"><div class="card pad"><h3 style="margin-bottom:12px">Your drop · week of ${esc(fmtDay(wk))}</h3>
+      ${DROPF.map(([k,l,to])=>`<div class="field"><div class="row" style="margin-bottom:6px"><label class="f" for="vd-${k}" style="margin:0">${l}</label><span class="chip" style="color:var(--mint)">→ ${to}</span></div><textarea id="vd-${k}" rows="2">${esc(mine[k]||'')}</textarea></div>`).join('')}
+      <div class="row"><button class="btn primary" data-vact="dropSave">${mine.id?'Update my drop':'Send my drop'}</button><span class="tiny">Numbers get checked before they go on screen.</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:14px">${others.map(show).join('') || '<div class="card empty">Nobody else has sent this week\'s drop yet.</div>'}
+      ${past.length?`<details class="sec card"><summary class="sec-h"><h3>Past drops</h3><span class="tiny">${past.length}</span><span class="chev" aria-hidden="true"></span></summary><div class="sec-b" style="display:flex;flex-direction:column;gap:10px">${past.slice(0,12).map(show).join('')}</div></details>`:''}</div></div>`;
+}
+const USES = [['quote','Quote post'],['video','Case video'],['ads','Ads']];
+const USE_NEXT = {no:'asked', asked:'yes', yes:'no'};
+const USE_TXT = {yes:'✓ yes', asked:'asked', no:'✕ no'};
+function viewVPerms(){
+  const rows = S.vperms.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const status = p => { const y = USES.filter(([k])=>p.uses?.[k]==='yes').map(([,l])=>l); return y.length ? `<span class="v-st posted">Ready: ${esc(y.join(', '))}</span>` : USES.some(([k])=>p.uses?.[k]==='asked') ? '<span class="v-st appr">Waiting on client</span>' : '<span class="v-st">No permission</span>'; };
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Testimonials and wins · only ticked uses can go for approval</div><h2>Permission tracker</h2></div><button class="btn primary" data-vact="permNew">＋ Add testimonial</button></div>
+    <div class="card pad" style="overflow-x:auto"><table class="v-table"><tr><th>Client</th><th>Their words</th>${USES.map(([,l])=>`<th>${l}</th>`).join('')}<th>Status</th><th></th></tr>
+    ${rows.map(p=>`<tr><td><b>${esc(p.client)}</b><div class="tiny">${esc(p.programme||'')}</div></td><td style="font-family:Newsreader,Georgia,serif;font-style:italic;font-size:15px;color:var(--ink2);max-width:380px">"${esc(p.quote||'')}"</td>
+      ${USES.map(([k])=>{ const v = p.uses?.[k]||'no'; return `<td><button class="v-use ${v}" data-vact="permUse" data-id="${p.id}" data-k="${k}" title="Tap to change">${USE_TXT[v]}</button></td>`; }).join('')}
+      <td>${status(p)}</td><td><button class="icon-btn" data-vact="permEdit" data-id="${p.id}" aria-label="Edit">✎</button></td></tr>`).join('') || `<tr><td colspan="7" class="empty">No testimonials yet. Add the ones clients have already written.</td></tr>`}</table></div>
+    <div class="card pad" style="margin-top:14px"><div class="v-label">How a tick gets added</div><p class="muted" style="margin:8px 0 0">Ask the client for the exact use (quote post, case video, ads). When they say yes, tap the use until it shows ✓ and add a note of where they said it. Wins: ask every week in the Monday drop.</p></div>`;
+}
+function openPerm(p={}){
+  const isNew = !p.id; const d = {uses:{quote:'no',video:'no',ads:'no'}, ...p};
+  const m = openModal(`<div class="mh"><h3>${isNew?'Add testimonial':'Edit testimonial'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="grid2"><div class="field"><label class="f" for="pm-c">Client</label><input id="pm-c" value="${esc(d.client||'')}"></div><div class="field"><label class="f" for="pm-p">Programme</label><input id="pm-p" value="${esc(d.programme||'')}" placeholder="e.g. 90-Day Programme"></div></div>
+    <div class="field"><label class="f" for="pm-q">What they wrote</label><textarea id="pm-q" rows="5">${esc(d.quote||'')}</textarea></div>
+    <div class="grid3">${USES.map(([k,l])=>`<div class="field"><label class="f" for="pm-${k}">${l}</label><select id="pm-${k}">${['no','asked','yes'].map(v=>`<option value="${v}" ${d.uses?.[k]===v?'selected':''}>${USE_TXT[v]}</option>`).join('')}</select></div>`).join('')}</div>
+    <div class="field"><label class="f" for="pm-n">Where they said yes</label><input id="pm-n" value="${esc(d.proof||'')}" placeholder="e.g. WhatsApp to Gemma, 3 Jan"></div><div id="pm-err" class="err-msg"></div></div>
+    <div class="mf">${isNew?'':`<button class="btn danger" id="pm-del">Delete</button>`}<div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="pm-save">Save</button></div>`);
+  $('#pm-save',m).onclick = async () => { const data = {client:$('#pm-c',m).value.trim(), programme:$('#pm-p',m).value.trim(), quote:$('#pm-q',m).value.trim(), proof:$('#pm-n',m).value.trim(), uses:Object.fromEntries(USES.map(([k])=>[k,$('#pm-'+k,m).value]))};
+    if (!data.client) { $('#pm-err',m).textContent = 'Add the client\'s name.'; return; }
+    if (isNew) await store.add('vperms', {...data, createdBy:S.me.name, createdAt:Date.now()}); else await store.update('vperms', d.id, data); closeModal(true); toast('Saved'); };
+  const del = $('#pm-del',m); if (del) del.onclick = async () => { if (!await askConfirm('Delete this testimonial?')) return; await store.remove('vperms', d.id); closeModal(true); };
+}
+
+// ---------- research ----------
+const RSTAGES = [['in','Paper in','Daniel / Gemma'],['fact','Fact sheet','Milo'],['script','Script','Milo'],['approved','Approved','Daniel / Gemma'],['made','Made','Milo'],['posted','Posted','auto stats']];
+function rStage(r){
+  const p = r.postId && S.vposts.find(x=>x.id===r.postId);
+  if (p) { if (p.status==='Posted') return 'posted'; if (['Scheduled','For approval','Changes asked'].includes(p.status)) return 'made'; if (['To film','Making'].includes(p.status)) return 'approved'; if (['Scripting','Script approval'].includes(p.status)) return 'script'; }
+  return r.stage || 'in';
+}
+const RF = [['title','Paper title'],['link','Link or PDF'],['finding','The finding in one line'],['whoFor','Who it\'s for'],['why','Why it matters to our clients'],['numbers','Numbers to check']];
+function viewVResearch(){
+  const list = S.vresearch.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  const wk = iso(mondayOf(new Date())), thisWeek = S.vresearch.some(r=>r.week===wk);
+  const people = vset().approvers;
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">One paper a week · due ${esc(vset().paperDue)}</div><h2>Research drop</h2></div>${thisWeek?'<span class="chip" style="color:var(--mint)">✓ This week\'s paper is in</span>':'<span class="chip" style="color:var(--warn)">⏱ This week\'s paper is still due</span>'}</div>
+    <div class="v-grid2"><div class="card pad"><h3 style="margin-bottom:12px">Submit this week's paper</h3>
+      ${RF.map(([k,l])=>`<div class="field"><label class="f" for="vr-${k}">${l}</label>${k==='finding'||k==='why'?`<textarea id="vr-${k}" rows="2"></textarea>`:`<input id="vr-${k}" ${k==='link'?'type="url" placeholder="https://"':''}>`}</div>`).join('')}
+      <div class="field"><label class="f" for="vr-by">Submitted by</label><select id="vr-by">${people.map(n=>`<option ${n===S.me?.name?'selected':''}>${esc(n)}</option>`).join('')}<option ${people.includes(S.me?.name)?'':'selected'}>${esc(S.me?.name||'')}</option></select></div>
+      <div class="row"><button class="btn primary" data-vact="paperSave">Send to Milo →</button><span id="vr-err" class="err-msg"></span></div></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><div class="v-label">Papers → videos</div>
+      ${list.map(r=>{ const st = rStage(r), p = r.postId && S.vposts.find(x=>x.id===r.postId), t = p && vTotals(p);
+        return `<div class="v-k" data-vact="paperOpen" data-id="${r.id}"><div class="row"><span class="tiny">Week of ${esc(r.week?fmtDay(r.week):'—')} · ${esc(r.by||'')}</span><span class="v-st ${st==='posted'?'posted':st==='in'?'appr':''}" style="margin-left:auto">${RSTAGES.find(x=>x[0]===st)[1]}</span></div><b>${esc(r.title)}</b>${r.finding?`<span class="tiny" style="color:var(--ink2)">${esc(r.finding)}</span>`:''}${t?`<span class="tiny">${fmtNum(t.views)} views · ${f1(vRate(p,'shares'))} shares/1k ${vDec(vCall(p))}</span>`:''}</div>`; }).join('') || '<div class="card empty">No papers yet.</div>'}</div></div>`;
+}
+function viewVFlow(){
+  const by = {}; S.vresearch.forEach(r => (by[rStage(r)] ??= []).push(r));
+  const posted = (by.posted||[]).length;
+  const days = (by.posted||[]).map(r=>{ const p = S.vposts.find(x=>x.id===r.postId); return p?.date && r.at ? (parseISO(p.date)-new Date(r.at))/864e5 : null; }).filter(x=>x!=null);
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Every paper is tracked until it's a posted video</div><h2>Paper → video</h2></div>
+    <span class="chip">${S.vresearch.length} papers in</span><span class="chip">${posted} became videos</span>${days.length?`<span class="chip">avg ${Math.round(days.reduce((a,b)=>a+b,0)/days.length)} days paper → post</span>`:''}</div>
+    <div class="v-board">${RSTAGES.map(([k,l,w])=>`<div class="v-col"><h4>${l} <span class="tiny">${w}</span><span class="tiny" style="margin-left:auto">${(by[k]||[]).length}</span></h4>
+      ${(by[k]||[]).map(r=>{ const p = r.postId && S.vposts.find(x=>x.id===r.postId), t = p && vTotals(p); return `<div class="v-k" data-vact="paperOpen" data-id="${r.id}"><b>${esc(r.title)}</b><span class="tiny">${esc(r.by||'')} · ${r.week?esc(fmtDay(r.week)):''}</span>${t?`<span class="tiny">${fmtNum(t.views)} · ${f1(vRate(p,'shares'))}/1k ${vDec(vCall(p))}</span>`:''}</div>`; }).join('')}</div>`).join('')}</div>`;
+}
+function openPaper(r){
+  const p = r.postId && S.vposts.find(x=>x.id===r.postId);
+  const m = openModal(`<div class="mh"><h3>Research paper</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb">${RF.map(([k,l])=>`<div class="field"><label class="f" for="rp-${k}">${l}</label>${k==='finding'||k==='why'?`<textarea id="rp-${k}" rows="2">${esc(r[k]||'')}</textarea>`:`<input id="rp-${k}" value="${esc(r[k]||'')}">`}</div>`).join('')}
+    ${r.link?`<p><a href="${esc(r.link)}" target="_blank" rel="noopener">Open the paper ↗</a></p>`:''}
+    <div class="field"><label class="f" for="rp-stage">Stage</label><select id="rp-stage">${RSTAGES.slice(0,5).map(([k,l])=>`<option value="${k}" ${k===(r.stage||'in')?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="field"><label class="f" for="rp-fact">Fact sheet (Milo)</label><textarea id="rp-fact" rows="5" placeholder="Key numbers, units, what they mean, what we must not claim">${esc(r.fact||'')}</textarea></div>
+    ${p?`<div class="v-row">Video: <b>${esc(p.title)}</b> ${vSt(p.status)}<button class="btn sm" style="margin-left:auto" data-vact="openPost" data-id="${p.id}">Open post</button></div>`:''}</div>
+    <div class="mf"><button class="btn danger" id="rp-del">Delete</button><div class="sp"></div>${p?'':'<button class="btn" id="rp-post">Make calendar post</button>'}<button class="btn primary" id="rp-save">Save</button></div>`);
+  const read = () => ({...Object.fromEntries(RF.map(([k])=>[k,$('#rp-'+k,m).value.trim()])), stage:$('#rp-stage',m).value, fact:$('#rp-fact',m).value});
+  $('#rp-save',m).onclick = async () => { await store.update('vresearch', r.id, read()); closeModal(true); toast('Saved'); };
+  const mk = $('#rp-post',m); if (mk) mk.onclick = async () => { const d = read(); await store.update('vresearch', r.id, {...d, stage:'script'}); closeModal(true, true);
+    openVPost({title:d.title, topic:5, status:'Scripting', notes:[d.finding, d.fact].filter(Boolean).join('\n\n'), researchId:r.id}); };
+  $('#rp-del',m).onclick = async () => { if (!await askConfirm('Delete this paper?')) return; await store.remove('vresearch', r.id); closeModal(true); };
+}
+
+// ---------- approval ----------
+const isDirectVideo = u => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(u||'');
+function viewVApproval(){
+  const me = S.me?.name, aps = vset().approvers, list = S.vposts.filter(p=>VAPPR.includes(p.status)).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+  const block = p => { const a = p.approvals||{}, notes = (p.vnotes||[]).slice().sort((x,y)=>(parseWatch(x.t)||0)-(parseWatch(y.t)||0));
+    const media = isDirectVideo(p.videoLink) ? `<video class="v-video" id="vid-${p.id}" src="${esc(p.videoLink)}" controls playsinline preload="metadata"></video>`
+      : p.videoLink ? `<a class="btn" href="${esc(p.videoLink)}" target="_blank" rel="noopener">▶ Open the video</a>` : '';
+    const script = p.script ? `<details class="sec sub" ${p.status==='Script approval'?'open':''}><summary class="sec-h"><b>Script</b><span class="chev" aria-hidden="true"></span></summary><div class="sec-b" style="white-space:pre-wrap">${esc(p.script)}</div></details>` : '';
+    const mine = aps.includes(me);
+    return `<div class="card pad" style="margin-bottom:16px"><div class="row">${vTopicChip(p.topic)}${vSt(p.status)}<span class="chip">${p.status==='Script approval'?'Script':'Video'} v${p.version||1}</span><span class="tiny" style="margin-left:auto">${p.date?'Goes out '+esc(fmtDay(p.date))+' '+(p.slot==='PM'?'18:00':'12:00'):'No date yet'}</span></div>
+      <h3 style="font-size:22px;margin:10px 0 12px">${esc(p.title||'Untitled')}</h3>
+      <div class="v-grid2"><div>${media}${script}${!media&&!script?'<div class="empty">No video link or script yet.</div>':''}</div>
+      <div><div class="row" style="margin-bottom:12px">${aps.map(n=>`<span class="row" style="gap:6px">${vav(n,24)} ${esc(n)} ${a[n]==='ok'?'<b style="color:var(--mint)">✓ approved</b>':a[n]==='changes'?'<b style="color:var(--danger)">changes asked</b>':'<span class="tiny">waiting</span>'}</span>`).join('')}</div>
+        <div class="row" style="margin-bottom:14px">${mine?`<button class="btn" data-vact="appr" data-v="changes" data-id="${p.id}">Ask for changes</button><button class="btn primary" data-vact="appr" data-v="ok" data-id="${p.id}">✓ Approve</button>`:''}
+          ${p.status==='Changes asked'?`<button class="btn primary" data-vact="newVer" data-id="${p.id}">New version sent</button>`:''}<button class="btn sm ghost" data-vact="openPost" data-id="${p.id}">Edit post</button></div>
+        <div class="v-label">Notes · tap a time to jump there</div>
+        ${notes.map(n=>`<div class="v-note">${n.t?`<button class="v-ts" data-vact="seek" data-id="${p.id}" data-t="${esc(n.t)}">${esc(n.t)}</button>`:''}${vav(n.by,22)}<div style="flex:1;${n.done?'opacity:.5;text-decoration:line-through':''}"><b>${esc(n.by)}</b> <span class="muted">${esc(n.text)}</span></div><button class="icon-btn" data-vact="noteDone" data-id="${p.id}" data-n="${n.id}" title="${n.done?'Reopen':'Done'}">${n.done?'↺':'✓'}</button></div>`).join('') || '<p class="tiny">No notes yet.</p>'}
+        <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="nt-t-${p.id}" placeholder="0:14" style="width:76px" aria-label="Time in the video"><input id="nt-x-${p.id}" placeholder="Add a note…" aria-label="Note"><button class="btn" data-vact="noteAdd" data-id="${p.id}">Add</button></div></div></div></div>`; };
+  const waiting = S.vposts.filter(p=>['Script approval','For approval'].includes(p.status)).length, chg = S.vposts.filter(p=>p.status==='Changes asked').length;
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Daniel and Gemma both approve · deadline ${esc(vset().approveBy)}</div><h2>For approval</h2></div><span class="chip">Waiting ${waiting}</span><span class="chip">Changes asked ${chg}</span></div>
+    ${list.map(block).join('') || '<div class="card empty">Nothing waiting for approval.</div>'}`;
+}
+async function vApprove(p, val){
+  const a = {...(p.approvals||{}), [S.me.name]: val}; let status = p.status; const aps = vset().approvers;
+  if (val==='changes') status = 'Changes asked';
+  else if (aps.every(n=>a[n]==='ok')) status = p.status==='Script approval' ? ([1,6].includes(+p.topic) ? 'Making' : 'To film') : 'Scheduled';
+  await store.update('vposts', p.id, {approvals:a, status, stage: p.status==='Script approval'?'script':(p.stage||'video')});
+  toast(val==='ok' ? (status!==p.status ? `Approved by everyone · now ${status}` : 'Approved') : 'Changes asked');
+}
+
+// ---------- rules & styles ----------
+async function vLog(t, field, label, before, after){ await store.add('vhistory', {topic:+t.n, topicName:t.name, field, label, before: before ?? '', after: after ?? '', by:S.me.name, at:Date.now()}); }
+async function vTopicSet(t, field, label, val){ const before = t[field]; await store.update('vtopics', t.id, {[field]: val}); await vLog(t, field, label, before, val); }
+const PICK_NEXT = {'★':'✓','✓':'?','?':'✕','✕':'★'};
+function viewVRules(){
+  const ts = vTopics(); if (!ts.length) return '<div class="card empty">Loading topics…</div>';
+  if (!ts.some(t=>+t.n===+S.vrSel)) S.vrSel = ts[0].n;
+  const t = vTopic(S.vrSel), st = VSTAGE[t.stage]||VSTAGE.reach;
+  const last = S.vhistory.filter(h=>+h.topic===+t.n).sort((a,b)=>b.at-a.at)[0];
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Topic ${t.n} of ${ts.length}${last?` · last changed by ${esc(last.by)}, ${esc(new Date(last.at).toLocaleDateString('en-IE',{day:'numeric',month:'short'}))}`:''}</div><h2>${esc(t.name)}</h2></div>
+    <span class="chip"><span class="v-dot" style="background:${st.c}"></span>${st.n}</span>${t.look?`<span class="chip">${esc(t.look)}</span>`:''}${t.freq?`<span class="chip">${esc(t.freq)}</span>`:''}<button class="btn" data-vact="topicEdit">✎ Edit topic</button></div>
+    <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start" class="v-rulesgrid">
+      <div class="card" style="padding:10px;display:flex;flex-direction:column;gap:2px"><div class="v-label" style="padding:6px 8px">${ts.length} topics</div>
+        ${ts.map(x=>`<button class="sb-nav ${+x.n===+t.n?'on':''}" style="font-size:13px;padding:8px 10px" data-vact="rsel" data-n="${x.n}"><span class="v-dot" style="background:${VSTAGE[x.stage]?.c}"></span>${x.n}. ${esc(x.name)}</button>`).join('')}
+        <button class="btn sm ghost" data-vact="topicNew" style="margin-top:6px">＋ New topic</button></div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card pad"><div class="row"><span class="v-label">How it's made</span>${t.voices?`<span class="tiny" style="margin-left:auto">Voice: Milo · Daniel · Gemma · AI</span>`:''}</div>
+          <div class="v-steps" style="margin-top:10px">${(t.steps||[]).map(([s,w],i)=>`<div class="v-step"><small>${i+1}</small><b>${esc(s)}</b><small>${esc(w||'')}</small></div>`).join('') || '<span class="tiny">No steps yet. Add them in Edit topic.</span>'}</div></div>
+        <div class="v-grid3">
+          <div class="card pad"><div class="v-label">Aims</div><p class="muted" style="margin:8px 0 0;line-height:1.6"><b style="color:var(--ink)">Funnel:</b> ${esc(t.aimFunnel||'—')}<br><b style="color:var(--ink)">Business:</b> ${esc(t.aimBiz||'—')}</p></div>
+          <div class="card pad"><div class="row"><span class="v-label">Rules</span><button class="btn sm ghost" style="margin-left:auto" data-vact="ruleAdd">＋ Add</button></div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${(t.rules||[]).map((r,i)=>`<div class="v-rule"><span style="color:var(--mint)">●</span><span>${esc(r)}</span><span class="ed"><button class="icon-btn" data-vact="ruleEdit" data-i="${i}" aria-label="Edit rule">✎</button><button class="icon-btn" data-vact="ruleDel" data-i="${i}" aria-label="Remove rule">✕</button></span></div>`).join('') || '<span class="tiny">No rules yet.</span>'}</div></div>
+          <div class="card pad"><div class="v-label">What Daniel / Gemma send in</div><p class="muted" style="margin:8px 0 10px">${esc(t.sendIn||'—')}</p><button class="btn sm" data-vact="sendIn" data-topic="${t.n}">⇪ Send in</button></div>
+        </div>
+        <div class="card pad"><div class="row"><h3 style="font-size:16px">Styles for this topic</h3><span class="tiny">tap the mark to change it: ★ preferred · ✓ use · ? maybe · ✕ never</span>
+          <label class="btn sm" style="margin-left:auto;cursor:pointer">＋ Upload screenshot<input type="file" accept="image/*" data-vchg="styleUp" hidden></label></div>
+          <div class="v-styles" style="margin-top:12px">${(t.styles||[]).map(s=>`<div class="v-style"><div class="im" data-vact="lb" data-full="${s.img}"><img data-img="${thumb(s.img)}" alt=""></div><div class="nm"><span>${esc(s.name)}</span><button class="v-pick ${s.pick==='★'?'star':s.pick==='✕'?'never':''}" data-vact="pick" data-s="${s.id}" title="Change">${esc(s.pick||'✓')}</button><button class="icon-btn" data-vact="styleDel" data-s="${s.id}" aria-label="Remove style">✕</button></div></div>`).join('') || '<div class="tiny" style="grid-column:1/-1">No screenshots yet. Upload a frame from each animation or motion graphic in this topic.</div>'}</div></div>
+      </div></div>`;
+}
+function openTopicEditor(t){
+  const isNew = !t; const d = t || {n: Math.max(0,...S.vtopics.map(x=>+x.n))+1, name:'', stage:'reach', rules:[], steps:[], styles:[]};
+  const m = openModal(`<div class="mh"><h3>${isNew?'New topic':'Edit topic'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="grid2"><div class="field"><label class="f" for="te-name">Name</label><input id="te-name" value="${esc(d.name)}"></div><div class="field"><label class="f" for="te-stage">Funnel stage</label><select id="te-stage">${Object.entries(VSTAGE).map(([k,s])=>`<option value="${k}" ${k===d.stage?'selected':''}>${s.n}</option>`).join('')}</select></div></div>
+    <div class="grid2"><div class="field"><label class="f" for="te-freq">How often</label><input id="te-freq" value="${esc(d.freq||'')}"></div><div class="field"><label class="f" for="te-look">Look</label><input id="te-look" value="${esc(d.look||'')}"></div></div>
+    <div class="field"><label class="f" for="te-af">Aim: funnel</label><input id="te-af" value="${esc(d.aimFunnel||'')}"></div>
+    <div class="field"><label class="f" for="te-ab">Aim: business</label><input id="te-ab" value="${esc(d.aimBiz||'')}"></div>
+    <div class="field"><label class="f" for="te-si">What Daniel / Gemma send in</label><input id="te-si" value="${esc(d.sendIn||'')}"></div>
+    <div class="field"><label class="f" for="te-steps">Steps, one per line: Step — who</label><textarea id="te-steps" rows="7">${esc((d.steps||[]).map(([s,w])=>w?`${s} — ${w}`:s).join('\n'))}</textarea></div>
+    <label class="row" style="gap:8px"><input type="checkbox" id="te-voices" ${d.voices?'checked':''}> Voice can be Milo, Daniel, Gemma or AI</label><div id="te-err" class="err-msg"></div></div>
+    <div class="mf">${isNew?'':`<button class="btn danger" id="te-del">Delete topic</button>`}<div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="te-save">Save</button></div>`);
+  $('#te-save',m).onclick = async () => {
+    const data = {name:$('#te-name',m).value.trim(), stage:$('#te-stage',m).value, freq:$('#te-freq',m).value.trim(), look:$('#te-look',m).value.trim(), aimFunnel:$('#te-af',m).value.trim(), aimBiz:$('#te-ab',m).value.trim(), sendIn:$('#te-si',m).value.trim(),
+      steps:$('#te-steps',m).value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [s,...w] = l.split(/\s+[—-]\s+/); return [s.trim(), w.join(' — ').trim()]; }), voices:$('#te-voices',m).checked};
+    if (!data.name) { $('#te-err',m).textContent = 'Give the topic a name.'; return; }
+    if (isNew) { const id = await store.add('vtopics', {...data, n:d.n, rules:[], styles:[], createdAt:Date.now()}); await vLog({n:d.n, name:data.name}, 'topic', 'Topic added', '', data.name); S.vrSel = d.n; }
+    else { const LBL = {name:'Name',stage:'Funnel stage',freq:'How often',look:'Look',aimFunnel:'Funnel aim',aimBiz:'Business aim',sendIn:'What they send in',steps:'Steps',voices:'Voice options'};
+      const changed = Object.keys(data).filter(k=>JSON.stringify(data[k])!==JSON.stringify(d[k]??(k==='steps'?[]:k==='voices'?false:'')));
+      if (changed.length) { await store.update('vtopics', d.id, data); for (const k of changed) await vLog(d, k, LBL[k]+' changed', d[k], data[k]); } }
+    closeModal(true); toast('Saved'); };
+  const del = $('#te-del',m); if (del) del.onclick = async () => { if (!await askConfirm(`Delete the topic "${d.name}"? Its posts and ideas stay.`)) return; await store.remove('vtopics', d.id); await vLog(d,'topic','Topic deleted',d.name,''); closeModal(true); };
+}
+const vfmt = (field, v) => Array.isArray(v) ? (field==='steps' ? v.map(([s,w])=>w?`${s} (${w})`:s).join(' → ') : v.map(x=>typeof x==='string'?x:(x?.name||'')).join(' · ')) : typeof v==='boolean' ? (v?'yes':'no') : (VSTAGE[v]?.n || String(v ?? ''));
+function vDiff(h){
+  if (h.field==='rules' && Array.isArray(h.before) && Array.isArray(h.after)) {
+    const add = h.after.filter(x=>!h.before.includes(x)), rem = h.before.filter(x=>!h.after.includes(x));
+    return [...rem.map(x=>`<del>${esc(x)}</del>`), ...add.map(x=>`<ins>${esc(x)}</ins>`)].join(' → ') || 'Order changed';
+  }
+  const b = vfmt(h.field, h.before), a = vfmt(h.field, h.after);
+  return `${b?`<del>${esc(b)}</del>`:''}${b&&a?' → ':''}${a?`<ins>${esc(a)}</ins>`:''}`;
+}
+function viewVHistory(){
+  const list = S.vhistory.slice().sort((a,b)=>b.at-a.at).slice(0,150);
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Everyone can change rules · every change is kept and can be undone</div><h2>Edit history</h2></div></div>
+    ${list.map(h=>`<div class="card pad row" style="margin-bottom:10px;flex-wrap:nowrap;align-items:flex-start">${vav(h.by,30)}<div style="width:150px;flex:none"><b>${esc(h.by)}</b><div class="tiny">${esc(new Date(h.at).toLocaleString('en-IE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div></div>
+      <div style="width:220px;flex:none"><div class="tiny">${esc(h.topicName||'')}</div><b>${esc(h.label)}</b></div><div style="flex:1;line-height:1.5;min-width:0">${vDiff(h)}</div>
+      ${['styles','topic'].includes(h.field)||h.undone?'':`<button class="btn sm" data-vact="undo" data-id="${h.id}">↶ Undo</button>`}</div>`).join('') || '<div class="card empty">No changes yet.</div>'}`;
+}
+
+// ---------- stats ----------
+function viewVStats(){
+  const per = S.vstp, posted = S.vposts.filter(p=>p.status==='Posted' && p.date && (!per || daysSince(p.date) <= per));
+  const sum = (arr, m) => arr.reduce((a,p)=>a+((vTotals(p)||{})[m]||0),0);
+  const base = arr => arr.reduce((a,p)=>{ const t = vTotals(p); return a + (t ? (t.reach||t.views) : 0); },0);
+  const rate = (arr,m) => { const b = base(arr); return b ? sum(arr,m)/b*1000 : null; };
+  const L = vset().lines, callOf = r => r==null ? 'wait' : r>=L.p2 ? 'p2' : r>=L.drop ? 'hook' : 'drop';
+  const rows = vTopics().map(t => { const ps = posted.filter(p=>+p.topic===+t.n); if (!ps.length) return ''; const r = rate(ps,'shares');
+    return `<tr><td><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="v-dot" style="background:${VSTAGE[t.stage]?.c}"></span><b>${esc(t.name)}</b></span></td><td>${ps.length}</td><td>${fmtNum(sum(ps,'views')/ps.length)}</td>
+      <td>${f1(r)}<span class="v-bar" style="width:${Math.min((r||0)*9,54)}px;background:${r>=L.p2?'var(--mint)':r>=L.drop?'var(--warn)':'var(--danger)'}"></span></td><td>${f1(rate(ps,'saves'))}</td><td>${fmtNum(sum(ps,'follows'))}</td><td>${vDec(callOf(r))}</td></tr>`; }).join('');
+  const recent = posted.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">From Metricool every ${esc('6 hours')} · Instagram · TikTok · Facebook · YouTube</div><h2>How each topic is doing</h2></div>
+    ${[[28,'Last 4 weeks'],[84,'Last 12 weeks'],[0,'All time']].map(([d,l])=>`<button class="v-chip ${per===d?'on':''}" data-vact="vstp" data-d="${d}">${l}</button>`).join('')}</div>
+    <div class="v-grid4" style="margin-bottom:14px">${[['Views',fmtNum(sum(posted,'views')),`${posted.length} posts`],['Shares per 1k',f1(rate(posted,'shares')),`goal ${L.p2}+`],['Saves per 1k',f1(rate(posted,'saves')),''],['Follows gained',fmtNum(sum(posted,'follows')),'']].map(([l,v,s])=>`<div class="card pad v-kpi"><div class="v-label">${l}</div><div class="n">${v}</div><div class="s">${s}</div></div>`).join('')}</div>
+    <div class="card pad" style="overflow-x:auto;margin-bottom:14px"><table class="v-table"><tr><th>Topic</th><th>Posts</th><th>Avg views</th><th>Shares/1k</th><th>Saves/1k</th><th>Follows</th><th>Call</th></tr>${rows || '<tr><td colspan="7" class="empty">No posted VERUS posts with stats yet.</td></tr>'}</table></div>
+    <div class="card pad" style="overflow-x:auto"><h3 style="font-size:16px;margin-bottom:8px">Posts</h3><table class="v-table"><tr><th>Post</th><th>Date</th><th>Views</th><th>Shares/1k</th><th>Saves/1k</th><th>Call</th></tr>
+    ${recent.map(p=>{ const t = vTotals(p); return `<tr class="click" data-vact="statOpen" data-id="${p.id}"><td><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="v-dot" style="background:${vStage(p.topic).c}"></span><b>${esc(p.title)}</b></span><div class="tiny">${esc(vTopic(p.topic).name)}</div></td><td>${esc(fmtDay(p.date))}</td><td>${t?fmtNum(t.views):'—'}</td><td>${f1(vRate(p,'shares'))}</td><td>${f1(vRate(p,'saves'))}</td><td>${vDec(vCall(p))}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Nothing posted in this period.</td></tr>'}</table></div>`;
+}
+function openVStat(p){
+  const t = vTotals(p), c = vCall(p);
+  const m = openModal(`<div class="mh"><h3>${esc(p.title)}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="row" style="margin-bottom:12px">${vTopicChip(p.topic)}<span class="tiny">posted ${esc(fmtDay(p.date))} ${p.slot==='PM'?'18:00':'12:00'}</span></div>
+    <div style="overflow-x:auto"><table class="v-table"><tr><th>Platform</th>${VMET.map(([,l])=>`<th>${l}</th>`).join('')}<th>Shares/1k</th></tr>
+    ${VPLAT.filter(([pl])=>p.stats?.[pl]).map(([pl,n])=>{ const s = p.stats[pl], b = s.reach||s.views; return `<tr><td><b>${n}</b></td>${VMET.map(([k])=>`<td>${s[k]!=null?fmtNum(+s[k]):'—'}</td>`).join('')}<td>${b&&s.shares!=null?f1(s.shares/b*1000):'—'}</td></tr>`; }).join('')}
+    ${t?`<tr><td><b>Total</b></td>${VMET.map(([k])=>`<td><b>${fmtNum(t[k])}</b></td>`).join('')}<td><b>${f1(vRate(p,'shares'))}</b></td></tr>`:'<tr><td colspan="9" class="empty">No stats yet.</td></tr>'}</table></div>
+    <div class="card pad" style="margin-top:14px"><div class="row"><span class="v-label">Call</span>${vDec(c)}<span class="tiny">${c==='wait'?`made ${vset().callHours}h after posting`:`${f1(vRate(p,'shares'))} shares per 1k ${p.callOverride?'(changed by hand)':''}`}</span>
+      <select id="vs-over" style="width:auto;margin-left:auto"><option value="">Automatic</option>${['p2','hook','drop'].map(k=>`<option value="${k}" ${p.callOverride===k?'selected':''}>${VDEC[k]}</option>`).join('')}</select></div></div></div>
+    <div class="mf"><button class="btn" id="vs-edit">Edit stats</button><div class="sp"></div><button class="btn primary" id="vs-p2">＋ Make a part 2 idea</button></div>`);
+  $('#vs-over',m).onchange = async e => { await store.update('vposts', p.id, {callOverride:e.target.value}); toast('Call updated'); };
+  $('#vs-edit',m).onclick = () => { closeModal(false,true); openVPost(p); };
+  $('#vs-p2',m).onclick = async () => { await store.add('videas', {title:'Part 2: '+p.title, topic:+p.topic, format:p.format||'reel', notes:`Follow-up to "${p.title}" (${f1(vRate(p,'shares'))} shares per 1k).`, favs:[S.me.name], fromPost:p.id, createdBy:S.me.name, createdAt:Date.now()}); closeModal(true); toast('Part 2 idea added to Ideas'); };
+}
+
+// ---------- filming ----------
+const FGROUPS = [['🎙','Riverside session','Daniel + Gemma on Riverside',[2,8]],['🎥','To camera','Daniel or Gemma, phone or camera',[3,4,5,11,7]],['🎧','Voiceovers & screens','Record at home, then Send in',[1,9]],['🗂','Other','',[6,10]]];
+function viewVFilm(){
+  const items = S.vposts.filter(p=>p.status==='To film').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+  const known = FGROUPS.flatMap(g=>g[3]);
+  const groups = FGROUPS.map(([ic,n,s,ts],gi)=>[ic,n,s, items.filter(p=>ts.includes(+p.topic) || (gi===3 && !known.includes(+p.topic)))]).filter(g=>g[3].length);
+  const dFilm = [...new Set(S.ideas.filter(i=>i.filmDate && i.filmDate>=todayISO()).map(i=>i.filmDate))].sort();
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Built from everything marked "To film"</div><h2>Filming list</h2></div><span class="chip">${items.length} to film</span>
+    <button class="btn" data-vact="filmCopy">Copy list</button><button class="btn primary" data-vact="filmChat">Send list to the VERUS chat</button></div>
+    ${groups.length ? `<div class="v-grid3">${groups.map(([ic,n,s,ps])=>`<div class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="flex-wrap:nowrap"><span style="font-size:20px">${ic}</span><div><h3 style="font-size:16px">${n}</h3><div class="tiny">${s}</div></div></div>
+      ${ps.map(p=>{ const hide = vHideFor(p); return `<div class="v-row" style="flex-direction:column;align-items:flex-start;gap:3px;border-left:3px solid ${vStage(p.topic).c};cursor:pointer" data-vact="openPost" data-id="${p.id}"><span class="tiny">${esc(vTopic(p.topic).name)}${p.date?' · '+esc(fmtDay(p.date)):''}</span><b class="${hide?'v-hidden':''}">${esc(hide?'Hidden until the call':p.title)}</b>${hide?'<span class="chip">🔒 hidden from coaches</span>':''}<span class="tiny">${p.script?'Script ✓':'No script yet'}${p.voice?' · '+esc(p.voice):''}</span></div>`; }).join('')}</div>`).join('')}</div>` : '<div class="card empty">Nothing marked "To film" yet.</div>'}
+    <div class="card pad" style="margin-top:14px"><div class="v-label">Shared: Daniel's filming days</div><p class="muted" style="margin:8px 0 0">${dFilm.length ? dFilm.map(d=>`${esc(fmtDay(d))} (${S.ideas.filter(i=>i.filmDate===d).length} ideas)`).join(' · ') : 'None planned.'}</p></div>`;
+}
+function filmText(){
+  return S.vposts.filter(p=>p.status==='To film').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'))
+    .map(p=>`• ${vTopic(p.topic).name}: ${p.hidden?'(question hidden until the call)':p.title}${p.date?' ['+fmtDay(p.date)+']':''}`).join('\n');
+}
+
+// ---------- chat (shared by both sides) ----------
+const ROOMS = [['everyone','# Everyone'],['verus','# VERUS team'],['daniel',"# Daniel's side"]];
+function viewChat(){
+  const room = S.chatRoom, msgs = S.messages.filter(m=>(m.room||'everyone')===room).sort((a,b)=>a.at-b.at).slice(-200);
+  const fmt = t => esc(t).replace(/@(\w+)/g, '<b class="men">@$1</b>');
+  setTimeout(()=>{ const b = $('.v-msgs'); if (b) b.scrollTop = b.scrollHeight; }, 0);
+  return `<div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px" class="v-chatgrid">
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:3px"><div class="v-label" style="padding:4px 8px 8px">Chats · shared by both sides</div>
+      ${ROOMS.map(([k,l])=>`<button class="sb-nav ${room===k?'on':''}" data-vact="room" data-k="${k}">${l}</button>`).join('')}
+      <p class="tiny" style="padding:10px 8px 0">Use @Name to mention someone.</p></div>
+    <div class="card pad" style="display:flex;flex-direction:column;gap:14px"><h3>${esc(ROOMS.find(r=>r[0]===room)[1])}</h3>
+      <div class="v-msgs">${msgs.map(x=>`<div class="v-msg">${vav(x.by,32)}<div style="flex:1;min-width:0"><div class="row" style="gap:8px"><b>${esc(x.by)}</b><span class="tiny">${esc(new Date(x.at).toLocaleString('en-IE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>${x.by===S.me?.name?`<button class="icon-btn" data-vact="msgDel" data-id="${x.id}" aria-label="Delete message" style="margin-left:auto">✕</button>`:''}</div><div class="tx">${fmt(x.text)}</div></div></div>`).join('') || '<div class="empty">No messages yet.</div>'}</div>
+      <div class="row" style="flex-wrap:nowrap;align-items:flex-end"><textarea id="chat-in" rows="2" placeholder="Message… (Enter to send, Shift+Enter for a new line)" style="min-height:44px"></textarea><button class="btn primary" data-vact="chatSend">Send</button></div></div></div>`;
+}
+async function chatSend(){
+  const el = $('#chat-in'); const text = el?.value.trim(); if (!text) return;
+  el.value = ''; await store.add('messages', {room:S.chatRoom, text, by:S.me.name, at:Date.now(), mentions:(text.match(/@(\w+)/g)||[]).map(x=>x.slice(1))});
+}
+
+// ---------- VERUS settings ----------
+function viewVSettings(){
+  const v = vset(), members = S.settings?.members || [];
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">VERUS Performance side</div><h2>Settings</h2></div></div>
+    <div class="v-grid3">
+      <div class="card pad"><h3 style="font-size:16px;margin-bottom:10px">People</h3>
+        ${members.map((x,i)=>`<div class="field"><div class="row" style="flex-wrap:nowrap">${vav(x.name,26)}<b>${esc(x.name)}</b><span class="tiny" style="margin-left:auto">approves</span><button class="v-tg ${v.approvers.includes(x.name)?'on':''}" data-vact="apprTg" data-n="${esc(x.name)}" aria-label="Approves VERUS posts"></button></div>
+          <input type="email" placeholder="Google sign-in email" value="${esc(x.email||'')}" data-vchg="memEmail" data-i="${i}" style="margin-top:6px"></div>`).join('')}
+        <p class="tiny">New people also need adding to the team list in the Firestore rules before they can sign in.</p>
+        <h3 style="font-size:16px;margin:16px 0 10px">Weekly rhythm</h3>
+        ${[['paperDue','Research paper due'],['dropDue','Monday info drop due'],['approveBy','Approval deadline']].map(([k,l])=>`<div class="field"><label class="f">${l}</label><input value="${esc(v[k])}" data-vchg="vtxt" data-k="${k}"></div>`).join('')}</div>
+      <div class="card pad"><h3 style="font-size:16px;margin-bottom:10px">Decision lines</h3>
+        <div class="grid3"><div class="field"><label class="f">Part 2 at</label><input type="number" step="0.5" value="${v.lines.p2}" data-vchg="vline" data-k="p2"></div><div class="field"><label class="f">Drop under</label><input type="number" step="0.5" value="${v.lines.drop}" data-vchg="vline" data-k="drop"></div><div class="field"><label class="f">Call after (h)</label><input type="number" value="${v.callHours}" data-vchg="vline" data-k="callHours"></div></div>
+        <p class="tiny">Shares per 1,000 reach (views when reach is missing).</p>
+        <h3 style="font-size:16px;margin:16px 0 10px">Stats sync</h3>
+        <p class="muted" style="margin:0">Pulled from Metricool every 6 hours by a scheduled Claude task on Milo's Mac and written into each post. Last run: <b>${esc(v.lastSync||'not run yet')}</b>.</p>
+        <h3 style="font-size:16px;margin:16px 0 10px">Phone notifications</h3>
+        <p class="muted" style="margin:0">Coming next: approvals, changes asked, paper due, posts that take off and @mentions, same no-app setup as the Éanna calendar.</p></div>
+      <div class="card pad"><h3 style="font-size:16px;margin-bottom:10px">Weekly template</h3><p class="tiny" style="margin-top:0">Which topic goes in each slot when you press "Fill empty slots".</p>
+        ${VDAYS.map(dn=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><b style="width:36px">${dn}</b>${['AM','PM'].map(sl=>`<select data-vchg="vtpl" data-k="${dn}-${sl}" aria-label="${dn} ${sl}" style="min-height:34px;padding:4px 8px"><option value="">—</option>${vTopics().map(t=>`<option value="${t.n}" ${+v.template[`${dn}-${sl}`]===+t.n?'selected':''}>${sl} · ${esc(t.name)}</option>`).join('')}</select>`).join('')}</div>`).join('')}</div>
+    </div>`;
+}
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-vact]'); if (!t) return;
+  if (t.closest('summary')) e.preventDefault();
+  const a = t.dataset.vact, id = t.dataset.id;
+  const post = () => S.vposts.find(x=>x.id===id);
+  switch (a) {
+    case 'wk': S.vwk = +t.dataset.d===0 ? iso(mondayOf(new Date())) : iso(addDays(parseISO(S.vwk), +t.dataset.d)); renderView(); break;
+    case 'newPost': openVPost({date:t.dataset.date, slot:t.dataset.slot, topic:+t.dataset.topic||1}); break;
+    case 'openPost': { e.stopPropagation(); const p = post(); if (p) { closeModal(false,true); openVPost(p); } break; }
+    case 'fillWeek': t.disabled = true; await vFillWeek(); break;
+    case 'fromDaniel': openFromDaniel(); break;
+    case 'vif': { const k = t.dataset.k; if (k==='unused') S.vif.unused = !S.vif.unused; else S.vif[k] = t.dataset.v; renderView(); break; }
+    case 'fav': { e.stopPropagation(); const i = S.videas.find(x=>x.id===id); if (!i) break; const f = new Set(i.favs||[]); f.has(S.me.name) ? f.delete(S.me.name) : f.add(S.me.name); await store.update('videas', id, {favs:[...f]}); break; }
+    case 'ideaNew': openVIdea(); break;
+    case 'ideaEdit': openVIdea(S.videas.find(x=>x.id===id)); break;
+    case 'ideaToCal': { const i = S.videas.find(x=>x.id===id); if (i) openVPost({title:i.title, topic:+i.topic, format:i.format, notes:i.notes, ideaId:i.id, date:todayISO()}); break; }
+    case 'sendIn': openSendIn(+t.dataset.topic||0); break;
+    case 'sendDone': { const x = S.vsend.find(y=>y.id===id); if (x) await store.update('vsend', id, {done:!x.done}); break; }
+    case 'lb': lightbox(t.dataset.full); break;
+    case 'dropSave': { const wk = iso(mondayOf(new Date())), data = Object.fromEntries(DROPF.map(([k])=>[k, $('#vd-'+k).value.trim()]));
+      if (!Object.values(data).some(Boolean)) { toast('Fill in at least one box','err'); break; }
+      const mine = S.vdrops.find(d=>d.week===wk && d.by===S.me.name);
+      if (mine) await store.update('vdrops', mine.id, {...data, at:Date.now()}); else await store.add('vdrops', {...data, week:wk, by:S.me.name, at:Date.now()});
+      toast('Monday drop sent'); break; }
+    case 'permNew': openPerm(); break;
+    case 'permEdit': openPerm(S.vperms.find(x=>x.id===id)); break;
+    case 'permUse': { const p = S.vperms.find(x=>x.id===id); if (!p) break; const k = t.dataset.k; await store.update('vperms', id, {uses:{...(p.uses||{}), [k]: USE_NEXT[p.uses?.[k]||'no']}}); break; }
+    case 'paperSave': { const data = Object.fromEntries(RF.map(([k])=>[k, $('#vr-'+k).value.trim()]));
+      if (!data.title) { $('#vr-err').textContent = 'Add the paper title.'; break; }
+      await store.add('vresearch', {...data, by:$('#vr-by').value, week:iso(mondayOf(new Date())), stage:'in', at:Date.now()}); toast('Paper sent to Milo'); break; }
+    case 'paperOpen': { const r = S.vresearch.find(x=>x.id===id); if (r) openPaper(r); break; }
+    case 'appr': { const p = post(); if (!p) break;
+      if (t.dataset.v==='changes') { const note = await askText('What needs changing?'); if (note===null) break; if (note) await store.update('vposts', id, {vnotes:[...(p.vnotes||[]), {id:uid(), t:'', by:S.me.name, text:note, at:Date.now()}]}); }
+      await vApprove(S.vposts.find(x=>x.id===id), t.dataset.v); break; }
+    case 'newVer': { const p = post(); if (p) { await store.update('vposts', id, {status: p.stage==='script' ? 'Script approval' : 'For approval', approvals:{}, version:(p.version||1)+1, sentAt:Date.now()}); toast('New version sent for approval'); } break; }
+    case 'noteAdd': { const p = post(); const x = $('#nt-x-'+id).value.trim(), tt = $('#nt-t-'+id).value.trim(); if (!p || !x) break;
+      await store.update('vposts', id, {vnotes:[...(p.vnotes||[]), {id:uid(), t:tt, by:S.me.name, text:x, at:Date.now()}]}); break; }
+    case 'noteDone': { const p = post(); if (!p) break; await store.update('vposts', id, {vnotes:(p.vnotes||[]).map(n=>n.id===t.dataset.n?{...n, done:!n.done}:n)}); break; }
+    case 'seek': { const v = $('#vid-'+id), s = parseWatch(t.dataset.t); if (v && s!=null) { v.currentTime = s; v.play().catch(()=>{}); } else toast('Open the video at '+t.dataset.t); break; }
+    case 'rsel': S.vrSel = +t.dataset.n; renderView(); window.scrollTo(0,0); break;
+    case 'topicEdit': openTopicEditor(vTopic(S.vrSel)); break;
+    case 'topicNew': openTopicEditor(); break;
+    case 'ruleAdd': { const tp = vTopic(S.vrSel); const r = await askText('New rule'); if (r) await vTopicSet(tp, 'rules', 'Rule added', [...(tp.rules||[]), r]); break; }
+    case 'ruleEdit': { const tp = vTopic(S.vrSel), i = +t.dataset.i; const r = await askText('Edit rule', tp.rules[i]); if (r && r!==tp.rules[i]) { const rs = [...tp.rules]; rs[i] = r; await vTopicSet(tp, 'rules', 'Rule changed', rs); } break; }
+    case 'ruleDel': { const tp = vTopic(S.vrSel), i = +t.dataset.i; if (!await askConfirm(`Remove the rule "${tp.rules[i]}"?`, 'Remove')) break; await vTopicSet(tp, 'rules', 'Rule removed', tp.rules.filter((_,j)=>j!==i)); break; }
+    case 'pick': { const tp = vTopic(S.vrSel); const s = (tp.styles||[]).find(x=>x.id===t.dataset.s); if (!s) break; const nx = PICK_NEXT[s.pick||'✓'];
+      await store.update('vtopics', tp.id, {styles:tp.styles.map(x=>x.id===s.id?{...x, pick:nx}:x)}); await vLog(tp,'styles',`Style "${s.name}" marked ${nx}`, s.pick||'✓', nx); break; }
+    case 'styleDel': { const tp = vTopic(S.vrSel); const s = (tp.styles||[]).find(x=>x.id===t.dataset.s); if (!s || !await askConfirm(`Remove the style "${s.name}"?`,'Remove')) break;
+      await store.update('vtopics', tp.id, {styles:tp.styles.filter(x=>x.id!==s.id)}); await vLog(tp,'styles','Style removed', s.name, ''); break; }
+    case 'undo': { const h = S.vhistory.find(x=>x.id===id); const tp = h && S.vtopics.find(x=>+x.n===+h.topic); if (!tp) { toast('That topic no longer exists','err'); break; }
+      await store.update('vtopics', tp.id, {[h.field]: h.before}); await store.update('vhistory', h.id, {undone:true}); await vLog(tp, h.field, 'Undo: '+h.label, h.after, h.before); toast('Undone'); break; }
+    case 'vstp': S.vstp = +t.dataset.d; renderView(); break;
+    case 'statOpen': { const p = post(); if (p) openVStat(p); break; }
+    case 'filmCopy': copyText(filmText() || 'Nothing to film.', 'Filming list'); break;
+    case 'filmChat': { const tx = filmText(); if (!tx) { toast('Nothing to film yet'); break; } await store.add('messages', {room:'verus', text:'🎥 Filming list\n'+tx, by:S.me.name, at:Date.now(), mentions:[]}); toast('Sent to # VERUS team'); break; }
+    case 'room': S.chatRoom = t.dataset.k; renderView(); break;
+    case 'chatSend': await chatSend(); break;
+    case 'msgDel': if (await askConfirm('Delete this message?')) await store.remove('messages', id); break;
+    case 'apprTg': { const n = t.dataset.n; await saveSettings(s => { const v = {...VDEF(), ...(s.verus||{})}; const set = new Set(v.approvers); set.has(n) ? set.delete(n) : set.add(n); v.approvers = [...set]; s.verus = v; }); break; }
+  }
+});
+document.addEventListener('change', async e => {
+  const t = e.target.closest('[data-vchg]'); if (!t) return;
+  const k = t.dataset.k;
+  switch (t.dataset.vchg) {
+    case 'vifq': S.vif.q = t.value.trim(); renderView(); break;
+    case 'memEmail': { const i = +t.dataset.i; await saveSettings(s => { if (s.members[i]) s.members[i].email = t.value.trim().toLowerCase(); }); toast('Saved'); break; }
+    case 'vtxt': await saveSettings(s => { s.verus = {...VDEF(), ...(s.verus||{}), [k]: t.value.trim()}; }); toast('Saved'); break;
+    case 'vline': { const v = num(t.value); if (v==null) break; await saveSettings(s => { const x = {...VDEF(), ...(s.verus||{})}; if (k==='callHours') x.callHours = v; else x.lines = {...VDEF().lines, ...(x.lines||{}), [k]: v}; s.verus = x; }); toast('Saved'); break; }
+    case 'vtpl': await saveSettings(s => { const x = {...VDEF(), ...(s.verus||{})}; x.template = {...VTEMPLATE, ...(x.template||{}), [k]: t.value ? +t.value : ''}; s.verus = x; }); toast('Saved'); break;
+    case 'styleUp': { const file = t.files[0]; if (!file) break; const tp = vTopic(S.vrSel); const name = await askText('Name this style', file.name.replace(/\.[^.]+$/,'')); if (name===null) break;
+      toast('Uploading…'); try { const img = await uploadImage(file); await store.update('vtopics', tp.id, {styles:[...(tp.styles||[]), {id:uid(), name:name||'Style', img, pick:'✓'}]}); await vLog(tp,'styles','Style added','',name); toast('Style added'); } catch(err){ toast('Upload failed: '+err.message,'err'); } break; }
+  }
+});
+document.addEventListener('keydown', e => { if (e.target?.id==='chat-in' && e.key==='Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); } });
+
+// ---------- stats sync (2026-11-30): a scheduled Claude task pulls Metricool every 6 hours and calls window.hubSync.apply ----------
+const scOf = u => { const s = String(u||''); const m = s.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/) || s.match(/\/video\/(\d+)/); return m ? m[1] : s.replace(/[?#].*$/,'').replace(/\/$/,''); };
+const rowDate = at => `${at.slice(0,4)}-${at.slice(4,6)}-${at.slice(6,8)}`;
+const rowTime = at => `${at.slice(8,10)}:${at.slice(10,12)}`;
+const capTitle = c => { const l = String(c||'').split('\n').map(x=>x.trim()).find(Boolean) || 'Untitled post'; return l.length > 90 ? l.slice(0,87)+'…' : l; };
+const capKey = c => String(c||'').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30);
+const statOf = r => { const o = {}; ['views','reach','likes','comments','shares','saves','follows','avgWatch'].forEach(k => { if (r[k]!=null && r[k]!=='' && !isNaN(+r[k])) o[k] = +r[k]; }); return o; };
+const postLinks = p => [p.link, ...(p.igPosts||[]).map(x=>x.u), ...Object.values(p.links||{})].filter(Boolean).map(scOf);
+const syncLabel = () => new Date().toLocaleString('en-IE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+window.hubSync = {
+  ready(){ return !!(store && S.settings && S.me && ['posts','vposts'].every(c => S.loaded.has(c))); },
+  who(){ return {mode: store?.mode, me: S.me?.name, posts: S.posts.length, vposts: S.vposts.length, lastDaniel: S.settings?.lastSync || '', lastVerus: S.settings?.verus?.lastSync || ''}; },
+  async apply(side, rows){
+    if (!this.ready()) return {error:'hub not loaded or not signed in'};
+    const verus = side === 'verus', coll = verus ? 'vposts' : 'posts', list = () => verus ? S.vposts : S.posts;
+    const res = {side, rows: rows.length, updated:0, linked:0, added:0, skipped:0}, undo = [];
+    const sorted = rows.slice().sort((a,b) => (a.pl==='ig'?0:1) - (b.pl==='ig'?0:1));
+    for (const r of sorted) {
+      if (!r.url || !r.at) { res.skipped++; continue; }
+      const sc = scOf(r.url), date = rowDate(String(r.at)), st = statOf(r), slot = +String(r.at).slice(8,10) >= 15 ? 'PM' : 'AM';
+      let p = list().find(x => postLinks(x).includes(sc));
+      if (!p) {
+        const cands = list().filter(x => x.date===date && !(x.links||{})[r.pl] && !(r.pl==='ig' && x.link) && x.source!=='manual' && (verus || (x.platforms||['ig']).includes(r.pl)));
+        if (cands.length === 1) p = cands[0];
+        else if (cands.length > 1 && verus) { const c2 = cands.filter(x => (x.slot||'AM')===slot); if (c2.length === 1) p = c2[0]; }
+        if (!p && r.pl !== 'ig' && r.cap) { const k = capKey(r.cap); if (k.length >= 12) p = list().find(x => x.date && Math.abs(parseISO(x.date) - parseISO(date)) <= 864e5 && !(x.links||{})[r.pl] && [x.caption, x.notes, x.title].some(t => capKey(t) && (capKey(t).startsWith(k.slice(0,20)) || k.startsWith(capKey(t).slice(0,20))))); }
+        if (p) res.linked++;
+      }
+      if (p) {
+        undo.push({id:p.id, stats: p.stats||{}, links: p.links||{}, link: p.link||'', status: p.status||'', platforms: p.platforms||null});
+        const patch = {stats: {...(p.stats||{}), [r.pl]: {...(p.stats?.[r.pl]||{}), ...st}}, links: {...(p.links||{}), [r.pl]: r.url}, statsAt: Date.now()};
+        if (r.pl==='ig' && !verus && !p.link) patch.link = r.url;
+        if (p.status !== 'Posted' && date <= todayISO()) { patch.status = 'Posted'; if (verus) patch.postedAt = Date.now(); }
+        if (!verus && !(p.platforms||[]).includes(r.pl)) patch.platforms = [...(p.platforms||[]), r.pl];
+        await store.update(coll, p.id, patch); res.updated++;
+      } else if (!verus && r.pl !== 'ig') { res.skipped++; }
+      else {
+        const base = {title: capTitle(r.cap), date, status:'Posted', format: r.fmt || 'reel', stats: {[r.pl]: st}, links: {[r.pl]: r.url}, statsAt: Date.now(), notes: r.cap || '', createdBy: 'Metricool sync', createdAt: Date.now()};
+        const id = verus ? await store.add('vposts', {...base, topic:0, slot, postedAt: Date.now(), version:1})
+                         : await store.add('posts', {...base, time: rowTime(String(r.at)), link: r.pl==='ig' ? r.url : '', caption: r.cap || '', source:'calendar', platforms:[r.pl], funnelId:'', typeId:'', recycle:''});
+        undo.push({id, added:true}); res.added++;
+      }
+    }
+    try { localStorage.setItem('hubsync_undo_'+side, JSON.stringify({at: Date.now(), coll, undo})); } catch {}
+    const label = syncLabel();
+    await saveSettings(s => { if (verus) s.verus = {...VDEF(), ...(s.verus||{}), lastSync: label}; else s.lastSync = label; });
+    return res;
+  },
+  async undo(side){
+    let u = null; try { u = JSON.parse(localStorage.getItem('hubsync_undo_'+side)); } catch {}
+    if (!u) return 'nothing to undo';
+    for (const x of u.undo) { if (x.added) await store.remove(u.coll, x.id); else { const patch = {stats:x.stats, links:x.links, status:x.status}; if (u.coll==='posts') { patch.link = x.link; if (x.platforms) patch.platforms = x.platforms; } await store.update(u.coll, x.id, patch); } }
+    localStorage.removeItem('hubsync_undo_'+side); return `undid ${u.undo.length}`;
+  }
+};
+
 const VIEWS = { calendar:viewCalendar, ideas:viewIdeas, filming:viewFilming, youtube:viewYouTube, word:viewWord, library:viewLibrary, stats:viewReview, weekly:viewWeekly, plan:viewPlan, reflections:viewReflections, settings:viewSettings };
+Object.assign(VIEWS, {home:viewHome, chat:viewChat, v_calendar:viewVCalendar, v_ideas:viewVIdeas, v_send:viewVSend, v_drop:viewVDrop, v_perms:viewVPerms, v_research:viewVResearch, v_flow:viewVFlow, v_approval:viewVApproval, v_rules:viewVRules, v_history:viewVHistory, v_stats:viewVStats, v_film:viewVFilm, v_chat:viewChat, v_settings:viewVSettings});
 
 // ---------- settings helpers ----------
 async function saveSettings(mut){ const s = clean(S.settings); mut(s); S.settings = s; requestRender(); try { await store.setSettings(s); } catch(e){ toast('Could not save settings: '+e.message,'err'); } }
@@ -2547,11 +3421,11 @@ function resolveMe(){
 function startSync(){
   store.subscribe('settings', async (data, meta) => {
     if (!data) { if (!meta?.fromCache) await seedEverything(); return; }
-    S.settings = data; S.loaded.add('settings'); resolveMe(); setTimeout(maybeMigrate, 0); setTimeout(applyIgSync, 0);
+    S.settings = data; S.loaded.add('settings'); setTimeout(maybeSeedVerus, 0); resolveMe(); setTimeout(maybeMigrate, 0); setTimeout(applyIgSync, 0);
     if (!S.me) { let n = null; try { n = localStorage.getItem('verus_demo_user'); } catch {} S.me = {name: data.members.find(x=>x.name===n)?.name || data.members[0]?.name || 'Milo', email:''}; }
     requestRender();
   });
-  COLLS.forEach(c => store.subscribe(c, list => { S[c] = list; S.loaded.add(c); if (S.settings) requestRender(); if (c==='ideas') setTimeout(maybeMigrate, 0); if (c==='posts') { applyIgSync(); setTimeout(autoPostPast, 1500); } }));
+  COLLS.forEach(c => store.subscribe(c, list => { S[c] = list; S.loaded.add(c); if (S.settings) requestRender(); if (c==='ideas') setTimeout(maybeMigrate, 0); if (c==='vtopics'||c==='videas') setTimeout(maybeSeedVerus, 0); if (c==='posts') { applyIgSync(); setTimeout(autoPostPast, 1500); } }));
   setInterval(autoPostPast, 60*60*1000);
 }
 function showDenied(){
