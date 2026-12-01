@@ -1825,7 +1825,7 @@ function libRow(p){
           ${p.link?`<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener" data-act="extLink">Open video ↗</a>`:''}
           <button class="btn sm primary" data-act="openPost" data-id="${p.id}">Edit</button>
           <button class="btn sm primary" data-act="postAgain" data-id="${p.id}">📅 Post again</button>
-          <button class="btn sm" data-act="repostToday" data-id="${p.id}">Reposted today</button>
+          <button class="btn sm" data-act="repostToday" data-id="${p.id}">📅 Repost today</button>
         </div>
       </div>
     </div>
@@ -3012,7 +3012,7 @@ document.addEventListener('click', async e => {
     case 'followDel': if (await askConfirm('Delete this follower log?')) await store.remove('followers', id); break;
     case 'copyHook': { const h = t.dataset.h; try { await navigator.clipboard.writeText(h); toast('Hook copied'); } catch { toast(h); } break; }
     case 'postAgain': { e.stopPropagation(); const o = S.posts.find(x=>x.id===id); if (o) openPostEditor({repostOf: o.id, date:''}, {repostFrom: o.id}); break; }
-    case 'repostToday': { const p = S.posts.find(x=>x.id===id); await store.update('posts', id, {lastPosted: todayISO(), repostsManual: (p?.repostsManual||0)+1}); toast('Marked as reposted today'); break; }
+    case 'repostToday': { e.stopPropagation(); const p = S.posts.find(x=>x.id===id); if (!p) break; const o = p.repostOf ? (S.posts.find(x=>x.id===p.repostOf)||p) : p; openPostEditor({repostOf: o.id, date: todayISO()}, {repostFrom: o.id}); break; } // 2026-12-01: opens a repost on today's calendar instead of only marking it
     case 'secAll': { const ds = $$('#view details.sec'); const top = ds.filter(d=>!d.classList.contains('sub')); const open = !top.some(d=>d.open);
       ds.forEach(d => { d.open = open; OPEN[d.dataset.sec] = open; }); try { localStorage.setItem('verus_sections', JSON.stringify(OPEN)); } catch {} syncAllLabel(); break; }
     case 'site': S.view = t.dataset.site==='review' ? lastReview : SITES[t.dataset.site].views[0][0]; setHash(S.view); closeModal(false,true); renderShell(); renderView(); window.scrollTo(0,0); break;
