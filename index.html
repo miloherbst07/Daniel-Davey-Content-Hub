@@ -2875,7 +2875,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('keydown', e => { if (e.target?.id==='chat-in' && e.key==='Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); } });
 
 // ---------- stats sync (2026-11-30): a scheduled Claude task pulls Metricool every 6 hours and calls window.hubSync.apply ----------
-const scOf = u => { const s = String(u||''); const m = s.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/) || s.match(/\/video\/(\d+)/); return m ? m[1] : s.replace(/[?#].*$/,'').replace(/\/$/,''); };
+const scOf = u => { const s = String(u||''); const m = s.match(/\/(?:reel|reels|p|tv|shorts)\/([A-Za-z0-9_-]+)/) || s.match(/[?&]v=([A-Za-z0-9_-]{6,})/) || s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || s.match(/\/videos?\/(\d+)/); return m ? m[1] : s.replace(/[?#].*$/,'').replace(/\/$/,''); };
 const rowDate = at => `${at.slice(0,4)}-${at.slice(4,6)}-${at.slice(6,8)}`;
 const rowTime = at => `${at.slice(8,10)}:${at.slice(10,12)}`;
 const capTitle = c => { const l = String(c||'').split('\n').map(x=>x.trim()).find(Boolean) || 'Untitled post'; return l.length > 90 ? l.slice(0,87)+'…' : l; };
@@ -2884,6 +2884,7 @@ const statOf = r => { const o = {}; ['views','reach','likes','comments','shares'
 const postLinks = p => [p.link, ...(p.igPosts||[]).map(x=>x.u), ...Object.values(p.links||{})].filter(Boolean).map(scOf);
 const syncLabel = () => new Date().toLocaleString('en-IE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 window.hubSync = {
+  version: '2026-12-01', // no-duplicate matching + Facebook/YouTube stats
   ready(){ return !!(store && S.settings && S.me && ['posts','vposts'].every(c => S.loaded.has(c))); },
   who(){ return {mode: store?.mode, me: S.me?.name, posts: S.posts.length, vposts: S.vposts.length, lastDaniel: S.settings?.lastSync || '', lastVerus: S.settings?.verus?.lastSync || ''}; },
   async apply(side, rows){
@@ -2896,10 +2897,22 @@ window.hubSync = {
       const sc = scOf(r.url), date = rowDate(String(r.at)), st = statOf(r), slot = +String(r.at).slice(8,10) >= 15 ? 'PM' : 'AM';
       let p = list().find(x => postLinks(x).includes(sc));
       if (!p) {
-        const cands = list().filter(x => x.date===date && !(x.links||{})[r.pl] && !(r.pl==='ig' && x.link) && x.source!=='manual' && (verus || (x.platforms||['ig']).includes(r.pl)));
+        // 2026-12-01: match to the ONE calendar video, never duplicate it.
+        // Same day: closest posting time (2+ posts a day), then caption, and if it's still unclear skip instead of adding.
+        const cands = list().filter(x => x.date===date && !(x.links||{})[r.pl] && !(r.pl==='ig' && x.link) && x.source!=='manual' && !x.mergedInto && (verus || (x.platforms||['ig']).includes(r.pl)));
+        const mins = t => { const m = String(t||'').match(/^(\d{1,2}):(\d{2})/); return m ? (+m[1])*60 + (+m[2]) : null; };
+        const rt = (+String(r.at).slice(8,10))*60 + (+String(r.at).slice(10,12));
+        const capHit = x => { const k = capKey(r.cap); return k.length >= 12 && [x.caption, x.notes, x.title].some(t => capKey(t) && (capKey(t).startsWith(k.slice(0,20)) || k.startsWith(capKey(t).slice(0,20)))); };
         if (cands.length === 1) p = cands[0];
-        else if (cands.length > 1 && verus) { const c2 = cands.filter(x => (x.slot||'AM')===slot); if (c2.length === 1) p = c2[0]; }
-        if (!p && r.pl !== 'ig' && r.cap) { const k = capKey(r.cap); if (k.length >= 12) p = list().find(x => x.date && Math.abs(parseISO(x.date) - parseISO(date)) <= 864e5 && !(x.links||{})[r.pl] && [x.caption, x.notes, x.title].some(t => capKey(t) && (capKey(t).startsWith(k.slice(0,20)) || k.startsWith(capKey(t).slice(0,20))))); }
+        else if (cands.length > 1) {
+          if (verus) { const c2 = cands.filter(x => (x.slot||'AM')===slot); if (c2.length === 1) p = c2[0]; }
+          if (!p) { const c3 = cands.filter(capHit); if (c3.length === 1) p = c3[0]; }
+          if (!p) { const timed = cands.map(x => ({x, d: mins(x.time) ?? (x.slot ? (x.slot==='PM' ? 19*60 : 8*60+30) : null)})).filter(o => o.d !== null).map(o => ({x:o.x, d:Math.abs(o.d - rt)})).sort((a,b)=>a.d-b.d);
+            if (timed.length && timed[0].d <= 240 && (timed.length === 1 || timed[1].d - timed[0].d >= 60)) p = timed[0].x; }
+        }
+        if (!p && r.cap) p = list().find(x => x.date && Math.abs(parseISO(x.date) - parseISO(date)) <= 864e5 && !(x.links||{})[r.pl] && !(r.pl==='ig' && x.link) && x.source!=='manual' && !x.mergedInto && capHit(x));
+        if (!p && cands.length > 1) { res.skipped++; (res.unclear = res.unclear || []).push(r.pl+' '+date+' '+String(r.cap||'').slice(0,40)); continue; }
+        if (!p && r.pl !== 'ig' && r.pl !== 'tt') { res.skipped++; continue; } // Facebook / YouTube never create new videos
         if (p) res.linked++;
       }
       if (p) {
