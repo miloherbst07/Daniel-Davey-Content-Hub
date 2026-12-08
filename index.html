@@ -651,6 +651,173 @@ header.top{display:none}
 del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 @media (max-width:900px){.v-rulesgrid,.v-chatgrid{grid-template-columns:1fr!important}}
 .home{min-height:calc(100vh - 80px)}
+/* ===================== 2026-12-08 VP Creation studio ===================== */
+:root{--vio:#B79CFF;--vioSoft:rgba(183,156,255,.13)}
+.home-panes.four{gap:24px}
+.home-panes.four .pane{width:300px;height:380px;gap:24px}
+.home-panes.four .pane .ring{width:170px;height:170px}
+.home-panes.four .pane h2{font-size:24px;text-align:center}
+.pane .ring .cr{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#5b47a8,#1d1640);font-size:64px;color:#d9ccff}
+.pane .ring .yt{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#7a2020,#2a0c0c)}
+.pane.vio:hover{border-color:rgba(183,156,255,.55)}
+.pane.dim{opacity:.6}
+.pane .soon{position:absolute;top:18px;right:18px;color:#F3B95F;border-color:rgba(243,185,95,.5)}
+.home .hint{color:var(--ink3);font-size:13px;margin-top:-16px;text-align:center}
+@media (max-width:1320px){.home-panes.four .pane{width:260px;height:330px}.home-panes.four .pane .ring{width:140px;height:140px}}
+@media (max-width:560px){.home-panes.four .pane{width:calc(50vw - 24px);height:220px;gap:12px}.home-panes.four .pane .ring{width:96px;height:96px}.home-panes.four .pane h2{font-size:16px}.pane .ring .cr{font-size:38px}}
+.shell.side-create .sb-nav.on{background:linear-gradient(180deg,rgba(183,156,255,.18),rgba(183,156,255,.06));box-shadow:inset 0 0 0 1px rgba(183,156,255,.3)}
+.shell.side-create .sb-nav .badge{background:var(--vioSoft);color:var(--vio)}
+.shell.side-create #subtabs button.on{background:var(--vioSoft);border-color:rgba(183,156,255,.45)}
+.sb-head .cic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a2f6b,#1a1533);box-shadow:0 0 0 2px rgba(183,156,255,.35);font-size:18px;color:#d9ccff;flex:none}
+.sb-sec{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink3);margin:14px 12px 4px;text-transform:uppercase}
+@media (max-width:900px){.sb-sec{display:none}}
+.btn.vio{background:radial-gradient(120% 140% at 50% 0%,#5b47a8,#2e2361);border-color:rgba(183,156,255,.45);color:#fff}
+.btn.vio:hover{box-shadow:0 0 22px rgba(183,156,255,.28);border-color:rgba(183,156,255,.7)}
+.chip.vio{color:var(--vio);border-color:rgba(183,156,255,.45)}
+.chip.reach{color:var(--reach);border-color:rgba(33,216,185,.4)}.chip.trust{color:var(--trust);border-color:rgba(127,168,255,.4)}.chip.sell{color:var(--sell);border-color:rgba(243,185,95,.4)}
+.chip.fill{background:var(--mint);color:#05221f;border-color:var(--mint)}
+.chip.gold{color:#F3B95F;border-color:rgba(243,185,95,.5)}
+.c-sub{color:var(--ink3);font-size:13px;margin-top:2px}
+.c-board{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.c-col{min-height:200px;border-radius:16px;padding:4px;transition:background .15s}
+.c-col.drop{background:var(--vioSoft);outline:1px dashed rgba(183,156,255,.5)}
+.c-col h4{display:flex;justify-content:space-between;margin:0 6px 10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.c-card{padding:12px 13px;margin-bottom:10px;border-radius:14px;cursor:pointer;background:linear-gradient(180deg,rgba(18,41,44,.9),rgba(15,33,36,.9));border:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.c-card:hover{border-color:rgba(183,156,255,.45)}
+.c-card[draggable=true]{cursor:grab}
+.c-card .t{font-weight:800;font-size:13.5px;line-height:1.3}
+.c-card .tags{display:flex;gap:5px;flex-wrap:wrap}
+.c-card img.th{width:100%;height:96px;object-fit:cover;border-radius:10px}
+.c-work{font-size:11.5px;color:var(--vio);font-weight:700}
+.c-work.q{color:#F3B95F}
+.c-banner{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:16px;border-color:rgba(183,156,255,.35)}
+.c-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.c-src{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.c-drop{border:2px dashed rgba(183,156,255,.35);border-radius:14px;padding:20px;text-align:center;color:var(--ink2);cursor:pointer;display:block}
+.c-drop:hover{border-color:rgba(183,156,255,.7)}
+.c-rec{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:12px;padding:10px 12px;margin-top:12px}
+.c-recbtn{width:36px;height:36px;border-radius:50%;border:0;background:#c0392b;color:#fff;cursor:pointer;flex:none;font-size:14px}
+.c-recbtn.on{animation:cpulse 1s infinite}
+@keyframes cpulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.25)}}
+.c-wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,rgba(183,156,255,.7) 0 2px,transparent 2px 5px);opacity:.35;border-radius:4px}
+.c-wave.on{opacity:1;animation:cwave .6s linear infinite}
+@keyframes cwave{to{background-position:10px 0}}
+.c-steps{margin:10px 0 0 18px;line-height:1.75;font-size:13px;color:var(--ink2)}
+.c-paper{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,260px) 150px;gap:16px;align-items:center;padding:16px 18px;cursor:pointer}
+.c-paper:hover{border-color:rgba(183,156,255,.45)}
+.c-paper.sel{border-color:rgba(183,156,255,.6);background:linear-gradient(180deg,rgba(40,34,70,.6),rgba(15,33,36,.9))}
+.c-pdf{width:54px;height:68px;border-radius:6px;background:#F2F4F1;position:relative;overflow:hidden}
+.c-pdf::before{content:"";position:absolute;left:8px;right:8px;top:10px;height:4px;background:#9aa;box-shadow:0 9px 0 #bcc,0 18px 0 #bcc,0 27px 0 #bcc,0 36px 0 #21D8B9}
+@media (max-width:900px){.c-paper{grid-template-columns:54px 1fr}.c-paper>:nth-child(3),.c-paper>:nth-child(4){grid-column:1/-1;text-align:left!important}}
+.c-open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+@media (max-width:900px){.c-open{grid-template-columns:1fr}}
+.c-split{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.c-split{grid-template-columns:1fr}}
+.c-li{padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.c-li.sel{border-color:rgba(183,156,255,.5);background:linear-gradient(180deg,rgba(40,34,70,.55),rgba(15,33,36,.9))}
+.c-beats{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,230px);gap:0 14px}
+.c-beats>div{padding:11px 0;border-bottom:1px solid var(--line)}
+.c-beats .h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:800;padding-top:4px}
+.c-beats .b{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vio);font-weight:800}
+.c-beats .say{font-size:14.5px;line-height:1.45}
+.c-beats .scr{font-size:12px;color:var(--ink3);line-height:1.4}
+.c-beats [contenteditable=true]{outline:1px dashed rgba(183,156,255,.4);border-radius:6px;padding:2px 4px}
+.c-beats .old{opacity:.55;text-decoration:line-through}
+@media (max-width:700px){.c-beats{grid-template-columns:44px 1fr}.c-beats .scr{grid-column:2}.c-beats .h:nth-child(3){display:none}}
+.c-check{padding:10px 14px;margin-top:14px;border-color:rgba(243,185,95,.45)}
+.c-proj{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:18px;align-items:start}
+@media (max-width:1250px){.c-proj{grid-template-columns:minmax(0,1fr) 290px}.c-proj>.c-scriptcol{grid-column:1/-1;order:3}}
+@media (max-width:900px){.c-proj{grid-template-columns:1fr}}
+.c-sl{display:flex;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}
+.c-sl:hover{background:rgba(255,255,255,.03)}
+.c-sl.on{background:var(--vioSoft)}
+.c-sl .tm{font-size:11.5px;width:34px;flex:none;font-weight:800;color:var(--ink3)}
+.c-stage{background:#071012;display:flex;gap:18px;align-items:center;justify-content:center;padding:16px;min-height:300px}
+.c-stage video{max-height:520px;max-width:100%;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.5);background:#000;cursor:crosshair}
+.c-bar{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.12);position:relative;cursor:pointer}
+.c-bar .fill{height:100%;border-radius:4px;background:var(--vio);width:0}
+.c-bar .pin{position:absolute;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#F3B95F;border:2px solid #0A1618;cursor:pointer}
+.c-bar .pin.done{background:var(--mint)}
+.c-scenes{display:flex;gap:4px;margin-top:12px}
+.c-scenes i{height:30px;border-radius:6px;background:#2c5d58;opacity:.8;display:block;min-width:4px}
+.c-scenes i.on{background:#5b47a8}
+.c-note{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.c-note:last-child{border-bottom:0}
+.c-note .dot{width:10px;height:10px;border-radius:50%;background:#F3B95F;margin-top:5px;flex:none}
+.c-note.done .dot{background:var(--mint)}
+.c-note.done .tx{opacity:.55;text-decoration:line-through}
+.c-voice{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:7px;cursor:pointer;background:none;color:var(--ink);width:100%;text-align:left;font:inherit}
+.c-voice.on{border-color:rgba(183,156,255,.55);background:var(--vioSoft)}
+.c-play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:10px;border:0;color:var(--ink);cursor:pointer;flex:none}
+.c-play:hover{background:rgba(183,156,255,.3)}
+.c-play.on{background:var(--vio);color:#1a1533}
+.c-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.c-style{padding:10px;border-radius:16px;display:flex;flex-direction:column;gap:6px}
+.c-style .im{position:relative}
+.c-style img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:11px;display:block}
+.c-style .im .chip{position:absolute;top:8px;left:8px;background:rgba(10,22,24,.85)}
+.c-pick{border:1px solid var(--line2);background:rgba(10,22,24,.85);color:var(--ink2);border-radius:999px;font-weight:800;font-size:12px;padding:3px 10px;cursor:pointer}
+.c-pick.fav{color:#F3B95F;border-color:rgba(243,185,95,.6)}.c-pick.never{color:var(--danger);border-color:rgba(255,122,107,.5)}.c-pick.maybe{color:var(--ink3)}
+.c-mgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.c-mg{padding:12px;border-radius:14px}
+.c-mg.never{opacity:.45}
+.c-mini{height:110px;border-radius:10px;background:radial-gradient(80% 80% at 30% 20%,#173e3c,#0b1a1c);display:grid;place-items:center;position:relative;overflow:hidden}
+.c-mini.stop *{animation-play-state:paused!important}
+.c-mini .pk{position:absolute;top:7px;left:7px}
+.m-waffle{display:grid;grid-template-columns:repeat(10,9px);gap:3px}.m-waffle i{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.12);animation:mwf 3s infinite both}
+@keyframes mwf{0%,15%{background:rgba(255,255,255,.12)}30%,100%{background:#21D8B9}}
+.m-ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(#21D8B9 calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:grid;place-items:center;animation:mring 3s infinite;--p:78}
+.m-ring b{width:54px;height:54px;border-radius:50%;background:#0d2124;display:grid;place-items:center;font-size:14px}
+@property --p{syntax:'<number>';inherits:false;initial-value:78}
+@keyframes mring{0%{--p:0}60%,100%{--p:78}}
+.m-gauge{width:110px;height:55px;border-radius:110px 110px 0 0;background:conic-gradient(from 270deg at 50% 100%,#21D8B9 0 60deg,#F3B95F 60deg 120deg,#ff7a6b 120deg 180deg,transparent 0);position:relative}
+.m-gauge::after{content:"";position:absolute;left:50%;bottom:0;width:3px;height:48px;background:#fff;transform-origin:bottom;animation:mneedle 3s infinite;border-radius:2px}
+@keyframes mneedle{0%{transform:rotate(-80deg)}60%,100%{transform:rotate(25deg)}}
+.m-battery{width:96px;height:44px;border:3px solid #cfe;border-radius:8px;position:relative;padding:4px}
+.m-battery::after{content:"";position:absolute;right:-9px;top:12px;width:5px;height:14px;background:#cfe;border-radius:0 3px 3px 0}
+.m-battery i{display:block;height:100%;border-radius:4px;background:#21D8B9;animation:mbat 3s infinite}
+@keyframes mbat{0%{width:85%;background:#21D8B9}70%,100%{width:18%;background:#ff7a6b}}
+.m-line{width:140px;height:70px}.m-line polyline{stroke-dasharray:200;stroke-dashoffset:200;animation:mline 3s infinite}
+@keyframes mline{60%,100%{stroke-dashoffset:0}}
+.m-bars{display:flex;align-items:flex-end;gap:7px;height:70px}.m-bars i{width:14px;border-radius:4px 4px 0 0;background:#21D8B9;animation:mbar 3s infinite both}
+@keyframes mbar{0%{height:4px}60%,100%{height:var(--h)}}
+.m-text{display:flex;flex-direction:column;gap:6px;width:120px}.m-text i{height:9px;border-radius:5px;background:rgba(255,255,255,.18);animation:mtext 3s infinite both}.m-text i:first-child{background:#21D8B9}
+@keyframes mtext{0%{transform:translateX(-140%);opacity:0}30%,100%{transform:none;opacity:1}}
+.m-word{font-weight:800;font-size:22px;letter-spacing:-.02em;animation:mword 3s infinite}.m-word em{font-style:normal;color:#21D8B9}
+@keyframes mword{0%{transform:scale(.6);opacity:0;filter:blur(6px)}25%,100%{transform:none;opacity:1;filter:none}}
+.m-split{display:grid;grid-template-columns:1fr 1fr;width:130px;height:74px;border-radius:8px;overflow:hidden}.m-split i{display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;animation:msplit 3s infinite both}.m-split i:first-child{background:#0F8479}.m-split i:last-child{background:#5b47a8;animation-delay:.3s}
+@keyframes msplit{0%{transform:translateY(100%)}30%,100%{transform:none}}
+.m-phone{width:46px;height:84px;border-radius:10px;border:3px solid #cfe;background:linear-gradient(#21D8B9 0 30%,#163236 30%);animation:mphone 3s infinite}
+@keyframes mphone{0%{transform:perspective(300px) rotateY(-50deg)}60%,100%{transform:perspective(300px) rotateY(12deg)}}
+.m-card{width:120px;height:66px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);animation:mcard 3s infinite;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 12px}
+.m-card i{height:7px;border-radius:4px;background:rgba(255,255,255,.5)}.m-card i:first-child{width:60%;background:#21D8B9}
+@keyframes mcard{0%{transform:translateY(30px) scale(.9);opacity:0}30%,100%{transform:none;opacity:1}}
+.m-logo{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#14806f,#0b3a36);display:grid;place-items:center;animation:mlogo 3s infinite}.m-logo img{width:30px}
+@keyframes mlogo{0%{transform:scale(0) rotate(-90deg)}40%,100%{transform:none}}
+.m-cta{padding:8px 16px;border-radius:999px;background:#21D8B9;color:#05221f;font-weight:800;font-size:13px;animation:mcta 3s infinite}
+@keyframes mcta{0%,20%{transform:scale(.8);opacity:0}35%{transform:scale(1.12);opacity:1}45%,100%{transform:none}}
+.m-arrow{width:120px;height:60px}.m-arrow path{stroke-dasharray:160;stroke-dashoffset:160;animation:mline 3s infinite}
+.c-sfx{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.c-sfx b{font-size:13px;flex:1;min-width:0}
+.c-sfx .tiny{width:110px;flex:none}
+.c-lic{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:rgba(33,216,185,.13);color:var(--mint);white-space:nowrap}
+.c-lic.fe{background:rgba(243,185,95,.14);color:#F3B95F}
+.c-vgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:1000px){.c-vgrid{grid-template-columns:1fr}}
+.c-vc{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.c-vc .c-play{width:42px;height:42px;font-size:14px}
+.c-vc.fav{border-color:rgba(183,156,255,.5)}
+.c-tracks{display:grid;grid-template-columns:150px 1fr;gap:7px 10px;align-items:center}
+.c-tracks .tk{position:relative;height:28px;background:rgba(255,255,255,.03);border-radius:6px}
+.c-tracks .tk i{position:absolute;top:3px;bottom:3px;border-radius:5px;opacity:.85}
+.c-fin{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.c-fin .card{padding:10px;border-radius:16px;display:flex;flex-direction:column;gap:6px}
+.c-fin .ph{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:11px;background:radial-gradient(80% 80% at 30% 20%,#2a2350,#0b1a1c);display:grid;place-items:center;font-size:40px;color:#d9ccff}
+.c-yt{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 16px;text-align:center}
+.c-yt .card{max-width:560px;padding:30px}
+.c-q{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.c-q:last-child{border-bottom:0}
+@media (max-width:700px){.c-stage{flex-direction:column}.c-stage>div{max-width:none!important;text-align:center}.c-stage video{max-height:70vh}}
 </style>
 </head>
 <body>
@@ -832,7 +999,7 @@ function compressImage(file, max, quality) {
 }
 
 // ---------- stores ----------
-const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms'];
+const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms','cjobs'];
 
 const idb = {
   _db:null, mem:new Map(),
@@ -886,8 +1053,8 @@ class FirebaseStore {
 // ---------- app state ----------
 let store = null;
 const S = {
-  settings:null, followers:[], messages:[], vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
-  me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^v_[a-z]+$/.test(h)) ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
+  settings:null, followers:[], messages:[], cjobs:[], cjob:'', cscr:'', cpap:'', crv:0, cres:'', cedit:'', ccmp:false, vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
+  me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^[vc]_[a-z]+$/.test(h) || h==='ytsoon') ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
   cal:{ month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: todayISO() },
   idf:{ q:'', series:'', showScheduled:false, review:'all', who:(()=>{ try{ return localStorage.getItem('verus_idwho')||'all'; }catch{ return 'all'; } })() },
   ytwho:(()=>{ try{ return localStorage.getItem('verus_ytwho')||'all'; }catch{ return 'all'; } })(),
@@ -961,8 +1128,9 @@ let lastHub = 'calendar', lastReview = 'weekly';
 function renderView(){
   const v = $('#view'); if (!v) return;
   const fn = VIEWS[S.view] || VIEWS.calendar;
+  if (typeof cBefore==='function') cBefore();
   v.innerHTML = fn();
-  hydrate(v); syncAllLabel();
+  hydrate(v); syncAllLabel(); if (typeof cHydrate==='function') cHydrate(v);
 }
 
 // =====================================================================
@@ -2272,7 +2440,7 @@ async function maybeSeedVerus(){
 }
 
 // ---------- shell ----------
-const sideOf = v => v==='home' ? 'home' : String(v).startsWith('v_') ? 'verus' : 'daniel';
+const sideOf = v => v==='home'||v==='ytsoon' ? 'home' : String(v).startsWith('v_') ? 'verus' : String(v).startsWith('c_') ? 'create' : 'daniel';
 const DNAV = [['calendar','▦','Calendar'],['ideas','✦','Ideas'],['filming','🎥','Filming days'],['youtube','▶','YouTube'],['word','✉','Weekly Word'],['stats','▲','Stats'],['library','▤','Library'],['weekly','◷','Review'],['chat','💬','Chat'],['settings','⚙','Settings']];
 const VNAV = [['v_calendar','▦','Calendar'],['v_ideas','✦','Ideas'],['v_send','⇪','Send in'],['v_research','❒','Research'],['v_approval','◷','For approval'],['v_rules','☰','Rules & styles'],['v_stats','▲','Stats'],['v_film','🎥','Filming days'],['v_chat','💬','Chat'],['v_settings','⚙','Settings']];
 const SUBS = { weekly:[['weekly','Weekly'],['plan','Plan'],['reflections','Reflections']], v_send:[['v_send','Send in'],['v_drop','Monday drop'],['v_perms','Permissions']], v_research:[['v_research','Papers'],['v_flow','Paper → video']], v_rules:[['v_rules','Rules & styles'],['v_history','Edit history']] };
@@ -2295,19 +2463,19 @@ function renderShell(){
   const side = sideOf(S.view);
   $('#shell').className = 'shell side-' + side;
   if (side==='home') { $('#sbar').innerHTML = ''; $('#subtabs').innerHTML = ''; return; }
-  const nav = side==='verus' ? VNAV : DNAV, g = groupOf(S.view);
+  const nav = side==='verus' ? VNAV : DNAV, g = side==='create' ? cGroup(S.view) : groupOf(S.view);
   const due = S.posts.filter(statsDue).length;
   const badge = k => { const n = k==='stats' ? due : k==='v_approval' ? vMyApprovals() : k==='v_send' ? vSendWaiting() : 0; return n ? `<span class="badge">${n}</span>` : ''; };
-  const head = side==='verus'
+  const head = side==='create' ? cHead() : side==='verus'
     ? `<div class="sb-head" data-act="nav" data-v="home" title="Home"><img class="logo" src="verus-logo.svg" alt="VERUS Performance"></div>`
     : `<div class="sb-head" data-act="nav" data-v="home" title="Home"><img class="ph" src="daniel.jpg" alt="" onerror="this.style.display='none'"><div><b>Daniel Davey</b><small>Content Hub</small></div></div>`;
-  const sw = `<div class="sb-switch"><button data-act="nav" data-v="${side==='verus'?'calendar':'v_calendar'}">⇄ ${side==='verus'?'Daniel Davey':'VERUS Performance'}</button><button data-act="nav" data-v="home">⌂ Home</button></div>`;
-  const items = nav.map(([k,i,l]) => `<button class="sb-nav ${g===k||S.view===k?'on':''}" data-act="nav" data-v="${k}"><i aria-hidden="true">${i}</i>${l}${badge(k)}</button>`).join('');
+  const sw = side==='create' ? cSwitch() : `<div class="sb-switch"><button data-act="nav" data-v="${side==='verus'?'calendar':'v_calendar'}">⇄ ${side==='verus'?'Daniel Davey':'VERUS Performance'}</button><button data-act="nav" data-v="home">⌂ Home</button></div>`;
+  const items = side==='create' ? cNavItems(g) : nav.map(([k,i,l]) => `<button class="sb-nav ${g===k||S.view===k?'on':''}" data-act="nav" data-v="${k}"><i aria-hidden="true">${i}</i>${l}${badge(k)}</button>`).join('');
   const me = S.me?.name || '';
   const who = store?.mode==='demo'
     ? `<select data-chg="demoUser" aria-label="Who's using the hub" style="width:auto;min-height:28px;padding:2px 6px;font-size:12px">${(S.settings?.members||[]).map(m=>m.name).filter(Boolean).map(n=>`<option ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select>`
     : `<b>${esc(me)}</b>`;
-  const ls = side==='verus' ? vset().lastSync : S.settings?.lastSync; const sync = ls ? `Stats synced ${esc(ls)}` : 'Stats sync: not run yet';
+  const ls = side==='verus' ? vset().lastSync : S.settings?.lastSync; const sync = side==='create' ? cWorkerLine() : ls ? `Stats synced ${esc(ls)}` : 'Stats sync: not run yet';
   $('#sbar').innerHTML = head + sw + items + `<div class="sb-foot">${vav(me||'?',30)}<div>${who}<div class="tiny">${sync}</div></div></div>`;
   const sub = SUBS[g];
   $('#subtabs').innerHTML = sub ? sub.map(([k,l]) => `<button class="${S.view===k?'on':''}" data-act="nav" data-v="${k}">${l}</button>`).join('') : '';
@@ -2397,7 +2565,7 @@ function openVPost(p={}){
       <div id="vp-err" class="err-msg"></div>
     </div>
     <div class="mf">${isNew?'':`<button class="btn danger" id="vp-del">Delete</button>`}<div class="sp"></div>
-      <button class="btn" id="vp-sendS">Send script for approval</button><button class="btn" id="vp-sendV">Send video for approval</button><button class="btn primary" id="vp-save">Save</button></div>`);
+      ${isNew?'':'<button class="btn vio" id="vp-vpc">✦ VP Creation</button>'}<button class="btn" id="vp-sendS">Send script for approval</button><button class="btn" id="vp-sendV">Send video for approval</button><button class="btn primary" id="vp-save">Save</button></div>`);
   $('#vp-topic',m).onchange = e => { if (isNew) $('#vp-hidden',m).checked = +e.target.value===2; };
   const collect = () => ({title: $('#vp-title',m).value.trim(), topic: +$('#vp-topic',m).value, status: $('#vp-status',m).value, date: $('#vp-date',m).value, slot: $('#vp-slot',m).value,
     format: $('#vp-format',m).value, voice: $('#vp-voice',m).value, videoLink: $('#vp-link',m).value.trim(), script: $('#vp-script',m).value, notes: $('#vp-notes',m).value,
@@ -2406,13 +2574,14 @@ function openVPost(p={}){
     const data = {...collect(), ...extra};
     if (!data.title) { $('#vp-err',m).textContent = 'Give it a title first.'; return; }
     if (data.status==='Posted' && !d.postedAt) data.postedAt = Date.now();
-    if (isNew) { data.createdAt = Date.now(); data.createdBy = S.me.name; data.version = data.version || 1; if (d.ideaId) data.ideaId = d.ideaId; if (d.crossFrom) data.crossFrom = d.crossFrom; if (d.researchId) data.researchId = d.researchId;
-      const id = await store.add('vposts', data); if (d.ideaId) await store.update('videas', d.ideaId, {postId:id}); if (d.researchId) await store.update('vresearch', d.researchId, {postId:id}); }
+    if (isNew) { data.createdAt = Date.now(); data.createdBy = S.me.name; data.version = data.version || 1; if (d.ideaId) data.ideaId = d.ideaId; if (d.crossFrom) data.crossFrom = d.crossFrom; if (d.researchId) data.researchId = d.researchId; if (d.cjobId) data.cjobId = d.cjobId;
+      const id = await store.add('vposts', data); if (d.ideaId) await store.update('videas', d.ideaId, {postId:id}); if (d.researchId) await store.update('vresearch', d.researchId, {postId:id}); if (d.cjobId) await store.update('cjobs', d.cjobId, {vpostId:id}); }
     else await store.update('vposts', d.id, data);
     closeModal(true); toast(extra.status ? `Sent for approval · Daniel and Gemma will see it in For approval` : 'Saved');
   };
   const nextVer = () => isNew ? 1 : (d.status==='Changes asked' ? (d.version||1)+1 : (d.version||1));
   $('#vp-save',m).onclick = () => save();
+  const vpcB = $('#vp-vpc',m); if (vpcB) vpcB.onclick = () => cFromPost(d);
   $('#vp-sendS',m).onclick = () => save({status:'Script approval', approvals:{}, version: nextVer(), sentAt: Date.now()});
   $('#vp-sendV',m).onclick = () => save({status:'For approval', approvals:{}, version: nextVer(), sentAt: Date.now()});
   const del = $('#vp-del',m); if (del) del.onclick = async () => { if (!await askConfirm('Delete this post?')) return; await store.remove('vposts', d.id); if (d.ideaId) await store.update('videas', d.ideaId, {postId:''}); closeModal(true); toast('Deleted'); };
@@ -2460,7 +2629,7 @@ function viewVIdeas(){
       <div style="padding:0 16px 16px">${i.notes?`<p class="muted" style="margin:4px 0 10px;white-space:pre-wrap">${esc(i.notes)}</p>`:''}
       ${i.link?`<p style="margin:0 0 10px"><a href="${esc(i.link)}" target="_blank" rel="noopener">Inspiration ↗</a></p>`:''}
       <div class="row"><span class="tiny">Submitted by ${esc(i.createdBy||'—')}${i.createdAt?' · '+fmtDate(iso(new Date(i.createdAt))):''}</span><span style="margin-left:auto"></span>
-      ${i.postId?'':`<button class="btn sm primary" data-vact="ideaToCal" data-id="${i.id}">Add to calendar →</button>`}<button class="btn sm" data-vact="ideaEdit" data-id="${i.id}">Edit</button></div></div></details>`; };
+      ${i.postId?'':`<button class="btn sm primary" data-vact="ideaToCal" data-id="${i.id}">Add to calendar →</button>`}${cIdeaBtn(i)}<button class="btn sm" data-vact="ideaEdit" data-id="${i.id}">Edit</button></div></div></details>`; };
   return `<div class="vhead"><div style="margin-right:auto"><div class="v-label">Ideas hub · ${S.videas.length} ideas</div><h2>Ideas by topic</h2></div>
     <input type="search" placeholder="Search ideas" value="${esc(f.q)}" data-vchg="vifq" style="width:220px"><button class="btn primary" data-vact="ideaNew">＋ New idea</button></div>
     <div class="v-chips"><button class="v-chip ${f.topic==='all'?'on':''}" data-vact="vif" data-k="topic" data-v="all">All <small>${S.videas.length}</small></button>${vTopics().map(t=>`<button class="v-chip ${+f.topic===+t.n?'on':''}" data-vact="vif" data-k="topic" data-v="${t.n}"><span class="v-dot" style="background:${VSTAGE[t.stage]?.c}"></span>${esc(t.name)} <small>${counts[t.n]||0}</small></button>`).join('')}</div>
@@ -3475,6 +3644,685 @@ function renderLogin(auth, authM){
   $('#ep').onclick = () => authM.signInWithEmailAndPassword(auth, $('#em').value.trim(), $('#pw').value).catch(err);
   $('#pw').onkeydown = e => { if (e.key==='Enter') $('#ep').click(); };
 }
+// =====================================================================
+// VP CREATION (2026-12-08): Milo's studio for animations and graphics.
+// Ideas, papers and voice notes go in; Claude writes scripts and builds
+// animations (picked up from the queue by Claude on Milo's Mac through
+// window.vpc); Milo reviews, pins notes, picks a voice and sends to DaVinci.
+// Data: cjobs collection. Big media (renders, voice, PDFs) is stored as
+// base64 pieces in the images collection under vpcm_* keys.
+// =====================================================================
+const C = { blobs:new Map(), pending:{}, audio:null, playing:'', t:0, sfx:null, fe:null, rec:null };
+const CST = [['in','Ideas in'],['script','Script'],['animating','Animating'],['review','Review'],['finish','Voice & finish'],['resolve','In DaVinci'],['done','Finished']];
+const cStageName = k => (CST.find(x=>x[0]===k)||CST[0])[1];
+const CREQ = {script:'Write the script', rewrite:'Rewrite the script', animate:'Build the animation', revise:'Make the review changes', resolve:'Send to DaVinci', summary:'Read the paper'};
+const CLEN = ['15–20 s','30 s','45–60 s','60–90 s'];
+const CSTYLES = [
+  ['ice','Ice','Teal glass, deep layers, AI voice. The EP01 look.',[1,3],1],
+  ['define','Definition card','One word, what it means, one visual.',[3],1],
+  ['podquote','Story animation','Character-led, podcast line as the hook.',[7,3],1],
+  ['data','Data glow','Waffles, rings and line graphs that glow.',[6],0],
+  ['paper','Paper on screen','The study on screen, lines highlighted.',[5],0],
+  ['hype','Hype vs study','Two sides: what people say vs the paper.',[5],0],
+  ['vs','Split screen VS','Two faces, one question, side by side.',[2],0],
+  ['objects','Real objects','Real food and amounts on the table.',[4],0],
+  ['guess','Guess, then swipe','Question first, answer on the next beat.',[8],0],
+  ['phoneface','Screen + face','Website or app on screen, face in the corner.',[9],0],
+  ['wins','Wins carousel','Client wins, one per slide.',[10],0],
+  ['quote','Quote card','Big quote marks, client words.',[11],0],
+  ['top5','Team top 5','Photo cut-out with a ranked list.',[8],0],
+].map(([id,name,desc,topics,fav])=>({id,name,desc,topics,fav:!!fav}));
+const CMG = [
+  ['battery','Battery gauge','Energy, fuel, fatigue','Data','battery',1],['waffle','Waffle chart','% of members, 100 squares','Data','waffle',1],['gauge','Gauge dial','Low / ok / high','Data','gauge',1],
+  ['ring','Ring counter','Score out of 5','Data','ring',1],['donut','Donut 3D','Share of a plate','Data','ring',1],['line','Line graph','Week 1 to week 8','Data','line',1],
+  ['glassgraph','Glass graph','Bars on frosted glass','Data','bars',1],['counter','Counter','A number that counts up','Data','word',1],['barrace','Bar race','Ranked bars that move','Data','bars',0],
+  ['leaderboard','Leaderboard','Top 5 list that stacks in','Data','text',1],['isobars','Isobar lines','Weather-map style flow lines','Data','arrow',1],
+  ['captions','Kinetic captions','Word by word, buzzwords in teal','Text','word',1],['glowword','Glow word','One word with a hex glow','Text','word',1],['question','Question card','The hook as a big question','Text','card',1],
+  ['quotecard','Quote card','Quote with marks that draw on','Text','card',1],['punch','Punch stack','Words stack and punch in','Text','text',1],['myth','Myth / fact','Swipe from myth to fact','Text','split',0],
+  ['checklist','Checklist','Ticks in one by one','Text','text',1],['define','Definition card','Word, meaning, one line','Text','card',0],['lower','Glass lower third','Name + role on frosted glass','Text','card',0],
+  ['compare','Compare split','This vs that, side by side','Layout','split',1],['versus','Versus card','Two options face off','Layout','split',1],['timeline','Timeline steps','Day 1 → day 90','Layout','line',0],
+  ['faces','Split-screen faces','Two people, one question','Layout','split',0],['wipe','Before / after wipe','Slide to reveal','Layout','split',0],
+  ['phone','Phone 3D','App or website in a phone, 3D turn','3D','phone',1],['webscroll','Website scroll','Page tilts and scrolls in a phone','3D','phone',1],['paperdoc','Paper on screen','The study tilts in, lines highlight','3D','card',0],
+  ['flip','Card flip','Question on the front, answer on the back','3D','card',0],
+  ['logobug','Logo bug','Small VERUS mark in the corner','Branding','logo',0],['logoreveal','Logo reveal','Ends on the full-colour logo','Branding','logo',0],['frame','VERUS frame','Thin teal border and corner ticks','Branding','card',0],['endcard','End card','Logo, line, next step','Branding','logo',0],
+  ['ctasave','CTA: save','Animated save button','CTA','cta',1],['ctafollow','CTA: follow','Follow button pops','CTA','cta',1],['ctasend','CTA: send to a teammate','Share arrow and name','CTA','cta',0],['ctacomment','CTA: comment','Comment a word','CTA','cta',0],
+  ['arrows','Arrows & circles','Hand-drawn marks that draw on','Elements','arrow',1],['highlight','Highlighter sweep','Teal sweep under a line','Elements','text',0],['progress','Progress bar','Shows how far in you are','Elements','battery',0],['pin','Map pin','Drops on a place','Elements','logo',0],
+].map(([id,name,desc,cat,kind,fav])=>({id,name,desc,cat,kind,fav:!!fav}));
+const CVOICES = [
+  ['bm_fable','Fable','AI · British male, warm storyteller','Most expressive. What would happen if, stories',1],
+  ['af_heart','Heart','AI · American female, bright','Explainers, numbers',0],
+  ['bf_emma','Emma','AI · British female, calm','Mindset, explanation',0],
+  ['bm_george','George','AI · British male, deep','Research, serious topics',0],
+  ['bm_lewis','Lewis','AI · British male, steady','Demonstrations, how-tos',0],
+  ['bf_isabella','Isabella','AI · British female, warm','Stories, testimonials',0],
+  ['bm_daniel','Kokoro "Daniel"','AI · British male, clear (an AI voice, not Daniel)','Short explainers',0],
+  ['af_bella','Bella','AI · American female, energetic','Challenges, fast hooks',0],
+  ['am_michael','Michael','AI · American male, neutral','Data, numbers',0],
+].map(([id,name,role,good,fav])=>({id,name,role,good,fav:!!fav,ai:true}));
+const CREC = [['rec_milo','Milo','Recorded · your own voice','Record here or upload; the video is re-timed to it'],['rec_daniel','Daniel','Recorded · voice note','For topics that need the face people trust'],['rec_gemma','Gemma','Recorded · voice note','For topics that need the face people trust']]
+  .map(([id,name,role,good])=>({id,name,role,good,ai:false}));
+const cVoice = id => [...CVOICES, ...CREC].find(v=>v.id===id) || CVOICES[0];
+const cStyle = id => CSTYLES.find(s=>s.id===id);
+const PICKS = ['★','✓','?','✕'];
+const cPick = (k, fav) => S.settings?.vpc?.picks?.[k] || (fav ? '★' : '✓');
+const cPickBtn = (k, fav) => { const p = cPick(k, fav); return `<button class="c-pick ${p==='★'?'fav':p==='✕'?'never':p==='?'?'maybe':''}" data-cact="pick" data-k="${esc(k)}" data-f="${fav?1:0}" title="★ favourite · ✓ use · ? maybe · ✕ never">${p}</button>`; };
+const cTopic = n => { const t = vTopic(n); return +n ? `<span class="chip ${t.stage||'reach'}">${esc(String(t.n))} · ${esc(t.name)}</span>` : ''; };
+const cMe = () => S.me?.name || 'Milo';
+const fmtT = s => { s = Math.max(0, Math.round(+s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const parseT = x => { const m = String(x||'').trim().match(/^(\d+):(\d{1,2})$/); return m ? +m[1]*60 + +m[2] : (/^\d+(\.\d+)?$/.test(String(x||'').trim()) ? +x : null); };
+const cJob = id => S.cjobs.find(j=>j.id===id);
+const cLast = (arr) => (arr||[])[(arr||[]).length-1];
+const cScript = j => cLast(j.scripts);
+const cRender = (j, v) => v ? (j.renders||[]).find(r=>r.v===v) : cLast(j.renders);
+const cWords = s => String(s||'').trim().split(/\s+/).filter(Boolean).length;
+const cDur = sc => sc ? Math.round((sc.beats||[]).reduce((a,b)=>a + cWords(b.say)/2.6 + .4, 0)) : 0;
+function cBeatTimes(sc, dur){
+  const beats = sc?.beats||[]; if (!beats.length) return [];
+  if (beats.every(b=>b.t!=null && b.t!=='')) return beats.map(b=>+b.t);
+  const w = beats.map(b=>cWords(b.say)/2.6 + .4), tot = w.reduce((a,b)=>a+b,0) || 1, k = dur ? dur/tot : 1;
+  let acc = 0; return w.map(x => { const t = acc; acc += x*k; return t; });
+}
+function cReqLine(j){
+  const r = j.req; if (!r || r.state==='done') return '';
+  if (r.state==='working') return `<div class="c-work">✦ Claude is on it: ${esc(j.worker?.msg || CREQ[r.kind] || r.kind)}</div>`;
+  return `<div class="c-work q">⏳ Waiting for Claude: ${esc(CREQ[r.kind]||r.kind)}</div>`;
+}
+const cOpenReqs = () => S.cjobs.filter(j=>j.req && j.req.state!=='done').length + S.vresearch.filter(r=>r.creq && r.creq.state!=='done').length;
+function cWorkerLine(){
+  const n = cOpenReqs(), w = S.settings?.vpc?.workerAt;
+  return `Claude: ${n ? n+' waiting' : 'nothing waiting'}${w ? ' · checked '+esc(new Date(w).toLocaleString('en-IE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})) : ''}`;
+}
+
+// ---------- media pieces (base64 in the images collection) ----------
+const CCHUNK = 700000;
+const blobToB64 = b => new Promise((res,rej)=>{ const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]||''); r.onerror = () => rej(r.error); r.readAsDataURL(b); });
+async function cPutBlob(key, blob, extra={}){
+  const b64 = await blobToB64(blob), n = Math.max(1, Math.ceil(b64.length/CCHUNK));
+  for (let i=0;i<n;i++) await store.putImage(`${key}_${String(i).padStart(3,'0')}`, b64.slice(i*CCHUNK,(i+1)*CCHUNK));
+  return {key, chunks:n, mime:blob.type||'application/octet-stream', size:blob.size, ...extra};
+}
+async function cGetBlob(m){
+  if (!m?.key) return null;
+  if (C.blobs.has(m.key)) return C.blobs.get(m.key);
+  const p = (async () => {
+    const parts = await Promise.all(Array.from({length:m.chunks||1}, (_,i)=>store.getImage(`${m.key}_${String(i).padStart(3,'0')}`)));
+    if (parts.some(x=>x==null)) return null;
+    const bin = atob(parts.join('')), u = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], {type:m.mime||'application/octet-stream'});
+  })();
+  C.blobs.set(m.key, p); const b = await p; if (!b) C.blobs.delete(m.key); return b;
+}
+async function cUrl(m){ const b = await cGetBlob(m); return b ? URL.createObjectURL(b) : null; }
+async function cDelBlob(m){ if (!m?.key) return; for (let i=0;i<(m.chunks||1);i++) await store.deleteImage(`${m.key}_${String(i).padStart(3,'0')}`); C.blobs.delete(m.key); }
+
+// ---------- data changes ----------
+const CPOST = {script:'Scripting', animating:'Making', review:'Making', finish:'Making', resolve:'Making'};
+async function cSyncPost(j, stage){
+  const p = j.vpostId && S.vposts.find(x=>x.id===j.vpostId); if (!p || !CPOST[stage]) return;
+  if (['Script approval','For approval','Changes asked','Scheduled','Posted'].includes(p.status) || p.status===CPOST[stage]) return;
+  await store.update('vposts', p.id, {status: CPOST[stage]});
+}
+async function cUpdate(j, patch){ await store.update('cjobs', j.id, patch); if (patch.stage) await cSyncPost(j, patch.stage); }
+async function cQueue(j, kind, msg='', extra={}){
+  const req = {kind, msg, state:'queued', at:Date.now(), by:cMe()};
+  await cUpdate(j, {req, log:[...(j.log||[]), {kind, msg, by:cMe(), at:Date.now()}], ...extra});
+  toast(`Queued for Claude: ${CREQ[kind]||kind}`);
+}
+async function cNewJob(o, queue){
+  const j = {title:'', topic:1, format:'reel', notes:'', stage:'in', style:'', voice:'bm_fable', length:'45–60 s', scripts:[], renders:[], notes2:[], approvals:{}, createdBy:cMe(), createdAt:Date.now(), ...o};
+  if (queue) j.req = {kind:'script', msg:'', state:'queued', at:Date.now(), by:cMe()};
+  const id = await store.add('cjobs', j); return id;
+}
+async function cSendIdea(i){
+  if (i.sentToVPC && cJob(i.sentToVPC)) { cOpen(i.sentToVPC); return; }
+  const id = await cNewJob({title:i.title, topic:+i.topic||1, format:i.format||'reel', notes:i.notes||'', link:i.link||'', source:'verus', srcId:i.id, vpostId:i.postId||'', style: cDefStyle(+i.topic)});
+  await store.update('videas', i.id, {sentToVPC:id}); toast('Sent to VP Creation › Ideas in');
+}
+function cDefStyle(topic){ const ok = CSTYLES.filter(s=>cPick('st:'+s.id, s.fav)!=='✕'); return (ok.find(s=>s.topics.includes(+topic) && cPick('st:'+s.id,s.fav)==='★') || ok.find(s=>s.topics.includes(+topic)) || ok[0] || CSTYLES[0]).id; }
+async function cFromPost(p){
+  const ex = S.cjobs.find(j=>j.vpostId===p.id); closeModal(false, true);
+  if (ex) { cOpen(ex.id); return; }
+  const id = await cNewJob({title:p.title||'Untitled', topic:+p.topic||1, format:p.format||'reel', notes:[p.notes, p.script].filter(Boolean).join('\n\n'), source:'verus', srcId:p.id, vpostId:p.id, style:cDefStyle(+p.topic)});
+  toast('Sent to VP Creation › Ideas in'); S.view = 'c_pipeline'; setHash(S.view); renderShell(); renderView();
+}
+function cOpen(id){
+  const j = cJob(id); if (!j) return;
+  S.cjob = id; try { localStorage.setItem('vpc_job', id); } catch {}
+  S.view = ['in','script'].includes(j.stage) ? (j.scripts?.length ? 'c_scripts' : 'c_pipeline') : 'c_project';
+  if (S.view==='c_scripts') S.cscr = id;
+  if (S.view==='c_pipeline') { closeModal(false,true); setHash(S.view); renderShell(); renderView(); cOpenJob(j); return; }
+  closeModal(false,true); setHash(S.view); renderShell(); renderView(); window.scrollTo(0,0);
+}
+
+// ---------- shell bits ----------
+const CNAV = [['c_pipeline','▦','Pipeline'],['c_new','＋','New request'],['c_papers','📄','Research papers'],['c_scripts','✎','Scripts'],['c_review','▶','Review']];
+const CLIB = [['c_styles','◐','Animation styles'],['c_motion','◇','Motion graphics'],['c_sounds','♪','Sound effects'],['c_voices','🎙','Voiceovers']];
+const COUT = [['c_resolve','⧉','Sent to DaVinci'],['c_done','✓','Finished']];
+const cGroup = v => v==='c_project' ? 'c_review' : v;
+function cBadge(k){
+  const act = S.cjobs.filter(j=>j.stage!=='done');
+  const n = {c_pipeline: act.length, c_papers: S.vresearch.filter(r=>!S.cjobs.some(j=>j.paperId===r.id) && !r.postId).length,
+    c_scripts: S.cjobs.filter(j=>j.stage==='script' && j.scripts?.length).length, c_review: S.cjobs.filter(j=>j.stage==='review').length,
+    c_styles: CSTYLES.length, c_motion: CMG.length, c_sounds: (C.sfx?.length||55), c_voices: CVOICES.length,
+    c_resolve: S.cjobs.filter(j=>j.stage==='resolve').length, c_done: S.cjobs.filter(j=>j.stage==='done').length}[k];
+  return n ? `<span class="badge">${n}</span>` : '';
+}
+function cNavItems(g){
+  const it = ([k,i,l]) => `<button class="sb-nav ${g===k?'on':''}" data-act="nav" data-v="${k}"><i aria-hidden="true">${i}</i>${l}${cBadge(k)}</button>`;
+  return CNAV.map(it).join('') + '<div class="sb-sec">Library</div>' + CLIB.map(it).join('') + '<div class="sb-sec">Out</div>' + COUT.map(it).join('');
+}
+const cHead = () => `<div class="sb-head" data-act="nav" data-v="home" title="Home"><span class="cic">✦</span><div><b>VP Creation</b><small>Animations &amp; graphics</small></div></div>`;
+const cSwitch = () => `<div class="sb-switch"><button data-act="nav" data-v="v_ideas">⇄ VERUS Performance</button><button data-act="nav" data-v="home">⌂ Home</button></div>`;
+function cHydrate(root){
+  $$('video[data-cmedia]', root).forEach(async el => {
+    const m = JSON.parse(el.dataset.cmedia); const url = await cUrl(m); if (!url || !el.isConnected) return;
+    el.src = url; el.addEventListener('loadedmetadata', () => { if (C.vkey===m.key && C.t) el.currentTime = Math.min(C.t, el.duration||C.t); C.vkey = m.key; cTick(el); }, {once:true});
+    el.addEventListener('timeupdate', () => cTick(el));
+    el.addEventListener('play', () => { const b = $('#c-pp'); if (b) b.textContent = '❚❚'; });
+    el.addEventListener('pause', () => { const b = $('#c-pp'); if (b) b.textContent = '▶'; });
+  });
+  $$('audio[data-cmedia]', root).forEach(async el => { const url = await cUrl(JSON.parse(el.dataset.cmedia)); if (url && el.isConnected) el.src = url; });
+}
+function cBefore(){ const v = $('#c-vid'); if (v && v.currentTime) C.t = v.currentTime; }
+function cTick(v){
+  const d = v.duration || +v.dataset.dur || 1, t = v.currentTime; C.t = t;
+  const f = $('.c-bar .fill'); if (f) f.style.width = (t/d*100)+'%';
+  const tx = $('#c-time'); if (tx) tx.textContent = `${fmtT(t)} / ${fmtT(d)}`;
+  const bt = JSON.parse(v.dataset.beats||'[]'); let k = -1; bt.forEach((x,i)=>{ if (t>=x-.05) k = i; });
+  $$('.c-sl').forEach((el,i)=>el.classList.toggle('on', i===k)); $$('.c-scenes i').forEach((el,i)=>el.classList.toggle('on', i===k));
+}
+
+// ---------- home + YouTube ----------
+function cViewHome(){
+  return `<div class="home"><h1>Content Hub</h1><div class="home-panes four">
+    <button class="pane" style="--glow:rgba(127,168,255,.35)" data-act="nav" data-v="calendar"><div class="ring"><img class="ph" src="daniel.jpg" alt=""></div><h2>Daniel Davey</h2></button>
+    <button class="pane" style="--glow:rgba(33,216,185,.4)" data-act="nav" data-v="v_calendar"><div class="ring"><div class="vp"><img src="vp.svg" alt=""></div></div><h2>VERUS Performance</h2></button>
+    <button class="pane vio" style="--glow:rgba(183,156,255,.38)" data-act="nav" data-v="c_pipeline"><div class="ring"><div class="cr">✦</div></div><h2>VP Creation</h2></button>
+    <button class="pane dim" style="--glow:rgba(255,80,80,.25)" data-act="nav" data-v="ytsoon"><span class="chip soon">Under construction</span><div class="ring"><div class="yt"><svg width="76" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.7c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.7C23.2 9 23 7.2 23 7.2zM9.7 14.6V8.4l6 3.1-6 3.1z"/></svg></div></div><h2>YouTube</h2></button>
+  </div><p class="hint">VP Creation: Milo's studio. Ideas, papers and scripts in, animations out.</p></div>`;
+}
+function cViewYT(){
+  return `<div class="c-yt"><div class="card"><span class="chip gold">Under construction</span><h2 style="margin:14px 0 8px">YouTube</h2>
+    <p class="muted" style="line-height:1.55">This pane is being built. It will plan the VERUS YouTube channel (long videos and Shorts, Daniel's and VERUS's), with ideas, thumbnails and the stats that already come in from Metricool.</p>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-act="nav" data-v="home">⌂ Back home</button><button class="btn" data-act="nav" data-v="youtube">Daniel's YouTube tab →</button></div></div></div>`;
+}
+
+// ---------- pipeline ----------
+function cCard(j, drag=true){
+  const sc = cScript(j), r = cRender(j);
+  const src = {verus:'<span class="chip vio">VERUS pane</span>', paper:'<span class="chip">📄 Paper</span>', voice:'<span class="chip">🎙 Voice note</span>'}[j.source] || '';
+  const meta = j.stage==='in' ? `${j.source==='verus'?'From VERUS':'Added'} · ${esc(j.createdBy||'')}`
+    : j.stage==='script' ? `v${sc?.v||1} · ${cDur(sc)} s${Object.keys(j.approvals||{}).length?' · ✓ '+Object.keys(j.approvals).join(', '):''}`
+    : j.stage==='resolve' ? `Timeline "${esc(j.resolve?.timeline||'…')}"${j.resolve?.tracks?' · '+j.resolve.tracks.length+' tracks':''}`
+    : r ? `v${r.v} · ${fmtT(r.dur)} · ${(j.notes2||[]).filter(n=>!n.done).length} open notes` : esc(cStyle(j.style)?.name||'');
+  return `<div class="c-card" ${drag?'draggable="true"':''} data-cact="card" data-id="${j.id}">
+    ${j.poster?`<img class="th" data-img="${esc(j.poster)}" alt="">`:''}
+    <div class="tags">${cTopic(j.topic)}${src}</div><div class="t">${esc(j.title||'Untitled')}</div><div class="tiny">${meta}</div>${cReqLine(j)}
+    ${j.stage==='in' && !j.req ? `<button class="btn sm vio" data-cact="qScript" data-id="${j.id}">✦ Write the script</button>`:''}</div>`;
+}
+function viewCPipeline(){
+  const f = S.cpf || 'all';
+  const list = S.cjobs.filter(j=>f==='all' || +j.topic===+f).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const q = S.cjobs.filter(j=>j.req && j.req.state!=='done'), qp = S.vresearch.filter(r=>r.creq && r.creq.state!=='done');
+  const banner = `<div class="card c-banner"><span class="chip vio">✦ Claude's queue</span>${q.length+qp.length ? `<div style="flex:1;display:flex;flex-direction:column">${q.map(j=>`<div class="c-q"><b>${esc(j.title)}</b><span class="tiny">${esc(CREQ[j.req.kind]||j.req.kind)}${j.req.msg?': '+esc(j.req.msg):''}</span><span class="tiny" style="margin-left:auto">${j.req.state==='working'?'✦ working':'⏳ waiting'}</span></div>`).join('')}${qp.map(r=>`<div class="c-q"><b>${esc(r.title)}</b><span class="tiny">Read the paper</span><span class="tiny" style="margin-left:auto">${r.creq.state==='working'?'✦ working':'⏳ waiting'}</span></div>`).join('')}</div>`
+    : '<span class="muted" style="flex:1">Nothing waiting. Anything you ask for (a script, an animation, changes) lands here until Claude picks it up.</span>'}</div>`;
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Pipeline</h2><div class="c-sub">Every animation and graphic, from idea to DaVinci. Drag a card to move it on.</div></div>
+    <select data-cchg="cpf" aria-label="Filter by topic" style="width:auto"><option value="all">All topics</option>${vTopicOpts(f==='all'?0:f)}</select>
+    <button class="btn vio" data-act="nav" data-v="c_new">＋ New request</button></div>${banner}
+    <div class="c-board">${CST.slice(0,6).map(([k,l])=>{ const cs = list.filter(j=>(j.stage||'in')===k);
+      return `<div class="c-col" data-stage="${k}"><h4><span>${l}</span><span>${cs.length||''}</span></h4>${cs.map(j=>cCard(j)).join('') || '<div class="tiny" style="padding:10px 6px;opacity:.7">Nothing here</div>'}</div>`; }).join('')}</div>`;
+}
+function cOpenJob(j){
+  const m = openModal(`<div class="mh"><h3>${esc(j.title||'Request')}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><div class="field"><label class="f" for="cj-title">Working title</label><input id="cj-title" value="${esc(j.title||'')}"></div>
+    <div class="field"><label class="f" for="cj-notes">What it should say</label><textarea id="cj-notes" rows="6">${esc(j.notes||'')}</textarea></div>
+    <div class="grid2"><div class="field"><label class="f" for="cj-topic">Topic</label><select id="cj-topic">${vTopicOpts(j.topic)}</select></div><div class="field"><label class="f" for="cj-len">Length</label><select id="cj-len">${CLEN.map(x=>`<option ${x===j.length?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <div class="grid2"><div class="field"><label class="f" for="cj-style">Style</label><select id="cj-style">${cStyleOpts(j.style)}</select></div><div class="field"><label class="f" for="cj-voice">Voice</label><select id="cj-voice">${cVoiceOpts(j.voice)}</select></div></div>
+    <div class="field"><label class="f" for="cj-stage">Stage</label><select id="cj-stage">${CST.map(([k,l])=>`<option value="${k}" ${k===j.stage?'selected':''}>${l}</option>`).join('')}</select></div>
+    ${j.link?`<p><a href="${esc(j.link)}" target="_blank" rel="noopener">Inspiration ↗</a></p>`:''}${j.attach?`<p><button class="btn sm" id="cj-pdf">📄 Open ${esc(j.attach.name||'attachment')}</button></p>`:''}
+    ${j.voiceNote?`<div class="field"><label class="f">Voice note</label><audio controls data-cmedia='${esc(JSON.stringify(j.voiceNote))}' style="width:100%"></audio></div>`:''}${cReqLine(j)}</div>
+    <div class="mf"><button class="btn danger" id="cj-del">Delete</button><div class="sp"></div>${j.scripts?.length?'<button class="btn" id="cj-scr">Open script</button>':''}<button class="btn" id="cj-save">Save</button>${j.req&&j.req.state!=='done'?'':`<button class="btn vio" id="cj-q">✦ ${j.scripts?.length?'Rewrite':'Write'} the script</button>`}</div>`);
+  cHydrate(m);
+  const read = () => ({title:$('#cj-title',m).value.trim(), notes:$('#cj-notes',m).value, topic:+$('#cj-topic',m).value, length:$('#cj-len',m).value, style:$('#cj-style',m).value, voice:$('#cj-voice',m).value, stage:$('#cj-stage',m).value});
+  $('#cj-save',m).onclick = async () => { await cUpdate(j, read()); closeModal(true); toast('Saved'); };
+  const q = $('#cj-q',m); if (q) q.onclick = async () => { const d = read(); closeModal(true); await cQueue({...j, ...d}, j.scripts?.length?'rewrite':'script', '', d); };
+  const sc = $('#cj-scr',m); if (sc) sc.onclick = () => { S.cscr = j.id; closeModal(false,true); S.view='c_scripts'; setHash(S.view); renderShell(); renderView(); };
+  const pd = $('#cj-pdf',m); if (pd) pd.onclick = () => cOpenBlob(j.attach);
+  $('#cj-del',m).onclick = async () => { if (!await askConfirm('Delete this request and its videos?')) return;
+    for (const r of (j.renders||[])) await cDelBlob(r); if (j.voiceRec) await cDelBlob(j.voiceRec); if (j.voiceNote) await cDelBlob(j.voiceNote); if (j.attach) await cDelBlob(j.attach);
+    if (j.srcId && j.source==='verus') { const i = S.videas.find(x=>x.id===j.srcId); if (i) await store.update('videas', i.id, {sentToVPC:''}); }
+    await store.remove('cjobs', j.id); closeModal(true); toast('Deleted'); };
+}
+async function cOpenBlob(m){ const w = window.open('', '_blank'); const url = await cUrl(m); if (!url) { w?.close(); toast('Could not load the file','err'); return; } if (w) w.location = url; else location.href = url; }
+const cStyleOpts = sel => CSTYLES.filter(s=>cPick('st:'+s.id,s.fav)!=='✕' || s.id===sel).sort((a,b)=>(cPick('st:'+b.id,b.fav)==='★')-(cPick('st:'+a.id,a.fav)==='★')).map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${cPick('st:'+s.id,s.fav)==='★'?'★ ':''}${esc(s.name)}</option>`).join('');
+const cVoiceOpts = sel => `<optgroup label="AI voices">${CVOICES.filter(v=>cPick('vo:'+v.id,v.fav)!=='✕' || v.id===sel).map(v=>`<option value="${v.id}" ${v.id===sel?'selected':''}>${esc(v.name)} · ${esc(v.role.replace('AI · ',''))}</option>`).join('')}</optgroup><optgroup label="Recorded">${CREC.map(v=>`<option value="${v.id}" ${v.id===sel?'selected':''}>${esc(v.name)} (record or upload)</option>`).join('')}</optgroup>`;
+
+// ---------- new request ----------
+function viewCNew(){
+  const f = S.cnf || {}, src = f.src || 'idea';
+  const ideas = S.videas.filter(i=>!i.sentToVPC).sort((a,b)=>(b.favs||[]).length-(a.favs||[]).length);
+  const papers = S.vresearch.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  const pick = src==='verus' ? `<div class="field"><label class="f" for="cn-idea">VERUS idea</label><select id="cn-idea" data-cchg="cnIdea"><option value="">— Pick one of the ${ideas.length} ideas —</option>${ideas.map(i=>`<option value="${i.id}" ${f.ideaId===i.id?'selected':''}>${esc(vTopic(i.topic).n+'. '+i.title)}</option>`).join('')}</select></div>`
+    : src==='paper' ? `<div class="field"><label class="f" for="cn-paper">Research paper</label><select id="cn-paper" data-cchg="cnPaper"><option value="">— A new paper (attach it on the right) —</option>${papers.map(r=>`<option value="${r.id}" ${f.paperId===r.id?'selected':''}>${esc(r.title)}</option>`).join('')}</select></div>` : '';
+  return `<div class="vhead"><div style="margin-right:auto"><h2>New request</h2><div class="c-sub">Drop in an idea, a paper or a voice note. Claude turns it into a script.</div></div></div>
+  <div class="v-grid2"><div class="card pad">
+    <div class="c-src">${[['idea','💡 Idea'],['paper','📄 Research paper'],['voice','🎙 Voice note'],['verus','↗ From VERUS ideas']].map(([k,l])=>`<button class="v-chip ${src===k?'on':''}" data-cact="cnSrc" data-v="${k}">${l}</button>`).join('')}</div>
+    ${pick}
+    <div class="field"><label class="f" for="cn-title">Working title</label><input id="cn-title" value="${esc(f.title||'')}" placeholder="e.g. What would happen if you never stretched before a game?"></div>
+    <div class="field"><label class="f" for="cn-notes">What it should say (notes, bullets, or talk it out on the right)</label><textarea id="cn-notes" rows="6" placeholder="• The main point&#10;• The number that proves it&#10;• How it ends">${esc(f.notes||'')}</textarea></div>
+    <div class="grid2"><div class="field"><label class="f" for="cn-topic">Topic</label><select id="cn-topic">${vTopicOpts(f.topic||1)}</select></div><div class="field"><label class="f" for="cn-len">Length</label><select id="cn-len">${CLEN.map(x=>`<option ${x===(f.length||'45–60 s')?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <div class="grid2"><div class="field"><label class="f" for="cn-style">Style</label><select id="cn-style">${cStyleOpts(f.style||cDefStyle(f.topic||1))}</select></div><div class="field"><label class="f" for="cn-voice">Voice</label><select id="cn-voice">${cVoiceOpts(f.voice||'bm_fable')}</select></div></div>
+    <div class="field"><label class="f" for="cn-link">Inspiration or paper link</label><input id="cn-link" type="url" value="${esc(f.link||'')}" placeholder="https://"></div>
+    <div class="row"><button class="btn vio" data-cact="cnGo" data-q="1">✦ Write the script</button><button class="btn" data-cact="cnGo">Save as idea</button><span id="cn-err" class="err-msg"></span></div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card pad"><div class="v-label">Attach</div>
+      <label class="c-drop" style="margin-top:10px">Drop a PDF here, or tap to choose<br><span class="tiny" id="cn-file">${C.pending.pdf?'✓ '+esc(C.pending.pdf.name):'Papers, briefs, screenshots (up to 8 MB)'}</span><input type="file" accept="application/pdf,image/*" data-cchg="cnFile" hidden></label>
+      <div class="c-rec"><button class="c-recbtn ${C.rec?'on':''}" data-cact="rec" data-for="new" aria-label="Record a voice note">${C.rec?'■':'●'}</button><span class="c-wave ${C.rec?'on':''}"></span><span class="tiny" id="cn-rec">${C.rec?'Recording…':C.pending.voice?'✓ Voice note '+fmtT(C.pending.voiceDur):'Talk it out: record a voice note'}</span></div>
+      ${C.pending.voice?`<audio controls src="${C.pending.voiceUrl}" style="width:100%;margin-top:10px"></audio>`:''}</div>
+    <div class="card pad"><div class="v-label">What happens next</div><ol class="c-steps"><li>Claude reads the notes and paper, writes a script (v1)</li><li>You (or Daniel/Gemma) approve or edit it</li><li>Claude builds the animation in the chosen style</li><li>Review it here, pin notes to times</li><li>Pick or record the voice, then it goes to DaVinci</li></ol></div>
+    <div class="card pad" style="border-color:rgba(183,156,255,.35)"><span class="chip vio">From VERUS ideas</span> <span class="muted" style="font-size:13px">Ideas sent from the VERUS pane land in “Ideas in”.</span></div></div></div>`;
+}
+async function cSubmitNew(queue){
+  const title = $('#cn-title').value.trim(); if (!title) { $('#cn-err').textContent = 'Give it a working title first.'; return; }
+  const f = S.cnf || {}, src = f.src || 'idea';
+  const o = {title, notes:$('#cn-notes').value, topic:+$('#cn-topic').value, length:$('#cn-len').value, style:$('#cn-style').value, voice:$('#cn-voice').value, link:$('#cn-link').value.trim(), source:src};
+  toast('Saving…');
+  try {
+    const key = 'vpcm_' + uid();
+    if (C.pending.pdf) o.attach = await cPutBlob(key+'_att', C.pending.pdf, {name:C.pending.pdf.name});
+    if (C.pending.voice) o.voiceNote = await cPutBlob(key+'_vn', C.pending.voice, {dur:C.pending.voiceDur});
+    if (src==='verus' && f.ideaId) { const i = S.videas.find(x=>x.id===f.ideaId); o.srcId = f.ideaId; o.vpostId = i?.postId || ''; }
+    if (src==='paper') { let rid = f.paperId;
+      if (!rid) rid = await store.add('vresearch', {title, link:o.link, finding:'', whoFor:'', why:'', numbers:'', week:iso(mondayOf(new Date())), by:cMe(), at:Date.now(), stage:'in', pdf:o.attach||null});
+      o.paperId = rid; o.srcId = rid; }
+    const id = await cNewJob(o, queue);
+    if (o.srcId && src==='verus') await store.update('videas', o.srcId, {sentToVPC:id});
+    C.pending = {}; S.cnf = {}; S.view = 'c_pipeline'; setHash(S.view); renderShell(); renderView();
+    toast(queue ? 'Queued: Claude will write the script' : 'Saved in Ideas in');
+  } catch(e){ console.error(e); toast('Could not save: '+e.message, 'err'); }
+}
+async function cToggleRec(target){
+  if (C.rec) { C.rec.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia) { toast('This browser cannot record. Upload a voice file instead.','err'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime = ['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder?.isTypeSupported?.(t)) || '';
+    const rec = new MediaRecorder(stream, mime?{mimeType:mime}:{}), parts = [], t0 = Date.now();
+    rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    rec.onstop = async () => { stream.getTracks().forEach(t=>t.stop()); C.rec = null; const blob = new Blob(parts, {type: rec.mimeType || 'audio/webm'}); const dur = (Date.now()-t0)/1000;
+      if (target==='new') { C.pending.voice = blob; C.pending.voiceDur = dur; C.pending.voiceUrl = URL.createObjectURL(blob); renderView(); }
+      else { const j = cJob(target); if (!j) return; toast('Saving your voice…'); const m = await cPutBlob('vpcm_'+uid()+'_vo', blob, {dur, by:cMe(), at:Date.now()}); if (j.voiceRec) await cDelBlob(j.voiceRec);
+        await cUpdate(j, {voiceRec:m, voice: j.voice?.startsWith('rec_') ? j.voice : 'rec_'+cMe().toLowerCase()}); toast('Voice saved'); } };
+    rec.start(); C.rec = rec; renderView();
+  } catch(e){ toast('Microphone blocked: '+e.message, 'err'); }
+}
+
+// ---------- research papers ----------
+function cPaperState(r){
+  const j = S.cjobs.find(x=>x.paperId===r.id), p = r.postId && S.vposts.find(x=>x.id===r.postId);
+  if (p?.status==='Posted') return ['Made into a reel','fill'];
+  if (j) return [j.stage==='done'?'Made':cStageName(j.stage)+(j.stage==='script'&&j.scripts?.length?' · v'+cScript(j).v:''),'vio'];
+  if (r.creq && r.creq.state!=='done') return [r.creq.state==='working'?'Claude reading…':'Waiting for Claude','gold'];
+  if (r.cl) return ['Summary ready',''];
+  return ['New',''];
+}
+function viewCPapers(){
+  const list = S.vresearch.slice().sort((a,b)=>(b.at||0)-(a.at||0)); const sel = list.find(r=>r.id===S.cpap) || list[0];
+  const row = r => { const [s,c] = cPaperState(r); return `<div class="card c-paper ${sel?.id===r.id?'sel':''}" data-cact="paperSel" data-id="${r.id}"><div class="c-pdf"></div>
+    <div><b style="font-size:15px">${esc(r.title||'Untitled paper')}</b><div class="tiny" style="margin-top:3px">${r.week?'Week of '+esc(fmtDay(r.week))+' · ':''}added by ${esc(r.by||'—')}</div></div>
+    <div><div class="v-label">Key finding${r.cl?.finding?' (Claude\'s summary)':''}</div><div class="muted" style="font-size:12.5px;margin-top:4px">${esc(r.cl?.finding || r.finding || 'Not read yet')}</div></div>
+    <div style="text-align:right"><span class="chip ${c}">${esc(s)}</span></div></div>`; };
+  const cl = sel?.cl || {}, j = sel && S.cjobs.find(x=>x.paperId===sel.id);
+  const open = sel ? `<div class="card pad" style="margin-top:16px;border-color:rgba(183,156,255,.35)"><div class="v-label" style="color:var(--vio)">Open paper · ${esc(sel.title||'')}</div>
+    <div class="c-open"><div><div class="v-label">What they tested</div><div class="muted" style="font-size:12.5px;margin-top:4px;line-height:1.45;white-space:pre-wrap">${esc(cl.tested || '—')}</div></div>
+      <div><div class="v-label">What it means for athletes</div><div class="muted" style="font-size:12.5px;margin-top:4px;line-height:1.45;white-space:pre-wrap">${esc(cl.means || sel.why || '—')}</div></div>
+      <div><div class="v-label">Lines to quote</div><div class="muted" style="font-size:12.5px;margin-top:4px;line-height:1.45;white-space:pre-wrap">${esc(cl.quotes || '—')}</div></div></div>
+    ${cl.numbers || sel.numbers ? `<div class="card c-check"><b style="color:#F3B95F;font-size:12.5px">★ Numbers to check before they go on screen:</b> <span class="muted" style="font-size:12.5px">${esc(cl.numbers || sel.numbers)}</span></div>`:''}
+    <div class="row" style="margin-top:16px">${j?`<button class="btn vio" data-cact="open" data-id="${j.id}">✦ Open in ${esc(cStageName(j.stage))}</button>`:`<button class="btn vio" data-cact="paperScript" data-id="${sel.id}">✦ Turn into a script</button>`}
+      ${sel.creq && sel.creq.state!=='done' ? '' : `<button class="btn" data-cact="paperRead" data-id="${sel.id}">✦ ${sel.cl?'Read it again':'Ask Claude to read it'}</button>`}
+      <button class="btn" data-cact="paperAsk" data-id="${sel.id}">Send to Daniel to check</button>
+      ${sel.pdf?`<button class="btn" data-cact="paperPdf" data-id="${sel.id}">Open PDF</button>`:''}${sel.link?`<a class="btn" href="${esc(sel.link)}" target="_blank" rel="noopener">Open link ↗</a>`:''}
+      <button class="btn sm ghost" data-cact="paperEdit" data-id="${sel.id}">Edit</button></div></div>` : '';
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Research papers</h2><div class="c-sub">The weekly paper lands here (same list as VERUS › Research). Claude reads it, pulls out the key finding, and offers a script.</div></div>
+    <button class="btn vio" data-cact="paperNew">＋ Add a paper</button></div>
+    <div style="display:flex;flex-direction:column;gap:12px">${list.map(row).join('') || '<div class="card empty">No papers yet. Add one, or Daniel and Gemma add theirs in VERUS › Research.</div>'}</div>${open}`;
+}
+function cPaperModal(r={}){
+  const isNew = !r.id; let file = null;
+  const m = openModal(`<div class="mh"><h3>${isNew?'Add a paper':'Edit paper'}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb">${RF.map(([k,l])=>`<div class="field"><label class="f" for="cp-${k}">${l}</label>${k==='finding'||k==='why'?`<textarea id="cp-${k}" rows="2">${esc(r[k]||'')}</textarea>`:`<input id="cp-${k}" value="${esc(r[k]||'')}" ${k==='link'?'type="url" placeholder="https://"':''}>`}</div>`).join('')}
+    <label class="c-drop">${r.pdf?'✓ '+esc(r.pdf.name||'PDF attached')+' · tap to replace':'Attach the PDF (up to 8 MB)'}<input type="file" accept="application/pdf" id="cp-file" hidden></label>
+    <label class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><input type="checkbox" id="cp-read" ${isNew?'checked':''}> <span>Ask Claude to read it and write the summary</span></label><div id="cp-err" class="err-msg"></div></div>
+    <div class="mf">${isNew?'':'<button class="btn danger" id="cp-del">Delete</button>'}<div class="sp"></div><button class="btn" data-close>Cancel</button><button class="btn primary" id="cp-save">Save</button></div>`);
+  $('#cp-file',m).onchange = e => { file = e.target.files[0]; if (file && file.size > 8e6) { file = null; toast('That PDF is over 8 MB. Add the link instead.','err'); } else if (file) e.target.parentElement.firstChild.textContent = '✓ '+file.name+' '; };
+  $('#cp-save',m).onclick = async () => {
+    const d = Object.fromEntries(RF.map(([k])=>[k,$('#cp-'+k,m).value.trim()])); if (!d.title) { $('#cp-err',m).textContent = 'Give the paper a title.'; return; }
+    $('#cp-save',m).disabled = true; toast('Saving…');
+    if (file) { if (r.pdf) await cDelBlob(r.pdf); d.pdf = await cPutBlob('vpcm_'+uid()+'_pdf', file, {name:file.name}); }
+    if ($('#cp-read',m).checked) d.creq = {state:'queued', at:Date.now(), by:cMe()};
+    if (isNew) { const id = await store.add('vresearch', {...d, week:iso(mondayOf(new Date())), by:cMe(), at:Date.now(), stage:'in'}); S.cpap = id; } else await store.update('vresearch', r.id, d);
+    closeModal(true); toast(d.creq ? 'Saved · queued for Claude to read' : 'Saved'); };
+  const del = $('#cp-del',m); if (del) del.onclick = async () => { if (!await askConfirm('Delete this paper? It goes from VERUS › Research too.')) return; if (r.pdf) await cDelBlob(r.pdf); await store.remove('vresearch', r.id); closeModal(true); };
+}
+
+// ---------- scripts ----------
+function viewCScripts(){
+  const all = S.cjobs.filter(j=>j.scripts?.length || (j.req && ['script','rewrite'].includes(j.req.kind) && j.req.state!=='done'));
+  const wait = all.filter(j=>j.stage==='script' || j.stage==='in'), rest = all.filter(j=>!wait.includes(j)).sort((a,b)=>(cScript(b)?.at||0)-(cScript(a)?.at||0));
+  const j = cJob(S.cscr) && all.some(x=>x.id===S.cscr) ? cJob(S.cscr) : (wait[0] || rest[0]);
+  const li = x => { const sc = cScript(x), ap = Object.keys(x.approvals||{}); const need = (x.needs||[]).filter(n=>!ap.includes(n));
+    return `<div class="card c-li ${x.id===j?.id?'sel':''}" data-cact="scrSel" data-id="${x.id}">${cTopic(x.topic)}<b style="font-size:14px">${esc(x.title)}</b>
+    <span class="tiny">${sc?'v'+sc.v+' · '+cDur(sc)+' s · ':''}${need.length?'Waiting on '+need.join(' & '):sc&&x.stage==='script'?'Waiting on '+(ap.length?'the build':'approval'):x.stage==='in'?'Being written':cStageName(x.stage)}</span>${cReqLine(x)}</div>`; };
+  let body = '<div class="card empty">No scripts yet. Make a New request and press ✦ Write the script.</div>';
+  if (j) {
+    const sc = cScript(j), prev = sc && (j.scripts||[]).find(s=>s.v===sc.v-1), cmp = S.ccmp && prev, ed = S.cedit===j.id;
+    const ap = j.approvals||{}, approvers = vset().approvers, need = (j.needs||[]).filter(n=>!ap[n]);
+    const checks = (sc?.beats||[]).filter(b=>b.check).map(b=>b.check);
+    body = `<div class="card pad"><div class="row">${cTopic(j.topic)}${sc?`<span class="chip vio">v${sc.v} · ${cDur(sc)} s · ${esc(cVoice(j.voice).name)}</span>`:''}${cStyle(j.style)?`<span class="chip">◐ ${esc(cStyle(j.style).name)}</span>`:''}<span class="tiny" style="margin-left:auto">${esc(sc?.note||'')}</span></div>
+      <h3 style="font-size:22px;margin:12px 0 6px">${esc(j.title)}</h3>${cReqLine(j)}
+      ${sc ? `<div class="c-beats"><div class="h">Beat</div><div class="h">Voiceover</div><div class="h">On screen</div>
+        ${sc.beats.map((b,i)=>{ const o = cmp && prev.beats[i]; return `<div class="b">${esc(b.label||String(i+1))}</div><div><div class="say" data-i="${i}" data-f="say" ${ed?'contenteditable="true"':''}>${esc(b.say)}</div>${o&&o.say!==b.say?`<div class="say old" style="font-size:12.5px;margin-top:4px">${esc(o.say)}</div>`:''}</div><div class="scr" data-i="${i}" data-f="screen" ${ed?'contenteditable="true"':''}>${esc(b.screen||'')}${b.check?` <span style="color:#F3B95F">★ check</span>`:''}</div>`; }).join('')}</div>
+        ${checks.length?`<div class="card c-check"><b style="color:#F3B95F;font-size:12.5px">★ Check before it goes on screen:</b> <span class="muted" style="font-size:12.5px">${checks.map(esc).join(' · ')}</span></div>`:''}
+        <div class="row" style="margin-top:12px;gap:14px">${approvers.concat(['Milo']).filter((n,i,a)=>a.indexOf(n)===i).map(n=>`<span class="row" style="gap:6px">${vav(n,22)} ${esc(n)} ${ap[n]?'<b style="color:var(--mint)">✓</b>':(j.needs||[]).includes(n)?'<span class="tiny">waiting</span>':''}</span>`).join('')}</div>
+        <div class="row" style="margin-top:14px">${ed?`<button class="btn primary" data-cact="scrSaveEdit" data-id="${j.id}">Save as v${sc.v+1}</button><button class="btn" data-cact="scrEdit" data-id="">Cancel</button>`
+          :`${ap[cMe()]?'':`<button class="btn primary" data-cact="scrOk" data-id="${j.id}">✓ Approve script</button>`}<button class="btn" data-cact="scrEdit" data-id="${j.id}">✎ Edit</button>
+          <button class="btn" data-cact="scrRw" data-id="${j.id}" data-m="Punchier: shorter lines, stronger hook">✦ Rewrite: punchier</button><button class="btn" data-cact="scrRw" data-id="${j.id}" data-m="Make it 20 seconds">✦ Make it 20 s</button><button class="btn" data-cact="scrRw" data-id="${j.id}" data-m="">✦ Other change…</button>
+          ${prev?`<button class="btn" data-cact="scrCmp">${S.ccmp?'Hide v'+prev.v:'Compare v'+prev.v}</button>`:''}
+          ${approvers.some(n=>!ap[n])?`<button class="btn" data-cact="scrAsk" data-id="${j.id}">Ask ${esc(approvers.filter(n=>!ap[n]).join(' & '))}</button>`:''}
+          ${Object.keys(ap).length && j.stage==='script' && !need.length && !(j.req&&j.req.state!=='done') ? `<button class="btn vio" data-cact="qAnim" data-id="${j.id}">✦ Build the animation</button>`:''}`}</div>`
+      : '<div class="empty">Claude hasn\'t written this one yet. It shows here as soon as it\'s done.</div>'}</div>`;
+  }
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Scripts</h2><div class="c-sub">Every script Claude writes, with what's on screen for each line. Edit it here, or ask for a rewrite.</div></div></div>
+    <div class="c-split"><div><div class="v-label" style="margin-bottom:10px">Waiting · ${wait.length}</div>${wait.map(li).join('') || '<p class="tiny">Nothing waiting.</p>'}
+      ${rest.length?`<div class="v-label" style="margin:16px 0 10px">Approved · ${rest.length}</div>${rest.map(li).join('')}`:''}</div>${body}</div>`;
+}
+async function cApproveScript(j){
+  const ap = {...(j.approvals||{}), [cMe()]: Date.now()}, need = (j.needs||[]).filter(n=>!ap[n]);
+  if (!need.length && !(j.req && j.req.state!=='done')) { await cQueue({...j, approvals:ap}, 'animate', '', {approvals:ap, stage:'animating'}); return; }
+  await cUpdate(j, {approvals:ap}); toast(need.length ? 'Approved · still waiting on '+need.join(' & ') : 'Approved');
+}
+
+// ---------- review / project ----------
+function viewCReview(){
+  const list = S.cjobs.filter(j=>['animating','review','finish'].includes(j.stage)).sort((a,b)=>(cRender(b)?.at||b.createdAt||0)-(cRender(a)?.at||a.createdAt||0));
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Review</h2><div class="c-sub">Watch each animation, pin notes to the exact moment, approve it, then pick the voice.</div></div></div>
+    <div class="c-fin">${list.map(j=>`<div class="card" data-cact="open" data-id="${j.id}" style="cursor:pointer">${j.poster?`<img class="ph" data-img="${esc(j.poster)}" alt="">`:`<div class="ph">✦</div>`}${cTopic(j.topic)}<b style="font-size:13.5px">${esc(j.title)}</b><span class="tiny">${esc(cStageName(j.stage))}${cRender(j)?' · v'+cRender(j).v:''} · ${(j.notes2||[]).filter(n=>!n.done).length} open notes</span>${cReqLine(j)}</div>`).join('') || '<div class="card empty" style="grid-column:1/-1">Nothing to review yet.</div>'}</div>`;
+}
+function viewCProject(){
+  const j = cJob(S.cjob) || cJob((()=>{ try { return localStorage.getItem('vpc_job'); } catch { return ''; } })());
+  if (!j) return viewCReview();
+  S.cjob = j.id;
+  const rs = j.renders||[], r = cRender(j, S.crv && rs.some(x=>x.v===S.crv) ? S.crv : 0), sc = cScript(j);
+  const times = cBeatTimes(sc, r?.dur), dur = r?.dur || cDur(sc) || 1;
+  const notes = (j.notes2||[]).filter(n=>!r || !n.v || n.v===r.v || n.fixedIn===r.v || !n.done).sort((a,b)=>(a.t||0)-(b.t||0));
+  const ap = r && (r.approvals||{}), tp = vTopic(j.topic);
+  const used = j.used || {}, mg = (used.mg||j.mg||[]).map(id=>CMG.find(x=>x.id===id)?.name||id), sfx = used.sfx||[];
+  const voiceCard = [cVoice(j.voice?.startsWith('rec_')?'bm_fable':(j.voice||'bm_fable'))].concat(CREC).map(v=>{ const on = j.voice===v.id || (!v.ai && j.voice?.startsWith('rec_') && j.voice===v.id) || (v.ai && !j.voice?.startsWith('rec_'));
+    return `<div class="c-voice ${on?'on':''}">${v.ai?`<button class="c-play" data-cact="play" data-src="vpc/voices/${v.id}.mp3" aria-label="Play ${esc(v.name)}">▶</button>`:`<span class="c-play">●</span>`}
+      <button style="flex:1;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit" data-cact="setVoice" data-id="${j.id}" data-v="${v.id}"><b style="font-size:13px">${v.ai?'AI · '+esc(v.name):esc(v.name)}</b><div class="tiny">${v.ai?esc(v.role.replace('AI · ','')):v.id==='rec_milo'?'● Record in the browser':'Upload a voice note'}</div></button></div>`; }).join('');
+  const rec = j.voiceRec ? `<audio controls data-cmedia='${esc(JSON.stringify(j.voiceRec))}' style="width:100%;margin-top:6px"></audio><div class="tiny">Recorded by ${esc(j.voiceRec.by||'')} · ${fmtT(j.voiceRec.dur)}</div>` : '';
+  return `<div class="vhead"><div style="margin-right:auto"><div class="v-label" style="color:var(--${tp.stage||'reach'})">Topic ${esc(String(tp.n))} · ${esc(tp.name)} · ${esc(cStageName(j.stage))}</div><h2 style="margin-top:4px">${esc(j.title)}</h2>${cReqLine(j)}</div>
+    ${rs.map(x=>`<button class="btn sm ${x.v===r?.v?'vio':''}" data-cact="ver" data-v="${x.v}">v${x.v}${x===cLast(rs)?' · latest':''}</button>`).join('')}
+    ${r && j.stage==='review' ? `<button class="btn" data-cact="revise" data-id="${j.id}">Request changes</button><button class="btn primary" data-cact="okRender" data-id="${j.id}">✓ Approve</button>` : ''}
+    <button class="btn sm ghost" data-cact="jobEdit" data-id="${j.id}">Details</button></div>
+  <div class="c-proj"><div class="card pad c-scriptcol"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="v-label">Script${sc?' · v'+sc.v+' · '+cDur(sc)+' s':''}</span><span class="chip vio">✦ Claude</span></div>
+      ${(sc?.beats||[]).map((b,i)=>`<div class="c-sl" data-cact="seek" data-t="${times[i]||0}"><span class="tm">${fmtT(times[i])}</span><div><b style="font-size:12.5px">${esc(b.label||'')}</b><div class="muted" style="font-size:12px;line-height:1.35;margin-top:2px">${esc(b.say)}</div></div></div>`).join('') || '<p class="tiny">No script yet.</p>'}
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-cact="scrOpen" data-id="${j.id}">✎ Open script</button></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="card c-stage">${r ? `<video id="c-vid" playsinline preload="metadata" data-cmedia='${esc(JSON.stringify(r))}' data-dur="${dur}" data-beats='${JSON.stringify(times)}'></video>
+        <div style="max-width:210px"><div class="v-label">Version ${r.v} · ${fmtT(r.dur)}</div><div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.5">Phone preview. Click anywhere on the video to pin a note to that moment.</div>${ap&&Object.keys(ap).length?`<div class="tiny" style="margin-top:10px;color:var(--mint)">✓ Approved by ${esc(Object.keys(ap).join(', '))}</div>`:''}</div>`
+        : `<div class="empty">${j.req&&j.req.state!=='done'?'Claude is building it. The preview appears here when it\'s rendered.':'No video yet. Approve the script to have it built.'}</div>`}</div>
+      ${r ? `<div class="card pad"><div class="row" style="flex-wrap:nowrap;gap:12px"><button class="icon-btn" id="c-pp" data-cact="pp" style="font-size:16px">▶</button><span class="tiny" id="c-time">0:00 / ${fmtT(dur)}</span>
+        <div class="c-bar" data-cact="bar"><div class="fill"></div>${notes.filter(n=>n.t!=null).map(n=>`<span class="pin ${n.done?'done':''}" style="left:${Math.min(100,(n.t||0)/dur*100)}%" data-cact="seek" data-t="${n.t}" title="${esc(fmtT(n.t)+' · '+n.by+': '+n.text)}"></span>`).join('')}</div></div>
+        <div class="c-scenes">${times.map((t,i)=>`<i style="flex:${Math.max(1,((times[i+1]??dur)-t))}" title="${esc(sc.beats[i].label||'')}" data-cact="seek" data-t="${t}"></i>`).join('')}</div>
+        <div class="tiny" style="margin-top:6px">Scenes · tap one to jump there</div></div>` : ''}
+      <div class="card pad"><div class="v-label" style="margin-bottom:6px">Notes${r?' on v'+r.v:''}</div>
+        ${notes.map(n=>`<div class="c-note ${n.done?'done':''}"><span class="dot"></span><div style="flex:1" class="tx"><b style="font-size:12.5px">${n.t!=null?`<button class="v-ts" data-cact="seek" data-t="${n.t}">${fmtT(n.t)}</button> · `:''}${esc(n.by)}</b><div class="muted" style="font-size:12.5px">${esc(n.text)}</div></div>${n.done&&n.fixedIn?`<span class="chip">Fixed in v${n.fixedIn}</span>`:''}<button class="icon-btn" data-cact="noteDone" data-id="${j.id}" data-n="${n.id}" title="${n.done?'Reopen':'Done'}">${n.done?'↺':'✓'}</button></div>`).join('') || '<p class="tiny">No notes yet.</p>'}
+        <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="c-nt" placeholder="0:14" style="width:76px" aria-label="Time in the video"><input id="c-nx" placeholder="Add a note…" aria-label="Note"><button class="btn" data-cact="noteAdd" data-id="${j.id}">Add</button></div></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card pad"><div class="v-label" style="margin-bottom:10px">Voiceover</div>${voiceCard}
+        <select data-cchg="aiVoice" data-id="${j.id}" aria-label="Which AI voice" style="margin:2px 0 8px">${CVOICES.filter(v=>cPick('vo:'+v.id,v.fav)!=='✕').map(v=>`<option value="${v.id}" ${v.id===j.voice?'selected':''}>AI · ${esc(v.name)}</option>`).join('')}</select>
+        <div class="row" style="margin-top:6px"><button class="btn sm ${C.rec?'danger':''}" data-cact="rec" data-for="${j.id}">${C.rec?'■ Stop':'● Record'}</button><label class="btn sm">⇪ Upload<input type="file" accept="audio/*" data-cchg="voUp" data-id="${j.id}" hidden></label></div>${rec}</div>
+      <div class="card pad"><div class="v-label" style="margin-bottom:8px">Used in this video</div><div class="row" style="gap:6px">${cStyle(j.style)?`<span class="chip vio">Style · ${esc(cStyle(j.style).name)}</span>`:''}${mg.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${sfx.map(x=>`<span class="chip">♪ ${esc(x)}</span>`).join('')}${!mg.length&&!sfx.length?'<span class="tiny">Claude lists the graphics and sounds here once it\'s built.</span>':''}</div></div>
+      <div class="card pad" style="border-color:rgba(33,216,185,.35)"><div class="v-label" style="margin-bottom:8px">Finish</div>
+        <button class="btn primary" style="width:100%;justify-content:center" data-cact="toResolve" data-id="${j.id}" ${r?'':'disabled'}>⧉ Send to DaVinci Resolve</button>
+        <div class="tiny" style="margin-top:8px;line-height:1.45">New timeline in “VERUS Animations”: video, captions, voice, music and each sound on its own track, with the voice you picked.</div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:10px" data-cact="toCal" data-id="${j.id}">${j.vpostId?'↗ Open the VERUS calendar post':'↗ Add to VERUS calendar'}</button>
+        ${j.stage==='resolve'?`<button class="btn" style="width:100%;justify-content:center;margin-top:10px" data-cact="markDone" data-id="${j.id}">✓ Mark finished</button>`:''}</div></div></div>`;
+}
+
+// ---------- library ----------
+const cLibTabs = on => `<div class="c-tabs">${CLIB.map(([k,,l])=>`<button class="v-chip ${on===k?'on':''}" data-act="nav" data-v="${k}">${l}</button>`).join('')}</div>`;
+function viewCStyles(){
+  const used = id => S.cjobs.filter(j=>j.style===id).length;
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Animation styles</h2><div class="c-sub">Every look I can build in. Pick one per request. ★ favourite · ✓ use · ? maybe · ✕ never (tap the mark to change it).</div></div>${cLibTabs('c_styles')}</div>
+    <div class="c-styles">${CSTYLES.map(s=>`<div class="card c-style"><div class="im"><img src="vpc/styles/${s.id}.jpg" alt="" loading="lazy"><span style="position:absolute;top:8px;right:8px">${cPickBtn('st:'+s.id, s.fav)}</span></div>
+      <b style="font-size:14px">${esc(s.name)}</b><span class="tiny">${esc(s.desc)}</span><div class="row" style="gap:5px">${s.topics.map(n=>cTopic(n)).join('')}</div>
+      <div class="row" style="justify-content:space-between"><span class="tiny">${used(s.id)?'Used in '+used(s.id):'Not used yet'}</span><button class="btn sm" data-cact="useStyle" data-v="${s.id}">Use →</button></div></div>`).join('')}</div>`;
+}
+function cMini(m){
+  switch (m.kind) {
+    case 'waffle': return `<div class="m-waffle">${Array.from({length:60},(_,k)=>`<i style="animation-delay:${k<47?(k*0.03).toFixed(2):'99'}s"></i>`).join('')}</div>`;
+    case 'ring': return '<div class="m-ring"><b>4.1</b></div>';
+    case 'gauge': return '<div class="m-gauge"></div>';
+    case 'battery': return '<div class="m-battery"><i></i></div>';
+    case 'line': return '<svg class="m-line" viewBox="0 0 140 70"><polyline points="0,60 30,50 60,52 90,30 120,22 140,8" fill="none" stroke="#21D8B9" stroke-width="3" stroke-linecap="round"/></svg>';
+    case 'bars': return `<div class="m-bars">${[40,62,30,70,52].map((h,k)=>`<i style="--h:${h}px;animation-delay:${k*.12}s"></i>`).join('')}</div>`;
+    case 'word': return `<div class="m-word">${m.id==='counter'?'<em>78%</em>':'Fuel <em>first</em>'}</div>`;
+    case 'split': return '<div class="m-split"><i>MYTH</i><i>FACT</i></div>';
+    case 'phone': return '<div class="m-phone"></div>';
+    case 'card': return '<div class="m-card"><i></i><i></i><i style="width:70%"></i></div>';
+    case 'logo': return '<div class="m-logo"><img src="vp.svg" alt=""></div>';
+    case 'cta': return `<div class="m-cta">${m.id==='ctafollow'?'＋ Follow':m.id==='ctasend'?'➤ Send':m.id==='ctacomment'?'💬 Comment':'⌑ Save'}</div>`;
+    case 'arrow': return '<svg class="m-arrow" viewBox="0 0 120 60"><path d="M8 48 C 40 10, 70 10, 104 30 M92 18 L106 31 L90 38" fill="none" stroke="#21D8B9" stroke-width="3" stroke-linecap="round"/></svg>';
+    default: return `<div class="m-text">${[90,70,80,55].map((w,k)=>`<i style="width:${w}%;animation-delay:${k*.15}s"></i>`).join('')}</div>`;
+  }
+}
+function viewCMotion(){
+  const cats = [...new Set(CMG.map(m=>m.cat))], f = S.cmf || 'all';
+  const list = CMG.filter(m=>f==='all' || (f==='fav' ? cPick('mg:'+m.id,m.fav)==='★' : m.cat===f));
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Motion graphics</h2><div class="c-sub">The building blocks inside each video, in VERUS colours. Each one plays on a loop (tap to pause). ★ marks come from the Creative Rulebook.</div></div>${cLibTabs('c_motion')}</div>
+    <div class="v-chips"><button class="v-chip ${f==='all'?'on':''}" data-cact="cmf" data-v="all">All <small>${CMG.length}</small></button><button class="v-chip ${f==='fav'?'on':''}" data-cact="cmf" data-v="fav">★ Favourites</button>${cats.map(c=>`<button class="v-chip ${f===c?'on':''}" data-cact="cmf" data-v="${c}">${c} <small>${CMG.filter(m=>m.cat===c).length}</small></button>`).join('')}</div>
+    <div class="c-mgs">${list.map(m=>{ const p = cPick('mg:'+m.id, m.fav); return `<div class="card c-mg ${p==='✕'?'never':''}"><div class="c-mini" data-cact="mini">${cMini(m)}<span class="pk">${cPickBtn('mg:'+m.id, m.fav)}</span></div>
+      <b style="font-size:13.5px;display:block;margin-top:9px">${esc(m.name)}</b><div class="tiny" style="margin-top:2px">${esc(m.desc)}</div><span class="chip" style="margin-top:7px;font-size:10px">${esc(m.cat)}</span></div>`; }).join('')}</div>`;
+}
+function viewCSounds(){
+  if (!C.sfx) { fetch('vpc/sfx.json').then(r=>r.json()).then(d=>{ C.sfx = d; requestRender(); }).catch(()=>{ C.sfx = []; requestRender(); }); return `<div class="vhead"><h2>Sound effects</h2>${cLibTabs('c_sounds')}</div><div class="card empty">Loading sounds…</div>`; }
+  const f = S.csf || {cat:'all', q:''}, cats = [...new Set(C.sfx.map(s=>s.cat))];
+  const q = (f.q||'').toLowerCase();
+  const list = C.sfx.filter(s=>(f.cat==='all' || s.cat===f.cat) && (!q || (s.name+' '+s.cat).toLowerCase().includes(q)));
+  let fe = '';
+  if (f.cat==='all' || f.cat==='fe') {
+    if (!C.fe) fetch('vpc/four-editors.json').then(r=>r.json()).then(d=>{ C.fe = d; requestRender(); }).catch(()=>{ C.fe = []; });
+    const hits = (C.fe||[]).filter(x=>!q || x.join(' ').toLowerCase().includes(q));
+    fe = `<div class="card pad" style="margin-top:16px"><div class="row" style="justify-content:space-between"><span class="v-label">FOUR Editors pack · ${(C.fe||[]).length || '1,783'} sounds</span><span class="c-lic fe">In edits only</span></div>
+      <p class="tiny" style="margin:8px 0;line-height:1.45">Listed by name only: the licence lets me use them inside your edits but not upload or share the files, so there's no preview here. Ask for one by name in a note.</p>
+      ${hits.slice(0, q?80:30).map(([pk,sub,n])=>`<div class="c-sfx"><span class="c-play" style="opacity:.4">—</span><b>${esc(n.replace(/\.(wav|mp3|aif+)$/i,''))}</b><span class="tiny">${esc(sub||pk)}</span><span class="c-lic fe">FOUR Editors</span></div>`).join('')}
+      ${hits.length > (q?80:30) ? `<p class="tiny" style="margin-top:8px">+ ${hits.length-(q?80:30)} more · search to narrow down</p>`:''}</div>`;
+  }
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Sound effects</h2><div class="c-sub">Hear every sound before you pick it. Tagged by licence so client work stays clean. Meme sounds stay out (organic posts only).</div></div>${cLibTabs('c_sounds')}</div>
+    <div class="v-chips"><input type="search" placeholder="Search sounds…" value="${esc(f.q||'')}" data-cchg="csq" style="width:220px"><button class="v-chip ${f.cat==='all'?'on':''}" data-cact="csc" data-v="all">All</button>${cats.map(c=>`<button class="v-chip ${f.cat===c?'on':''}" data-cact="csc" data-v="${esc(c)}">${esc(c==='Ui'?'Interface':c)}</button>`).join('')}<button class="v-chip ${f.cat==='fe'?'on':''}" data-cact="csc" data-v="fe">FOUR Editors</button></div>
+    ${f.cat==='fe' ? '' : `<div class="card pad"><span class="v-label">Free sounds (CC0) · ${list.length}</span>${list.map(s=>`<div class="c-sfx"><button class="c-play" data-cact="play" data-src="vpc/sfx/${s.id}.mp3" aria-label="Play ${esc(s.name)}">▶</button><b>${esc(s.name)}</b><span class="tiny">${esc(s.cat==='Ui'?'Interface':s.cat)} · ${s.dur}s</span><span class="c-lic">CC0 · Free</span>${cPickBtn('sx:'+s.id, 0)}</div>`).join('') || '<p class="tiny">No sounds match.</p>'}</div>`}${fe}`;
+}
+function viewCVoices(){
+  const vc = v => `<div class="card c-vc ${cPick('vo:'+v.id,v.fav)==='★'?'fav':''}">${v.ai?`<button class="c-play" data-cact="play" data-src="vpc/voices/${v.id}.mp3" aria-label="Play ${esc(v.name)}">▶</button>`:`<span class="c-play" style="background:rgba(33,216,185,.2)">●</span>`}
+    <div style="flex:1;min-width:0"><b style="font-size:14.5px">${esc(v.name)}</b><div class="tiny">${esc(v.role)}</div><div class="muted" style="font-size:12px;margin-top:2px">Good for: ${esc(v.good)}</div></div>${v.ai?cPickBtn('vo:'+v.id, v.fav):''}</div>`;
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Voiceovers</h2><div class="c-sub">Hear every voice before you pick it. All samples read the same line. AI voices are Kokoro (free, fine for client work).</div></div>${cLibTabs('c_voices')}</div>
+    <div class="c-vgrid"><div><div class="v-label" style="margin-bottom:10px">AI voices · ${CVOICES.length}</div><div style="display:flex;flex-direction:column;gap:10px">${CVOICES.map(vc).join('')}</div></div>
+    <div><div class="v-label" style="margin-bottom:10px">Real voices</div><div style="display:flex;flex-direction:column;gap:10px">${CREC.map(vc).join('')}</div>
+      <div class="card pad" style="margin-top:14px"><div class="v-label">How a real voice works</div><ol class="c-steps"><li>Open a video in Review and press ● Record (or upload a voice note)</li><li>Pick that voice and press Send to DaVinci</li><li>Claude transcribes it and re-times the animation to your words</li></ol></div></div></div>`;
+}
+
+// ---------- out ----------
+function viewCResolve(){
+  const list = S.cjobs.filter(j=>j.resolve).sort((a,b)=>(b.resolve.at||0)-(a.resolve.at||0));
+  const waiting = S.cjobs.filter(j=>j.req?.kind==='resolve' && j.req.state!=='done');
+  const j = list.find(x=>x.id===S.cres) || list[0];
+  const COL = {V:'#2c5d58', A:'#F3B95F'};
+  const tr = j?.resolve?.tracks || [], dur = j?.resolve?.dur || 60;
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Sent to DaVinci</h2><div class="c-sub">Approved videos go to Resolve with every part on its own track, so you can change anything by hand.</div></div></div>
+    ${waiting.length?`<div class="card c-banner"><span class="chip gold">⏳ On the way</span><span class="muted">${waiting.map(x=>esc(x.title)).join(' · ')}</span></div>`:''}
+    <div class="v-grid2"><div class="card pad">${j ? `<div class="row" style="justify-content:space-between"><span class="v-label">Project “${esc(j.resolve.project||'VERUS Animations')}” › timeline “${esc(j.resolve.timeline||'')}” · 1080×1920</span><span class="chip">${fmtT(dur)}</span></div>
+      <div class="c-tracks" style="margin-top:14px">${tr.map(t=>`<div style="font-size:12px"><b style="color:var(--ink3);width:28px;display:inline-block">${esc(t.k||'')}</b>${esc(t.name||'')}</div><div class="tk">${(t.clips||[[0,dur]]).map(([a,d])=>`<i style="left:${a/dur*100}%;width:${Math.max(.6,d/dur*100)}%;background:${esc(t.color||COL[(t.k||'V')[0]]||'#2c5d58')}"></i>`).join('')}</div>`).join('')}</div>
+      <p class="tiny" style="margin-top:12px">A new timeline every time, never your original. ${j.resolve.media?'Media: '+esc(j.resolve.media):''}</p>
+      <div class="row" style="margin-top:10px"><button class="btn" data-cact="copyTl" data-v="${esc(j.resolve.timeline||'')}">Copy timeline name</button>${j.stage!=='done'?`<button class="btn primary" data-cact="markDone" data-id="${j.id}">✓ Mark finished</button>`:''}</div>`
+      : '<div class="empty">Nothing in Resolve yet. Approve a video in Review and press ⧉ Send to DaVinci.</div>'}</div>
+    <div class="card pad"><div class="v-label">Recent</div>${list.map(x=>`<div class="c-q" style="cursor:pointer" data-cact="resSel" data-id="${x.id}"><span style="font-size:18px">⧉</span><div style="flex:1"><b>${esc(x.title)}</b><div class="tiny">Timeline "${esc(x.resolve.timeline||'')}" · ${(x.resolve.tracks||[]).length} tracks</div></div><span class="tiny">${x.resolve.at?esc(new Date(x.resolve.at).toLocaleDateString('en-IE',{day:'numeric',month:'short'})):''}</span></div>`).join('') || '<p class="tiny">—</p>'}</div></div>`;
+}
+function viewCDone(){
+  const sort = S.cds || 'new';
+  const list = S.cjobs.filter(j=>j.stage==='done').map(j=>({j, p: j.vpostId && S.vposts.find(x=>x.id===j.vpostId)})).map(o=>({...o, t: o.p && vTotals(o.p)}));
+  list.sort((a,b)=> sort==='views' ? ((b.t?.views||0)-(a.t?.views||0)) : ((b.j.doneAt||0)-(a.j.doneAt||0)));
+  return `<div class="vhead"><div style="margin-right:auto"><h2>Finished</h2><div class="c-sub">Everything made here. Linked to its VERUS calendar post, so views come back in from Metricool.</div></div>
+    <button class="v-chip ${sort==='new'?'on':''}" data-cact="cds" data-v="new">Newest</button><button class="v-chip ${sort==='views'?'on':''}" data-cact="cds" data-v="views">Best views</button></div>
+    <div class="c-fin">${list.map(({j,p,t})=>`<div class="card">${j.poster?`<img class="ph" data-img="${esc(j.poster)}" alt="">`:`<div class="ph">✦</div>`}${cTopic(j.topic)}<b style="font-size:13.5px">${esc(j.title)}</b>
+      <span style="font-size:12px;color:var(--mint);font-weight:700">${t?fmtNum(t.views)+' views':p?.date?'Posts '+esc(fmtDay(p.date)):'Not on the calendar yet'}</span>
+      <div class="row" style="gap:6px"><button class="btn sm" data-cact="again" data-id="${j.id}">Make another like this</button>${p?`<button class="btn sm ghost" data-vact="openPost" data-id="${p.id}">Post</button>`:''}<button class="btn sm ghost" data-cact="open2" data-id="${j.id}">Open</button></div></div>`).join('') || '<div class="card empty" style="grid-column:1/-1">Nothing finished yet.</div>'}</div>`;
+}
+
+// ---------- VERUS pane hook ----------
+function cIdeaBtn(i){
+  const j = i.sentToVPC && cJob(i.sentToVPC);
+  return j ? `<button class="btn sm" data-cact="open" data-id="${j.id}">✦ In VP Creation · ${esc(cStageName(j.stage))}</button>` : `<button class="btn sm vio" data-cact="sendIdea" data-id="${i.id}">✦ Send to VP Creation</button>`;
+}
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-cact]'); if (!t) return;
+  const id = t.dataset.id, j = id && cJob(id), go = v => { S.view = v; setHash(v); renderShell(); renderView(); window.scrollTo(0,0); };
+  switch (t.dataset.cact) {
+    case 'card': if (e.target.closest('button')) break; if (j) { if (['in'].includes(j.stage) || (j.stage==='script' && !j.scripts?.length)) cOpenJob(j); else cOpen(id); } break;
+    case 'open': e.stopPropagation(); cOpen(id); break;
+    case 'open2': if (j) { S.cjob = id; go('c_project'); } break;
+    case 'jobEdit': if (j) cOpenJob(j); break;
+    case 'qScript': e.stopPropagation(); if (j) await cQueue(j, 'script'); break;
+    case 'qAnim': if (j) await cQueue(j, 'animate', '', {stage:'animating'}); break;
+    case 'sendIdea': { e.preventDefault(); e.stopPropagation(); const i = S.videas.find(x=>x.id===id); if (i) await cSendIdea(i); break; }
+    case 'cnSrc': S.cnf = {...cNewRead(), src:t.dataset.v}; renderView(); break;
+    case 'cnGo': await cSubmitNew(!!t.dataset.q); break;
+    case 'rec': await cToggleRec(t.dataset.for); break;
+    case 'paperSel': if (!e.target.closest('button,a')) { S.cpap = id; renderView(); } break;
+    case 'paperNew': cPaperModal(); break;
+    case 'paperEdit': { const r = S.vresearch.find(x=>x.id===id); if (r) cPaperModal(r); break; }
+    case 'paperPdf': { const r = S.vresearch.find(x=>x.id===id); if (r?.pdf) cOpenBlob(r.pdf); break; }
+    case 'paperRead': await store.update('vresearch', id, {creq:{state:'queued', at:Date.now(), by:cMe()}}); toast('Queued: Claude will read the paper'); break;
+    case 'paperScript': { const r = S.vresearch.find(x=>x.id===id); if (!r) break; const cl = r.cl||{};
+      await cNewJob({title:r.title, topic:5, source:'paper', srcId:r.id, paperId:r.id, link:r.link||'', attach:r.pdf||null, vpostId:r.postId||'', style:cDefStyle(5),
+        notes:[cl.finding||r.finding, cl.tested && 'Tested: '+cl.tested, cl.means && 'Means: '+cl.means, cl.quotes && 'Quote: '+cl.quotes, r.why && 'Why it matters: '+r.why, (cl.numbers||r.numbers) && 'Check: '+(cl.numbers||r.numbers)].filter(Boolean).join('\n')}, true);
+      await store.update('vresearch', id, {stage:'script'}); toast('Queued: Claude will write the script'); break; }
+    case 'paperAsk': { const r = S.vresearch.find(x=>x.id===id); if (!r) break; await store.add('messages', {room:'verus', text:`📄 Can you check the summary of "${r.title}" in VP Creation › Research papers before it goes into a script?${r.cl?.finding?'\nKey finding: '+r.cl.finding:''}`, by:cMe(), at:Date.now(), mentions:['Daniel']}); toast('Sent to Daniel in # VERUS team'); break; }
+    case 'scrSel': S.cscr = id; S.cedit = ''; renderView(); break;
+    case 'scrOpen': S.cscr = id; go('c_scripts'); break;
+    case 'scrCmp': S.ccmp = !S.ccmp; renderView(); break;
+    case 'scrEdit': S.cedit = id || ''; renderView(); break;
+    case 'scrSaveEdit': { if (!j) break; const sc = cScript(j), beats = sc.beats.map(b=>({...b}));
+      $$('.c-beats [contenteditable=true]').forEach(el => { const b = beats[+el.dataset.i]; if (b) b[el.dataset.f] = el.innerText.replace(/\s*★ check\s*$/,'').trim(); });
+      S.cedit = ''; await cUpdate(j, {scripts:[...j.scripts, {v:sc.v+1, beats, at:Date.now(), by:cMe(), note:'Edited by '+cMe()}], approvals:{}}); toast('Saved as v'+(sc.v+1)); break; }
+    case 'scrRw': { if (!j) break; let m = t.dataset.m; if (!m) { m = await askText('What should change?'); if (!m) break; } await cQueue(j, 'rewrite', m, {stage:'script'}); break; }
+    case 'scrOk': if (j) await cApproveScript(j); break;
+    case 'scrAsk': { if (!j) break; const who = vset().approvers.filter(n=>!(j.approvals||{})[n]); await cUpdate(j, {needs:[...new Set([...(j.needs||[]), ...who])]});
+      await store.add('messages', {room:'verus', text:`✎ Script ready to check: "${j.title}" in VP Creation › Scripts.`, by:cMe(), at:Date.now(), mentions:who}); toast('Asked '+who.join(' & ')+' in # VERUS team'); break; }
+    case 'ver': S.crv = +t.dataset.v; C.t = 0; renderView(); break;
+    case 'pp': { const v = $('#c-vid'); if (v) v.paused ? v.play().catch(()=>{}) : v.pause(); break; }
+    case 'seek': { e.stopPropagation(); const v = $('#c-vid'); const s = +t.dataset.t; if (v && !isNaN(s)) { v.currentTime = s; cTick(v); } break; }
+    case 'bar': { const v = $('#c-vid'); if (!v || e.target.classList.contains('pin')) break; const b = t.getBoundingClientRect(); v.currentTime = Math.max(0, (e.clientX-b.left)/b.width) * (v.duration || +v.dataset.dur || 0); cTick(v); break; }
+    case 'noteAdd': { if (!j) break; const x = $('#c-nx').value.trim(); if (!x) break; const tt = parseT($('#c-nt').value); const r = cRender(j, S.crv);
+      await cUpdate(j, {notes2:[...(j.notes2||[]), {id:uid(), t:tt, text:x, by:cMe(), at:Date.now(), v:r?.v||0, done:false}]}); break; }
+    case 'noteDone': { if (!j) break; await cUpdate(j, {notes2:(j.notes2||[]).map(n=>n.id===t.dataset.n?{...n, done:!n.done}:n)}); break; }
+    case 'revise': { if (!j) break; const open = (j.notes2||[]).filter(n=>!n.done); let m = '';
+      if (!open.length) { m = await askText('What needs changing?'); if (!m) break; }
+      await cQueue(j, 'revise', m || open.length+' pinned notes', {stage:'animating'}); break; }
+    case 'okRender': { if (!j) break; const r = cRender(j, S.crv) || cRender(j); const rs = (j.renders||[]).map(x=>x.v===r.v?{...x, approvals:{...(x.approvals||{}), [cMe()]:Date.now()}}:x);
+      await cUpdate(j, {renders:rs, stage:'finish'}); toast('Approved · now pick the voice and send it to DaVinci'); break; }
+    case 'setVoice': { if (!j) break; await cUpdate(j, {voice:t.dataset.v}); break; }
+    case 'toResolve': { if (!j) break; if (j.voice?.startsWith('rec_') && !j.voiceRec) { toast('Record or upload the voice first, or pick an AI voice','err'); break; }
+      await cQueue(j, 'resolve', 'Voice: '+cVoice(j.voice).name, {stage: j.stage==='review'?'finish':j.stage}); break; }
+    case 'toCal': { if (!j) break; const p = j.vpostId && S.vposts.find(x=>x.id===j.vpostId); if (p) { openVPost(p); break; }
+      const sc = cScript(j); openVPost({title:j.title, topic:j.topic, format:j.format||'reel', status:'Making', voice: cVoice(j.voice).ai ? 'AI voice' : cVoice(j.voice).name, script: sc ? sc.beats.map(b=>b.say).join('\n') : '', notes:j.notes||'', cjobId:j.id}); break; }
+    case 'markDone': { if (!j) break; await cUpdate(j, {stage:'done', doneAt:Date.now()}); toast('Moved to Finished'); break; }
+    case 'resSel': S.cres = id; renderView(); break;
+    case 'copyTl': copyText(t.dataset.v, 'Timeline name'); break;
+    case 'cds': S.cds = t.dataset.v; renderView(); break;
+    case 'again': if (j) { S.cnf = {style:j.style, voice:j.voice, topic:j.topic, length:j.length}; go('c_new'); } break;
+    case 'useStyle': S.cnf = {...(S.cnf||{}), style:t.dataset.v}; go('c_new'); break;
+    case 'cmf': S.cmf = t.dataset.v; renderView(); break;
+    case 'csc': S.csf = {...(S.csf||{q:''}), cat:t.dataset.v}; renderView(); break;
+    case 'mini': if (!e.target.closest('.c-pick')) t.classList.toggle('stop'); break;
+    case 'pick': { e.stopPropagation(); const k = t.dataset.k, cur = cPick(k, t.dataset.f==='1'), nx = PICKS[(PICKS.indexOf(cur)+1)%PICKS.length];
+      await saveSettings(s => { s.vpc = {...(s.vpc||{})}; s.vpc.picks = {...(s.vpc.picks||{}), [k]:nx}; }); break; }
+    case 'play': { e.stopPropagation(); const src = t.dataset.src; C.audio ??= new Audio();
+      const reset = () => $$('.c-play.on').forEach(b=>{ b.classList.remove('on'); b.textContent = '▶'; });
+      if (C.playing===src && !C.audio.paused) { C.audio.pause(); C.playing = ''; reset(); break; }
+      reset(); C.audio.src = src; C.playing = src; C.audio.onended = () => { C.playing = ''; reset(); }; C.audio.play().then(()=>{ t.classList.add('on'); t.textContent = '❚❚'; }).catch(()=>toast('Could not play that sample','err')); break; }
+  }
+});
+function cNewRead(){ const v = id => $('#'+id)?.value; return {...(S.cnf||{}), title:v('cn-title')??'', notes:v('cn-notes')??'', topic:+(v('cn-topic')||1), length:v('cn-len'), style:v('cn-style'), voice:v('cn-voice'), link:v('cn-link')??''}; }
+document.addEventListener('change', async e => {
+  const t = e.target.closest('[data-cchg]'); if (!t) return;
+  switch (t.dataset.cchg) {
+    case 'cpf': S.cpf = t.value; renderView(); break;
+    case 'csq': S.csf = {...(S.csf||{cat:'all'}), q:t.value.trim()}; renderView(); break;
+    case 'cnIdea': { const i = S.videas.find(x=>x.id===t.value); S.cnf = {...cNewRead(), ideaId:t.value, ...(i?{title:i.title, notes:i.notes||'', topic:+i.topic, link:i.link||'', style:cDefStyle(+i.topic)}:{})}; renderView(); break; }
+    case 'cnPaper': { const r = S.vresearch.find(x=>x.id===t.value); S.cnf = {...cNewRead(), paperId:t.value, ...(r?{title:r.title, notes:[r.cl?.finding||r.finding, r.why].filter(Boolean).join('\n'), topic:5, link:r.link||'', style:cDefStyle(5)}:{})}; renderView(); break; }
+    case 'cnFile': { const f = t.files[0]; if (!f) break; if (f.size > 8e6) { toast('That file is over 8 MB. Add a link instead.','err'); break; } C.pending.pdf = f; S.cnf = cNewRead(); renderView(); break; }
+    case 'aiVoice': { const j = cJob(t.dataset.id); if (j) await cUpdate(j, {voice:t.value}); break; }
+    case 'voUp': { const f = t.files[0], j = cJob(t.dataset.id); if (!f || !j) break; if (f.size > 12e6) { toast('That file is over 12 MB','err'); break; }
+      toast('Uploading the voice…'); const m = await cPutBlob('vpcm_'+uid()+'_vo', f, {name:f.name, by:cMe(), at:Date.now()}); if (j.voiceRec) await cDelBlob(j.voiceRec);
+      await cUpdate(j, {voiceRec:m, voice: j.voice?.startsWith('rec_') ? j.voice : 'rec_'+cMe().toLowerCase()}); toast('Voice saved'); break; }
+  }
+});
+// drag cards between pipeline columns
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('.c-card[data-id]'); if (c) { e.dataTransfer.setData('text/cjob', c.dataset.id); e.dataTransfer.effectAllowed = 'move'; } });
+document.addEventListener('dragover', e => { const col = e.target.closest?.('.c-col'); if (col && e.dataTransfer.types.includes('text/cjob')) { e.preventDefault(); $$('.c-col.drop').forEach(x=>x!==col&&x.classList.remove('drop')); col.classList.add('drop'); } });
+document.addEventListener('dragleave', e => { const col = e.target.closest?.('.c-col'); if (col && !col.contains(e.relatedTarget)) col.classList.remove('drop'); });
+document.addEventListener('drop', async e => { const col = e.target.closest?.('.c-col'); if (!col) return; e.preventDefault(); col.classList.remove('drop');
+  const j = cJob(e.dataTransfer.getData('text/cjob')); if (j && j.stage!==col.dataset.stage) { await cUpdate(j, {stage:col.dataset.stage}); toast('Moved to '+cStageName(col.dataset.stage)); } });
+// click on the video = pin a note at that moment
+document.addEventListener('click', e => { const v = e.target.closest('#c-vid'); if (!v) return; v.pause(); const nt = $('#c-nt'), nx = $('#c-nx'); if (nt) nt.value = fmtT(v.currentTime); nx?.focus(); });
+
+// ---------- worker API (Claude on Milo's Mac drives this in the built-in browser) ----------
+window.vpc = {
+  version:'2026-12-08',
+  help(){ return 'vpc.queue() · vpc.job(id) · vpc.claim(id,msg) · vpc.progress(id,msg) · vpc.putScript(id,{beats,note}) · vpc.importRender(id,url,{dur,poster,used}) · vpc.setResolve(id,{project,timeline,tracks,dur,media}) · vpc.finish(id) · vpc.exportMedia(media,uploadUrl) · vpc.paperQueue() · vpc.putPaper(id,{finding,tested,means,quotes,numbers}) · vpc.fail(id,msg) · vpc.ping()'; },
+  ready(){ return !!(store && S.settings && S.loaded.has('cjobs')); },
+  who(){ return {me:S.me?.name, mode:store?.mode}; },
+  async ping(){ await saveSettings(s => { s.vpc = {...(s.vpc||{}), workerAt:Date.now()}; }); return true; },
+  queue(){ return S.cjobs.filter(j=>j.req && j.req.state!=='done').map(j=>({id:j.id, title:j.title, kind:j.req.kind, msg:j.req.msg||'', state:j.req.state, by:j.req.by, at:j.req.at, stage:j.stage}))
+    .concat(S.vresearch.filter(r=>r.creq && r.creq.state!=='done').map(r=>({id:r.id, title:r.title, kind:'summary', paper:true, state:r.creq.state, by:r.creq.by, at:r.creq.at}))); },
+  paperQueue(){ return S.vresearch.filter(r=>r.creq && r.creq.state!=='done').map(r=>({...r, pdf:r.pdf||null})); },
+  job(id){ const j = cJob(id); if (!j) return null; const tp = vTopic(j.topic), paper = j.paperId && S.vresearch.find(r=>r.id===j.paperId), sc = cScript(j);
+    return JSON.parse(JSON.stringify({...j, topicInfo:{n:tp.n, name:tp.name, stage:tp.stage, rules:tp.rules||[], steps:tp.steps||[]}, styleInfo:cStyle(j.style)||null, voiceInfo:cVoice(j.voice),
+      paper: paper ? {title:paper.title, link:paper.link, finding:paper.finding, why:paper.why, numbers:paper.numbers, cl:paper.cl||null, pdf:paper.pdf||null} : null,
+      script: sc || null, openNotes:(j.notes2||[]).filter(n=>!n.done), motionPicks:CMG.filter(m=>cPick('mg:'+m.id,m.fav)==='★').map(m=>m.id), motionNever:CMG.filter(m=>cPick('mg:'+m.id,m.fav)==='✕').map(m=>m.id),
+      sfxNever:Object.entries(S.settings?.vpc?.picks||{}).filter(([k,v])=>k.startsWith('sx:')&&v==='✕').map(([k])=>k.slice(3))})); },
+  async claim(id, msg=''){ const j = cJob(id); if (j?.req) { await store.update('cjobs', id, {req:{...j.req, state:'working'}, worker:{state:'working', msg: msg || CREQ[j.req.kind], at:Date.now()}}); return true; }
+    const r = S.vresearch.find(x=>x.id===id); if (r?.creq) { await store.update('vresearch', id, {creq:{...r.creq, state:'working'}}); return true; } return false; },
+  async progress(id, msg){ await store.update('cjobs', id, {worker:{state:'working', msg, at:Date.now()}}); return true; },
+  async fail(id, msg){ const j = cJob(id); if (!j) return false; await store.update('cjobs', id, {req:{...j.req, state:'done', failed:msg}, worker:{state:'failed', msg, at:Date.now()}}); return true; },
+  async putScript(id, {beats, note=''}){ const j = cJob(id); if (!j) throw new Error('no job '+id);
+    const v = (cScript(j)?.v||0)+1, clean = beats.map(b=>({label:b.label||'', say:b.say||'', screen:b.screen||'', check:b.check||'', ...(b.t!=null?{t:b.t}:{})}));
+    await cUpdate(j, {scripts:[...(j.scripts||[]), {v, beats:clean, at:Date.now(), by:'Claude', note}], stage:'script', approvals:{}, req:{...(j.req||{}), state:'done', doneAt:Date.now()}, worker:{state:'idle', msg:'Script v'+v+' ready', at:Date.now()}});
+    return v; },
+  async importRender(id, url, {dur=0, poster='', used=null, note=''}={}){
+    const j = cJob(id); if (!j) throw new Error('no job '+id);
+    const res = await fetch(url); if (!res.ok) throw new Error('fetch '+res.status); const blob = await res.blob();
+    const v = (cLast(j.renders)?.v||0)+1, m = await cPutBlob(`vpcm_${id}_r${v}`, blob, {v, dur, at:Date.now(), note});
+    let renders = [...(j.renders||[]), m]; while (renders.length > 2) { await cDelBlob(renders[0]); renders = renders.slice(1); }
+    const patch = {renders, stage:'review', req:{...(j.req||{}), state:'done', doneAt:Date.now()}, worker:{state:'idle', msg:'v'+v+' ready to review', at:Date.now()}};
+    const open = (j.notes2||[]).filter(n=>!n.done); if (j.req?.kind==='revise' && open.length) patch.notes2 = (j.notes2||[]).map(n=>n.done?n:{...n, done:true, fixedIn:v});
+    if (poster) { const pr = await fetch(poster); if (pr.ok) { const pb = await pr.blob(); const dataUrl = await new Promise(r=>{ const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(pb); }); await store.putImage('cpo_'+id, dataUrl); imgCache?.delete?.('cpo_'+id); patch.poster = 'cpo_'+id; } }
+    if (used) patch.used = used;
+    await cUpdate(j, patch); return {v, size:blob.size, chunks:m.chunks}; },
+  async exportMedia(media, uploadUrl){ const b = await cGetBlob(media); if (!b) throw new Error('media not found'); const r = await fetch(uploadUrl, {method:'POST', body:b, headers:{'Content-Type':b.type||'application/octet-stream'}}); return {ok:r.ok, size:b.size, type:b.type}; },
+  async setResolve(id, info){ const j = cJob(id); if (!j) throw new Error('no job '+id);
+    await cUpdate(j, {resolve:{project:'VERUS Animations', ...info, at:Date.now()}, stage:'resolve', req:{...(j.req||{}), state:'done', doneAt:Date.now()}, worker:{state:'idle', msg:'In DaVinci', at:Date.now()}}); return true; },
+  async finish(id){ const j = cJob(id); if (!j) return false; await cUpdate(j, {stage:'done', doneAt:Date.now()}); return true; },
+  async putPaper(id, cl){ const r = S.vresearch.find(x=>x.id===id); if (!r) throw new Error('no paper '+id);
+    await store.update('vresearch', id, {cl:{...cl, at:Date.now()}, creq:{...(r.creq||{}), state:'done', doneAt:Date.now()}, finding: r.finding || cl.finding || '', stage: r.stage==='in' ? 'fact' : r.stage}); return true; },
+};
+
+Object.assign(VIEWS, {home:cViewHome, ytsoon:cViewYT, c_pipeline:viewCPipeline, c_new:viewCNew, c_papers:viewCPapers, c_scripts:viewCScripts, c_review:viewCReview, c_project:viewCProject, c_styles:viewCStyles, c_motion:viewCMotion, c_sounds:viewCSounds, c_voices:viewCVoices, c_resolve:viewCResolve, c_done:viewCDone});
+
 (async function boot(){
   const cfg = window.FIREBASE_CONFIG;
   if (cfg && cfg.apiKey) {
