@@ -1034,7 +1034,7 @@ const fmtOf = p => FORMATS.find(f=>f[0]===(p.format||'reel')) || FORMATS[0];
 const fmtChip = p => { const f = fmtOf(p); return `<span class="chip fmt-chip">${f[2]} ${f[1]}</span>`; };
 const HORIZONS = [['current','Current plan'],['medium','Medium term'],['long','Long term']];
 const plat = id => PLATFORMS.find(p=>p.id===id);
-const setHash = h => { try { history.replaceState(null,'','#'+h); } catch {} };
+const setHash = h => { try { history.replaceState(null,'',location.pathname+location.search+'#'+h); } catch {} };
 let OPEN = {}; try { OPEN = JSON.parse(localStorage.getItem('verus_sections') || '{}') || {}; } catch {}
 const isOpen = (id, def=true) => Object.prototype.hasOwnProperty.call(OPEN, id) ? OPEN[id] : def;
 function sec(id, head, body, {cls='', def=true, sub=false, style=''}={}){
@@ -4709,6 +4709,8 @@ function xSheetClose(){ $('#x-sheet')?.remove(); }
 
 // Copy helper with toast that shows on phones too
 async function xCopy(txt, label='Copied'){ try { await navigator.clipboard.writeText(txt); toast(label); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast(label); } catch { toast('Copy failed: select the text and copy it','err'); } t.remove(); } }
+// beta: <base href="../"> would turn href="#…" links into links to the root page; the hub's own handlers do the work
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && X_BETA) e.preventDefault(); }, true);
 
 /* ---- 05-music.js ---- */
 // Epidemic Sound playlists (names, artists, moods only; no audio) — from Milo's 12 playlists, 2026-12-08
@@ -5518,7 +5520,13 @@ const xcListOrig = viewXCarousels;
 VIEWS.x_carousels = VIEWS.xv_carousels = () => { if (!xcOpen) xcLoadSeed(); const h = xcListOrig(); const left = xcOpen ? [] : xcSeedLeft();
   return left.length ? h.replace('<div class="ww-filters">', `<div class="card pad x-seedcard"><b>🗂️ ${left.length} Weekly Word carousel${left.length===1?'':'s'} ready</b><span class="tiny"> ${left.map(s=>esc(s.title)).join(' · ')}. Written by Claude from Daniel's emails, with gaps for photos.</span><button class="btn primary sm" data-xcseed>Add them</button></div><div class="ww-filters">`) : h; };
 document.addEventListener('click', async e => { const b = e.target.closest('[data-xcseed]'); if (!b) return; b.disabled = true; await xcImportSeed(); });
-window.xc = {importSeed: xcImportSeed, loadSeed: xcLoadSeed};
+window.xc = {importSeed: xcImportSeed, loadSeed: xcLoadSeed,
+  ww: () => S.weeklyword.map(w => ({id:w.id, date:w.date, title:w.title, text:w.text, status:w.status, gmailId:w.gmailId||'', carousels:(w.carousels||w.ideas||[])})),
+  list: () => S.carousels.map(c => ({id:c.id, title:c.title, wwId:c.wwId, seedKey:c.seedKey})),
+  // add carousels Claude wrote: [{wwId, title, style, slides, caption, key}] (skips any key already in)
+  add: async arr => { let n = 0; for (const c of arr) { if (c.key && S.carousels.some(x=>x.seedKey===c.key)) continue;
+    await store.add('carousels', {title:c.title, style:c.style||'story', slides:(c.slides||[]).slice(0,10), caption:c.caption||'', status:'draft', wwId:c.wwId||'', seedKey:c.key||'', createdBy:'Claude', createdAt:Date.now(), updatedAt:Date.now()});
+    if (c.wwId) { const w = S.weeklyword.find(x=>x.id===c.wwId); if (w && (w.status||'not')==='not') await store.update('weeklyword', w.id, {status:'created'}); } n++; } return n; }};
 
 /* ---- 50-yt.js ---- */
 // ---------- YouTube space (home pane): one channel (VERUS, carries Daniel's videos too) ----------
