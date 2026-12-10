@@ -939,76 +939,117 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 @media (max-width:760px){.xc-big{--s:.3;width:324px;height:405px}}
 .xc-scale{width:1080px;height:1350px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0}
 .xc-export{position:fixed;left:-20000px;top:0;width:1080px;height:1350px;pointer-events:none}
-.cs{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0A1618;color:#F2F4F1;font-family:Manrope,sans-serif;font-weight:800}
+/* ---- slides, rebuilt 2026-12-10 on the system of Daniel's real carousels ---- */
+.cs{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0A1618;color:#F2F4F1;font-family:Manrope,sans-serif;font-weight:500;isolation:isolate}
+.cs i{font-style:normal}
 .cs .t{color:#21D8B9}
-.cs-ph{position:absolute;background-size:cover;background-position:center}
-.cs-ph.gap{background:repeating-linear-gradient(135deg,#16262a 0 24px,#122023 24px 48px);display:grid;place-items:center;border:4px dashed rgba(33,216,185,.55)}
-.cs-ph.gap>div{text-align:center;color:#21D8B9;font:800 40px/1.2 Manrope,sans-serif;max-width:80%}
-.cs-ph.gap span{display:block;font:600 28px/1.35 Manrope,sans-serif;color:#cfe;opacity:.8;margin-top:10px}
-.cs-ph.full{inset:0}.cs-ph.full.dim{opacity:.35}
-.cs-ph.top{left:0;right:0;top:0;height:62%}.cs-ph.top.short{height:46%}
-.cs-ph.side{right:0;top:0;bottom:0;width:62%}
-.cs-ph.frame{left:130px;right:130px;top:150px;height:760px;border-radius:24px;transform:rotate(-3deg);box-shadow:0 40px 90px rgba(0,0,0,.6);border:10px solid #F2F4F1}
-.cs-ph.card{left:200px;right:200px;top:470px;height:380px;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
-.cs-ph.pola{left:180px;right:180px;top:110px;height:640px;border:24px solid #F2F4F1;border-bottom-width:110px;transform:rotate(2.5deg);box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.cs-ph.corner{right:60px;bottom:220px;width:360px;height:450px;border-radius:18px;transform:rotate(3deg)}
-.cs-blur{position:absolute;inset:-40px;background:#0A1618 center/cover;filter:blur(30px) brightness(.45)}
-.cs-blur.dark{background:radial-gradient(circle at 50% 30%,#123236,#0A1618 70%)}
-.cs-shade{position:absolute;inset:0;pointer-events:none}
-.cs-shade.bottom{background:linear-gradient(180deg,rgba(10,22,24,0) 30%,rgba(10,22,24,.85) 68%,#0A1618 92%)}
-.cs-shade.topfade{background:linear-gradient(180deg,rgba(10,22,24,0) 30%,rgba(10,22,24,.6) 52%,#0A1618 64%)}
-.cs-shade.left{background:linear-gradient(90deg,#0A1618 38%,rgba(10,22,24,.7) 55%,rgba(10,22,24,0) 80%)}
-.cs-logo{position:absolute;width:86px;height:auto;opacity:.95}
-.cs-logo.tr{right:60px;top:60px}.cs-logo.tl{left:72px;top:72px}.cs-logo.bl{left:72px;bottom:64px;width:70px}
-.cs-stack{position:absolute;left:84px;right:84px;display:flex;flex-direction:column;gap:22px}
-.cs-stack.bottom{bottom:110px}.cs-stack.top{top:150px}.cs-stack.mid{top:50%;transform:translateY(-50%)}.cs-stack.low{bottom:120px}
-.cs-stack.ify{bottom:300px}.cs-stack.narrow{right:46%}
-.cs-k{font:800 30px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#21D8B9}
-.cs-k::before{content:'— '}.cs-k.sm{font-size:24px}.cs-k.abs{position:absolute;left:84px;top:84px}
-.cs-lead{font:italic 400 64px/1.12 'Instrument Serif',serif;color:#F2F4F1}.cs-lead.sm{font-size:48px}
-.cs-big{font:400 132px/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
-.l-text .cs-big,.l-stat .cs-big,.l-bars .cs-big,.l-list .cs-big,.l-storytop .cs-big,.l-polaroid .cs-big,.l-step .cs-big,.l-lesson .cs-big,.l-recap .cs-big,.l-move .cs-big,.l-quote .cs-big,.l-ingredients .cs-big,.l-nutrition .cs-big{font-size:96px}
-.l-lesson .cs-big,.l-quote .cs-big{text-transform:none;font:800 64px/1.12 Manrope,sans-serif}
-.st-teaser .l-ifyou .cs-big{font-size:210px;line-height:.9;color:#21D8B9}
-.cs-sub{font:400 64px/1 Anton,Impact,sans-serif;text-transform:uppercase}
-.cs-body{font:600 38px/1.4 Manrope,sans-serif;color:#dfe6e3}.cs-body p{margin:0 0 14px}.cs-body b{color:#21D8B9;font-weight:800}
-.cs-src{position:absolute;left:180px;right:84px;bottom:72px;font:600 22px/1.35 Manrope,sans-serif;color:#9fb0ad}
-.cs-pg{position:absolute;right:72px;bottom:66px;font:800 26px/1 Manrope,sans-serif;letter-spacing:.12em;color:#9fb0ad}
-.cs-stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}.cs-stats.row{grid-template-columns:repeat(3,1fr)}
-.cs-stat{background:rgba(242,244,241,.06);border:2px solid rgba(242,244,241,.12);border-radius:22px;padding:26px 28px}
-.cs-sl{font:800 24px/1.2 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fb0ad}
-.cs-sv{font:400 110px/1 Anton,Impact,sans-serif;color:#21D8B9;margin-top:10px}.cs-sv.xl{font-size:150px}.cs-sv small{font-size:.42em;color:#F2F4F1;margin-left:8px}
-.cs-bar{display:flex;flex-direction:column;gap:6px}.cs-track{height:26px;border-radius:13px;background:rgba(242,244,241,.1);overflow:hidden}.cs-track i{display:block;height:100%;background:#21D8B9;border-radius:13px}
-.cs-list,.cs-check,.cs-ingr,.cs-ntab{display:flex;flex-direction:column;gap:16px}
-.cs-li{display:flex;gap:26px;align-items:baseline;font:700 40px/1.3 Manrope,sans-serif;border-bottom:2px solid rgba(242,244,241,.1);padding-bottom:16px}
-.cs-li b{font:400 54px/1 Anton,sans-serif;color:#21D8B9;min-width:70px}.cs-li.tbl{justify-content:space-between}.cs-li.tbl b{min-width:0}
-.cs-ingr>div,.cs-ntab>div{display:flex;gap:20px;align-items:baseline;font:600 36px/1.3 Manrope,sans-serif;border-bottom:2px solid rgba(242,244,241,.1);padding-bottom:12px}
-.cs-ingr b{color:#21D8B9;min-width:150px;font-weight:800}.cs-ntab span{flex:1}.cs-ntab b{color:#21D8B9}.cs-ntab small{color:#9fb0ad;font-size:26px}
-.cs-adds{background:rgba(242,244,241,.06);border-radius:22px;padding:24px 28px}.cs-addg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
-.cs-addg small{display:block;font:800 22px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#21D8B9}.cs-addg b{font:600 28px/1.3 Manrope,sans-serif}
-.cs-cta{align-self:flex-start;background:#21D8B9;color:#0A1618;font:800 40px/1 Manrope,sans-serif;padding:24px 40px;border-radius:60px}
-.cs-cta .t{color:#0A1618}
-.cs-paper{position:absolute;left:60px;right:60px;bottom:90px;background:#EFEDE6;color:#13221f;padding:34px 48px;transform:rotate(-1.6deg);
-  clip-path:polygon(0 8%,3% 0,9% 6%,16% 1%,24% 7%,33% 2%,41% 6%,50% 0,59% 5%,67% 1%,76% 7%,85% 2%,93% 6%,100% 1%,100% 92%,96% 100%,88% 94%,79% 99%,70% 93%,61% 100%,52% 94%,43% 99%,34% 93%,25% 100%,16% 94%,8% 99%,0 93%)}
-.cs-paper>div{font:400 50px/1.2 'Permanent Marker',cursive;text-align:center}.cs-paper .t{color:#0f8a74}
-.cs-marker{position:absolute;left:220px;right:220px;top:690px;font:400 48px/1.1 'Permanent Marker',cursive;color:#13221f;text-align:center;transform:rotate(2.5deg)}
-.cs-plat{position:absolute;left:0;right:0;top:890px;text-align:center;font:600 34px/1.5 Manrope,sans-serif;color:#cfd8d5}.cs-plat b{color:#F2F4F1;font-weight:800;letter-spacing:.06em}
-.cs-plat .yt{color:#ff3b30;font-style:normal}.cs-plat .sp{color:#1ed760;font-style:normal}
-.cs-ghost{position:absolute;right:40px;top:520px;font:400 420px/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:4px rgba(33,216,185,.55)}
-.cs-pill{align-self:flex-start;background:rgba(33,216,185,.15);border:2px solid #21D8B9;color:#21D8B9;padding:14px 26px;border-radius:40px;font:800 26px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.cs-badge{align-self:flex-start;padding:16px 30px;border-radius:40px;font:800 30px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.cs-badge.ok{background:#21D8B9;color:#0A1618}.cs-badge.no{background:#ff6b5b;color:#fff}
-.cs-next{border-left:6px solid #21D8B9;padding-left:24px}
-.cs-move{display:flex;align-items:center;gap:16px}.cs-move span{font:800 28px/1 Manrope,sans-serif;letter-spacing:.2em;color:#9fb0ad}.cs-move b{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#21D8B9;color:#0A1618;font:400 60px/1 Anton,sans-serif}
-.cs-quote{position:absolute;left:84px;right:84px;bottom:110px;background:#F2F4F1;color:#13221f;border-radius:26px;padding:44px 50px}
-.cs-quote p{margin:0;font:italic 400 58px/1.15 'Instrument Serif',serif}.cs-quote p .t{color:#0f8a74}.cs-quote span{display:block;margin-top:18px;font:800 24px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#13964b}
-.cs-check>div{display:flex;gap:24px;align-items:baseline;font:700 40px/1.3 Manrope,sans-serif;background:rgba(242,244,241,.06);border-radius:20px;padding:22px 26px}.cs-check b{font:400 50px/1 Anton,sans-serif;color:#21D8B9}
-.st-recipe.cs{background:#F2F4F1;color:#13221f}.st-recipe .cs-body{color:#33433f}.st-recipe .cs-shade.topfade{background:linear-gradient(180deg,rgba(242,244,241,0) 30%,rgba(242,244,241,.7) 52%,#F2F4F1 64%)}
-.st-recipe .cs-ingr>div,.st-recipe .cs-ntab>div{border-color:rgba(19,34,31,.12)}.st-recipe .cs-adds{background:rgba(19,34,31,.06)}.st-recipe .t,.st-recipe .cs-k,.st-recipe .cs-ingr b,.st-recipe .cs-ntab b{color:#0f8a74}
-.st-recipe .cs-pg{color:#5d6d69}
-.cs-ph.full.gap,.cs-ph.top.gap{place-items:start center}.cs-ph.full.gap>div{margin-top:22%}.cs-ph.top.gap>div{margin-top:24%}
-.st-recipe.l-cover,.st-recipe.l-photo{color:#F2F4F1}.st-recipe.l-cover .t,.st-recipe.l-photo .t,.st-recipe.l-cover .cs-k{color:#21D8B9}.st-recipe.l-cover .cs-body{color:#dfe6e3}
-.st-recipe:not(.l-cover):not(.l-photo) .cs-logo{filter:invert(1) brightness(.35)}.st-recipe .cs-cta .t{color:#0A1618}
+.cs>i{position:absolute;pointer-events:none;display:block}
+.cs-ph{position:absolute;background-repeat:no-repeat;background-color:#11262a}
+.cs-grain{inset:0;background:url(beta/xc/tex/film-grain-dark.jpg) center/cover;mix-blend-mode:screen;opacity:.1;z-index:5}
+.cs-tex{inset:0;background:url(beta/xc/tex/concrete.jpg) center/cover;opacity:.15;mix-blend-mode:luminosity}
+.cs-glowbg{inset:0;background:url(beta/xc/tex/verus-glow.jpg) center/cover}
+.cs-glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(33,216,185,.16),transparent 65%)}
+.cs-radial{inset:0;background:radial-gradient(70% 50% at 50% 35%,rgba(33,216,185,.16),transparent 70%)}
+.cs-topsh{left:0;right:0;top:0;height:240px;background:linear-gradient(rgba(10,22,24,.6),rgba(10,22,24,0))}.cs-topsh.tall{height:300px;background:linear-gradient(rgba(10,22,24,.85),rgba(10,22,24,0))}
+.cs-scrim{left:0;right:0;bottom:0}
+.cs-ink-l{inset:0;background:linear-gradient(90deg,#0A1618 40%,rgba(10,22,24,.35) 52%,rgba(10,22,24,0) 62%),linear-gradient(0deg,#0A1618 0,rgba(10,22,24,0) 30%)}
+.cs-paperbg{inset:0;background:#F2F4F1 url(beta/xc/tex/paper-white.jpg) center/cover}
+.cs-vp{position:absolute;right:52px;top:52px;width:96px;z-index:6;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(0,0,0,.35))}
+.cs-vp.sm{width:64px;right:56px;top:56px}.cs-vp.dark{filter:invert(1) brightness(.3);opacity:.85}
+.cs-wordmark{position:absolute;left:64px;top:60px;height:96px;z-index:6}
+.cs-stack{position:absolute;display:flex;flex-direction:column;gap:18px;z-index:4}
+.cs-stack.mid{top:50%;transform:translateY(-50%)}
+.cs-eyebrow{position:absolute;left:72px;top:92px;font:800 22px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#21D8B9;z-index:6}
+.cs-kick{font:800 26px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#21D8B9;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cs-kickbar{position:absolute;left:72px;top:92px;display:flex;align-items:center;gap:16px;font:800 24px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#21D8B9;z-index:4}
+.cs-kickbar::before{content:"";width:44px;height:6px;background:#21D8B9;border-radius:3px}
+.cs-chip{position:absolute;left:64px;top:62px;padding:4px 0 4px 64px;font:800 26px/1.1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F2F4F1;text-shadow:0 2px 10px rgba(0,0,0,.6);z-index:6;max-width:760px}
+.cs-chip::before{content:"";position:absolute;left:0;top:50%;width:46px;height:4px;margin-top:-2px;background:#21D8B9;border-radius:2px}
+.cs-pill{align-self:flex-start;display:inline-block;border:2px solid #21D8B9;color:#21D8B9;border-radius:999px;padding:10px 24px 9px;font:700 22px/1.1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(10,22,24,.55)}
+.cs-pill.dark{background:#21D8B9;color:#0A1618;border-color:#21D8B9;font-weight:800}
+.st-recipe .cs-pill.dark{position:relative}
+.cs-lead{font:italic 400 60px/1.08 'Instrument Serif',serif;color:#F2F4F1;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.cs-lead.sm{font-size:50px}.cs-lead.lg{font-size:72px}
+.cs-big{font:400 96px/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.cs-big.md{font-size:104px}.cs-big.lg{font-size:118px;line-height:.92}.cs-big.xl{font-size:168px;line-height:.9}.cs-big.xl2{font-size:132px;line-height:.92}.cs-big.xxl{font-size:220px;line-height:.86}
+.cs-big.teal{color:#21D8B9}.cs-big.fitw{white-space:nowrap}
+.cs-big.sh,.cs-body.sh,.cs-lead.sh{text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.cs-big.serif{font:italic 400 76px/1.05 'Instrument Serif',serif;text-transform:none}
+.cs-big.head{font:800 60px/1.08 Manrope,sans-serif;text-transform:none;letter-spacing:-.01em}
+.cs-big.ink{color:#0A1618}.st-recipe .cs-big.ink .t{color:#0f8a74}
+.cs-sub{font:400 76px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.cs-body{font:500 35px/1.38 Manrope,sans-serif;color:#C9D4D2;letter-spacing:-.01em}.cs-body p{margin:0 0 14px}.cs-body p:last-child{margin:0}
+.cs-body b{color:#21D8B9;font-weight:800}.cs-body.story b{color:#21D8B9}
+.cs-body.mute{font-size:32px;color:rgba(242,244,241,.66)}.cs-body.mute b{color:#F2F4F1}
+.cs-body.move{font-weight:800;font-size:36px;line-height:1.32;color:#dfe6e3}
+.cs-body.sh{font-weight:600;font-size:37px;line-height:1.3;color:#F2F4F1}
+.cs-body.caps{font:800 24px/1.6 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2F4F1}
+.cs-body.ink{color:#3a4a46}.cs-body.ink b{color:#0f8a74}
+.cs-src{position:absolute;left:72px;right:200px;bottom:62px;font:500 20px/1.4 Manrope,sans-serif;color:rgba(242,244,241,.45);z-index:4}
+.cs-foot{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font:800 20px/1 Manrope,sans-serif;letter-spacing:.14em;color:rgba(242,244,241,.55);z-index:4}
+.cs-foot img{width:46px;opacity:.9}.l-stat .cs-src,.l-bars .cs-src,.l-list .cs-src,.l-text .cs-src{bottom:112px;right:72px}
+.st-recipe .cs-foot{color:#5d6d69}.st-recipe .cs-foot img{filter:invert(1) brightness(.3)}
+.cs-swipe{position:absolute;right:72px;bottom:110px;font:800 22px/1 Manrope,sans-serif;letter-spacing:.14em;color:#21D8B9}
+.cs-rule{display:block;height:2px;background:rgba(242,244,241,.12);margin:6px 0}
+.cs-stats.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.cs-stats.grid .cs-sv{font:400 140px/1 Anton,sans-serif;color:#F2F4F1;margin-top:12px}.cs-stats.grid .cs-sv small{font-size:.48em;color:#21D8B9;margin-left:8px}
+.cs-sl{font:800 22px/1.25 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,244,241,.62)}
+.cs-stats.row{display:flex;gap:16px}.cs-stats.row .cs-stat{flex:1;border-left:4px solid #21D8B9;padding:2px 0 4px 18px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.cs-stats.row .cs-sv{font:400 80px/1 Anton,sans-serif;color:#21D8B9;text-shadow:0 3px 16px rgba(0,0,0,.6)}.cs-stats.row .cs-sv small{font-size:.5em;margin-left:6px}
+.cs-stats.row .cs-sl{font:700 25px/1.2 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#F2F4F1;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.cs-bar{display:flex;flex-direction:column;gap:8px}.cs-bar .cs-sv{font:400 120px/1 Anton,sans-serif}.cs-bar .cs-sv small{font-size:.45em;color:#21D8B9;margin-left:8px}
+.cs-track{height:22px;border-radius:11px;background:rgba(242,244,241,.1);overflow:hidden}.cs-track i{display:block;height:100%;background:linear-gradient(90deg,#13964b,#21D8B9);border-radius:11px}
+.cs-list{display:flex;flex-direction:column}
+.cs-li{display:flex;gap:30px;align-items:baseline;font:600 38px/1.3 Manrope,sans-serif;color:#F2F4F1;border-top:2px solid rgba(242,244,241,.12);padding:22px 0}
+.cs-li:last-child{border-bottom:2px solid rgba(242,244,241,.12)}
+.cs-li b{font:400 66px/.9 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px #21D8B9;min-width:92px}
+.cs-li.tbl{justify-content:space-between}.cs-li.tbl b{min-width:0;color:#21D8B9;-webkit-text-stroke:0;font-size:56px}
+.cs-site{position:absolute;left:64px;right:64px;top:680px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(33,216,185,.14);transform:rotate(-1.5deg);z-index:3}
+.cs-site .bar{height:46px;background:#12292C;display:flex;align-items:center;gap:10px;padding:0 18px}
+.cs-site .bar i{width:14px;height:14px;border-radius:50%;background:#ff5f57}.cs-site .bar i+i{background:#febc2e}.cs-site .bar i+i+i{background:#28c840}
+.cs-site .bar span{margin-left:18px;flex:1;background:#0A1618;border-radius:8px;padding:5px 16px;font:600 20px/1.3 Manrope,sans-serif;color:#C9D4D2}
+.cs-site img{display:block;width:100%}
+.cs-strip{position:absolute;left:-20px;width:1120px;bottom:-40px;transform:rotate(-1.2deg);background:#F2F4F1 url(beta/xc/tex/paper-white.jpg) center/cover;filter:drop-shadow(0 -4px 8px rgba(0,0,0,.35));z-index:6}
+.cs-strip-t{position:absolute;left:76px;right:60px;font:400 50px/1.15 'Permanent Marker',cursive;color:#0A1618;transform:rotate(-2.2deg);z-index:7}
+.cs-strip-t .t{color:#0f8479}.cs-strip-t .lb{color:#0f8479}.cs-strip-t b{font-weight:400;color:#0f8479}
+.cs-print{position:absolute;background:#f4f1ea;box-shadow:0 30px 60px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.4);z-index:3}
+.cs-print>div{width:100%;height:100%;background-repeat:no-repeat;filter:saturate(.92) contrast(1.02)}
+.cs-note{position:absolute;font:400 50px/1.1 'Permanent Marker',cursive;color:#F2F4F1;text-shadow:0 2px 10px rgba(0,0,0,.6);transform:rotate(-6deg);z-index:4}
+.cs-plat{position:absolute;left:0;right:0;top:960px;text-align:center;font:600 32px/1.5 Manrope,sans-serif;color:#C9D4D2;z-index:4}.cs-plat b{color:#F2F4F1;font-weight:800;letter-spacing:.06em}
+.cs-plat .yt{color:#ff3b30}.cs-plat .sp{color:#1ed760}
+.cs-ghost{position:absolute;right:40px;top:600px;font:400 400px/.8 Anton,sans-serif;color:transparent;-webkit-text-stroke:3px rgba(33,216,185,.35);z-index:3}
+.cs-lkick{display:flex;align-items:center;gap:14px;font:800 24px/1.2 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#21D8B9}
+.cs-lkick b{background:#21D8B9;color:#0A1618;border-radius:6px;padding:4px 10px;white-space:nowrap}
+.cs-badge{display:flex;align-items:center;gap:14px;font:800 26px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#21D8B9;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cs-badge i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:30px;letter-spacing:0;background:#21D8B9;color:#0A1618;text-shadow:none}
+.cs-badge.no{color:#F2F4F1}.cs-badge.no i{background:#F2F4F1}
+.cs-movebadge{position:absolute;left:56px;top:560px;display:flex;align-items:stretch;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));z-index:4}
+.cs-movebadge span{background:#21D8B9;color:#0A1618;border-radius:0 18px 18px 0;padding:14px 18px;display:flex;align-items:center;font:800 24px/1 Manrope,sans-serif;letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.cs-movebadge b{background:#F2F4F1;color:#0A1618;border-radius:0 18px 18px 0;padding:6px 26px 0;font:400 150px/1 Anton,sans-serif}
+.cs-rail{position:absolute;left:64px;right:64px;bottom:56px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);z-index:4}
+.cs-rail i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#13964b,#21D8B9)}
+.cs-quote{position:absolute;left:64px;right:64px;bottom:110px;background:#F2F4F1;color:#0A1618;border-radius:22px;padding:34px 40px;box-shadow:0 24px 48px rgba(0,0,0,.5);z-index:5}
+.cs-quote p{margin:0;font:italic 400 52px/1.1 'Instrument Serif',serif}.cs-quote p .t{color:#0f8479}
+.cs-quote span{display:block;margin-top:16px;font:800 24px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#13964b}
+.cs-check{display:flex;flex-direction:column;gap:26px;margin-top:14px}
+.cs-check>div{display:flex;gap:28px;align-items:baseline}
+.cs-check b{font:400 80px/.9 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px #21D8B9;min-width:115px}
+.cs-check span{font:400 60px/1 Anton,sans-serif;text-transform:uppercase}
+.cs-ingr{display:flex;flex-direction:column}
+.cs-ingr>div{display:flex;gap:22px;align-items:baseline;font:600 36px/1.3 Manrope,sans-serif;color:#0A1618;border-bottom:2px dashed rgba(10,22,24,.18);padding:16px 0}
+.cs-ingr b{color:#0f8a74;min-width:150px;font:400 44px/1 Anton,sans-serif}
+.cs-ntab{border:3px solid #0A1618;border-radius:18px;overflow:hidden}
+.cs-ntab>div{display:flex;gap:20px;align-items:baseline;font:600 34px/1.3 Manrope,sans-serif;color:#0A1618;padding:16px 26px;border-top:2px solid rgba(10,22,24,.15)}
+.cs-ntab>div:first-child{border-top:0}.cs-ntab span{flex:1}.cs-ntab b{font:400 46px/1 Anton,sans-serif;color:#0f8a74}.cs-ntab small{color:#5d6d69;font-size:24px}
+.cs-adds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cs-adds>div{background:#fff;border-top:6px solid #21D8B9;border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px rgba(10,22,24,.08)}
+.cs-adds small{display:block;font:800 20px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0f8a74}.cs-adds b{display:block;margin-top:8px;font:700 26px/1.25 Manrope,sans-serif;color:#0A1618}
+.cs-ph.torn{filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.st-recipe.l-text .cs-big,.st-recipe.l-text .cs-lead{color:#0A1618;text-shadow:none}.st-recipe.l-text .cs-big .t{color:#0f8a74}.st-recipe.l-text .cs-body{color:#3a4a46}.st-recipe.l-text .cs-body b{color:#0f8a74}
+.st-recipe.l-text .cs-pill{position:absolute;left:72px;top:92px}
+.st-recipe.l-list{background:#F2F4F1 url(beta/xc/tex/paper-white.jpg) center/cover;color:#0A1618}.st-recipe.l-list .cs-tex,.st-recipe.l-list .cs-glowbg{display:none}
+.st-recipe.l-list .cs-li{color:#0A1618;border-color:rgba(10,22,24,.15)}.st-recipe.l-list .cs-big{color:#0A1618}.st-recipe.l-list .cs-big .t{color:#0f8a74}.st-recipe.l-list .cs-vp{filter:invert(1) brightness(.3)}
+.st-recipe.l-list .cs-kickbar{color:#0f8a74}.st-recipe.l-list .cs-kickbar::before{background:#0f8a74}
 
 </style>
 </head>
@@ -5289,44 +5330,140 @@ const XC_F = {k:'Small label (kicker)', lead:'Lead line (serif italic)', big:'He
 const xcTeal = s => esc(s||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<span class="t">$1</span>').replace(/\s*\|\s*/g,'<br>');
 const xcLines = s => String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const xcPipe = s => xcLines(s).map(l=>l.split('|').map(x=>x.trim()));
-const xcPhoto = (sl, cls='') => sl.photo ? `<div class="cs-ph ${cls}" style="background-image:url('${esc(sl.photo)}');background-position:${esc(sl.pos||'center')}"></div>`
-  : `<div class="cs-ph gap ${cls}"><div><b>📷 Photo here</b>${sl.hint?`<span>${esc(sl.hint)}</span>`:''}</div></div>`;
-const xcPaper = (txt, cls='') => txt ? `<div class="cs-paper ${cls}"><div>${xcTeal(txt)}</div></div>` : '';
-const xcLogo = (pos='tr') => `<img class="cs-logo ${pos}" src="vp.svg" alt="">`;
-function xcSlide(sl, ix, n, style){
-  const L = sl.lay || 'text', pg = `<div class="cs-pg">${String(ix+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</div>`;
-  const k = sl.k ? `<div class="cs-k">${esc(sl.k)}</div>` : '', lead = sl.lead ? `<div class="cs-lead">${xcTeal(sl.lead)}</div>` : '';
-  const big = sl.big ? `<div class="cs-big">${xcTeal(sl.big)}</div>` : '', sub = sl.sub ? `<div class="cs-sub">${xcTeal(sl.sub)}</div>` : '';
-  const body = sl.body ? `<div class="cs-body">${xcLines(sl.body).map(p=>`<p>${xcTeal(p)}</p>`).join('')}</div>` : '';
+// ---- Slide renderer, rebuilt 2026-12-10 from the source of Daniel's real carousels (Pod 28–33, You Won't Always Win,
+// Elite Sport, Sea2Summit, Gaelic Body Composition, Glenilen): film grain, concrete texture, VERUS glow, torn paper strips
+// with paper texture, tilted prints, ghost numbers, MOVE badges. A slide with no photo of its own gets a real photo of Daniel
+// from the photo library (beta/xc/ph, picked by what the slide is about); Daniel can replace any of them.
+const XC_A = 'beta/xc/';
+const XC_LIB = [["pt-197.jpg","talk",1067,1600,0.61,0.29,1,"jacket"],["pt-205.jpg","talk",1067,1600,0.56,0.32,1,"jacket"],["pt-222.jpg","talk",1067,1600,0.47,0.35,1,"jacket"],["pt-236.jpg","talk",1067,1600,0.64,0.35,1,"jacket"],["pt-242.jpg","talk",1067,1600,0.5,0.38,1,"jacket"],["pt-244.jpg","talk",1067,1600,0.58,0.36,1,"jacket"],["pt-248.jpg","talk",1067,1600,0.51,0.34,1,"jacket"],["pt-256.jpg","talk",1067,1600,0.51,0.34,1,"jacket"],["pt-230.jpg","talk",1067,1600,0.51,0.34,1,"gilet"],["pt-231.jpg","talk",1067,1600,0.55,0.32,1,"gilet"],["pt-275.jpg","talk",1067,1600,0.54,0.29,1,"hoodie"],["pt-277.jpg","talk",1067,1600,0.48,0.27,1,"hoodie"],["pt-279.jpg","talk",1067,1600,0.54,0.31,1,"hoodie"],["pt-283.jpg","talk",1067,1600,0.53,0.27,1,"hoodie"],["pt-286.jpg","talk",1067,1600,0.54,0.28,1,"hoodie"],["pt-288.jpg","talk",1067,1600,0.53,0.28,1,"hoodie"],["speak-23.jpg","talk",1600,1066,0.64,0.26,1,"speak-23.jpg"],["eat-66.jpg","food|talk",1067,1600,0.51,0.41,1,"eat-66.jpg"],["eat-75.jpg","food",790,1186,0.56,0.23,1,"eat-75.jpg"],["eat-109.jpg","food",1200,1600,0.53,0.3,1,"eat-109.jpg"],["eat-118.jpg","food",1067,1600,0.56,0.29,1,"eat-118.jpg"],["eat-127.jpg","food",900,1600,0.58,0.4,1,"eat-127.jpg"],["eat-84.jpg","food",900,1600,0.53,0.19,1,"eat-84.jpg"],["eat-257.jpg","food|talk",1067,1600,0.54,0.28,1,"eat-257.jpg"],["eat-73.jpg","food|talk",1067,1600,0.49,0.35,1,"eat-73.jpg"],["food-98.jpg","food",1086,1448,0.5,0.45,0,"food-98.jpg"],["food-102.jpg","food",1600,1200,0.5,0.45,0,"bowl"],["food-107.jpg","food",1200,1600,0.5,0.45,0,"bowl"],["food-192.jpg","food",1600,1067,0.5,0.45,0,"stew"],["food-193.jpg","food",1600,1067,0.5,0.45,0,"stew"],["food-161.jpg","food",900,1600,0.5,0.45,0,"food-161.jpg"],["food-78.jpg","food",1600,1066,0.5,0.45,0,"food-78.jpg"],["plan-315.jpg","plan",1067,1600,0.8,0.32,2,"plan-315.jpg"],["plan-424.jpg","plan",1600,1067,0.79,0.28,2,"plan-424.jpg"],["plan-435.jpg","plan",1600,1066,0.74,0.2,2,"plan-435.jpg"],["plan-126.jpg","plan|talk",900,1600,0.37,0.26,1,"plan-126.jpg"],["plan-88.jpg","plan",900,1600,0.59,0.28,1,"plan-88.jpg"],["sport-131.jpg","sport",900,1600,0.48,0.4,1,"sport-131.jpg"],["sport-133.jpg","sport",900,1600,0.5,0.33,1,"ball"],["sport-147.jpg","sport|talk",1080,1350,0.52,0.31,1,"sport-147.jpg"],["sport-149.jpg","sport|talk",1080,1350,0.61,0.44,1,"sport-149.jpg"],["sport-150.jpg","sport|talk",1080,1350,0.5,0.21,1,"sport-150.jpg"],["sport-163.jpg","sport",900,1600,0.5,0.33,1,"ball"],["sport-189.jpg","sport",1200,900,0.51,0.2,1,"sport-189.jpg"],["sport-10.jpg","sport",1280,964,0.42,0.17,1,"sport-10.jpg"],["sport-16.jpg","sport",1600,1066,0.52,0.35,1,"sport-16.jpg"],["team-82.jpg","plan",1600,1067,0.4,0.3,2,"team-82.jpg"],["team-92.jpg","sport",1600,1067,0.58,0.22,2,"team-92.jpg"],["gym-114.jpg","sport|talk",900,1600,0.79,0.34,1,"gym-114.jpg"]]; // [file, groups, w, h, faceX, faceY, hasDaniel, shoot]
+const xcHash = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const XC_TOPIC = {
+  food:/protein|meal|food|eat|breakfast|lunch|dinner|snack|carb|fibre|fiber|calori|recipe|porridge|oat|yog|fruit|veg|kitchen|cook|hydrat|drink|water|caffeine|coffee|alcohol|sugar|nutri|fuel|diet|plate|portion|supplement|creatine|shop|fridge|takeaway/g,
+  sport:/train|gym|session|match|game|pitch|season|athlete|player|team|sport|run|race|strength|muscle|exercise|workout|injur|fitness|compet|coach|county|club|squad|gaa|rugby/g,
+  plan:/plan|week|routine|habit|schedul|prep|goal|system|track|consisten|calendar|organis|organiz|diary|list|structure/g };
+function xcAuto(sl, ix, seed, W, H, needDaniel){
+  const t = [sl.hint, sl.k, sl.big, sl.lead, sl.sub, sl.body, sl.badge].join(' ').toLowerCase();
+  let g = 'talk', best = 0;
+  for (const [k, re] of Object.entries(XC_TOPIC)) { const m = (t.match(re)||[]).length; if (m > best) { best = m; g = k; } }
+  if (needDaniel && g === 'food') g = (t.match(XC_TOPIC.food)||[]).length > 1 ? 'food' : 'talk';
+  let pool = XC_LIB.filter(p => p[1].split('|').includes(g) && (!needDaniel || p[6] === 1));
+  const sharp = pool.filter(p => Math.max(W / p[2], H / p[3]) <= 1.3); if (sharp.length >= 3) pool = sharp;
+  if (!pool.length) pool = XC_LIB.filter(p => p[1].includes('talk'));
+  const s = String(seed || xcHash(t));
+  // shuffle by carousel, then take the shoots in turn so neighbouring slides don't come from the same shoot
+  const by = {}; pool.slice().sort((a, b) => xcHash(s + a[0]) - xcHash(s + b[0])).forEach(p => (by[p[7]] = by[p[7]] || []).push(p));
+  const shoots = Object.keys(by).sort((a, b) => xcHash(s + a) - xcHash(s + b)), perm = [];
+  for (let r = 0; perm.length < pool.length; r++) shoots.forEach(k => by[k][r] && perm.push(by[k][r]));
+  const p = perm[ix % perm.length];
+  return {src: XC_A + 'ph/' + p[0], w:p[2], h:p[3], fx:p[4], fy:p[5], auto:true};
+}
+// background for a W×H box: a library photo is placed so the face sits at `ty` of the box height
+function xcBg(sl, ix, seed, W, H, ty = .34, needDaniel = false){
+  if (sl.photo) return `background-image:url('${esc(sl.photo)}');background-size:cover;background-position:${esc(sl.pos||'center 30%')}`;
+  const p = xcAuto(sl, ix, seed, W, H, needDaniel), s = Math.max(W / p.w, H / p.h), iw = p.w * s, ih = p.h * s;
+  const x = Math.min(0, Math.max(W - iw, W / 2 - p.fx * iw)), y = Math.min(0, Math.max(H - ih, ty * H - p.fy * ih));
+  return `background-image:url('${p.src}');background-size:${Math.round(iw)}px ${Math.round(ih)}px;background-position:${Math.round(x)}px ${Math.round(y)}px`;
+}
+const xcBox = (x, y, w, h, extra='') => `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}${extra && !/;\s*$/.test(extra) ? ';' : ''}`;
+const xcPh = (sl, ix, seed, x, y, w, h, o = {}) => `<div class="cs-ph ${o.cls||''}" style="${xcBox(x, y, w, h, o.css||'')}${xcBg(sl, ix, seed, w, h, o.ty ?? .34, o.dan ?? ix === 0)}"></div>`;
+const xcPrint = (sl, ix, seed, x, y, w, h, rot, pad = 18) => `<div class="cs-print" style="${xcBox(x, y, w, h)}transform:rotate(${rot}deg);padding:${pad}px"><div style="${xcBg(sl, ix, seed, w - 2*pad, h - 2*pad, .38, true)}"></div></div>`;
+function xcTorn(seed, n = 80, lo = 14, amp = 26){ let r = (xcHash(seed) % 233280) || 7; const pts = [];
+  for (let x = 0; x <= 1120; x += 14) { r = (r * 9301 + 49297) % 233280; pts.push(`${x - 20}px ${Math.round(lo + (r / 233280) * amp)}px`); } return pts.join(','); }
+const xcStrip = (text, seed, top = 1110, size = 50, label = '') => text ? `<div class="cs-strip" style="top:${top}px;clip-path:polygon(${xcTorn(seed)}, 1100px 100%, -20px 100%)"></div>
+  <div class="cs-strip-t" style="top:${top + 64}px;font-size:${size}px">${label?`<span class="lb">${esc(label)}</span> `:''}${xcTeal(text)}</div>` : '';
+const XC_GRAIN = '<i class="cs-grain"></i>', XC_TEX = '<i class="cs-tex"></i>', XC_TOP = '<i class="cs-topsh"></i>';
+const xcGlow = (o = .55) => `<i class="cs-glowbg" style="opacity:${o}"></i>`;
+const xcScrim = (from, solid = 62) => `<i class="cs-scrim" style="top:${from}px;background:linear-gradient(180deg,rgba(10,22,24,0),rgba(10,22,24,.82) ${Math.round(solid*.55)}%,#0A1618 ${solid}%)"></i>`;
+const xcFade = (top, h) => `<i class="cs-scrim" style="top:${top}px;height:${h}px;bottom:auto;background:linear-gradient(180deg,rgba(10,22,24,0),#0A1618 92%)"></i>`;
+const xcLogo = (cls = '') => `<img class="cs-vp ${cls}" src="${XC_A}tex/vpw.svg" alt="">`;
+const xcChip = t => t ? `<div class="cs-chip">${esc(t)}</div>` : '';
+const xcFoot = (ix, n) => `<div class="cs-foot"><img src="${XC_A}tex/vpw.svg" alt=""><span>${String(ix+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span></div>`;
+const xcPhoto = (sl, cls='') => `<div class="cs-ph ${cls}" style="${xcBg(sl, 0, '', 1080, 1350)}"></div>`; // kept for older callers
+const xcPaper = (txt, cls='') => xcStrip(txt, 'p' + txt);
+
+function xcSlide(sl, ix, n, style, seed){
+  sl = sl || {}; seed = seed || '';
+  const L = sl.lay || 'text', sd = seed + ':' + ix;
+  const P = (x, y, w, h, o) => xcPh(sl, ix, seed, x, y, w, h, o);
+  const lead = (c='') => sl.lead ? `<div class="cs-lead ${c}">${xcTeal(sl.lead)}</div>` : '';
+  const big = (c='') => sl.big ? `<div class="cs-big ${c}">${xcTeal(sl.big)}</div>` : '';
+  const sub = sl.sub ? `<div class="cs-sub">${xcTeal(sl.sub)}</div>` : '';
+  const body = (c='') => sl.body ? `<div class="cs-body ${c}">${xcLines(sl.body).map(p=>`<p>${xcTeal(p)}</p>`).join('')}</div>` : '';
+  const kick = sl.k ? `<div class="cs-kick">${esc(sl.k)}</div>` : '';
   const src = sl.src ? `<div class="cs-src">${esc(sl.src)}</div>` : '';
-  const stats = xcPipe(sl.stats).map(([v,u,l])=>`<div class="cs-stat"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv">${esc(v||'')}<small>${esc(u||'')}</small></div></div>`).join('');
+  const stats = (cls='') => { const r = xcPipe(sl.stats); return r.length ? `<div class="cs-stats ${cls}">${r.map(([v,u,l])=>`<div class="cs-stat"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv">${esc(v||'')}<small>${esc(u||'')}</small></div></div>`).join('')}</div>` : ''; };
+  const dataBg = XC_TEX + '<i class="cs-glow" style="right:-420px;top:-300px"></i>';
   let h = '';
   switch (L) {
-    case 'cover': h = `${xcPhoto(sl,'full')}<div class="cs-shade bottom"></div>${xcLogo()}<div class="cs-stack bottom">${k}${lead}${big}${sub}${body}</div>${sl.note?xcPaper(sl.note):''}${style==='data'||style==='recipe'?pg:''}`; break;
-    case 'photo': h = `${xcPhoto(sl,'full')}<div class="cs-shade bottom"></div>${xcLogo()}<div class="cs-stack bottom">${lead}${big}${sub}</div>${xcPaper(sl.note)}`; break;
-    case 'stat': h = `${xcLogo('bl')}<div class="cs-stack top">${k}${big}<div class="cs-stats">${stats}</div>${body}</div>${src}${pg}`; break;
-    case 'bars': h = `${xcLogo('bl')}<div class="cs-stack top">${k}${big}${xcPipe(sl.stats).map(([v,u,l],i)=>`<div class="cs-bar"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv xl">${esc(v||'')}<small>${esc(u||'')}</small></div><div class="cs-track"><i style="width:${Math.min(100,Math.max(8,parseFloat(String(v).replace(/[^\d.]/g,''))||50))}%"></i></div></div>`).join('')}${body}</div>${src}${pg}`; break;
-    case 'list': h = `${xcLogo('bl')}<div class="cs-stack top">${k}${big}<div class="cs-list">${xcPipe(sl.list).map((p,i)=>p.length>1?`<div class="cs-li tbl"><span>${xcTeal(p[1])}</span><b>${esc(p[0])}</b></div>`:`<div class="cs-li"><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(p[0])}</span></div>`).join('')}</div>${body}</div>${src}${pg}`; break;
-    case 'text': h = `${xcLogo('bl')}<div class="cs-stack mid">${k}${lead}${big}${body}</div>${src}${style==='data'?pg:''}`; break;
-    case 'cta': h = `${sl.photo?xcPhoto(sl,'full dim'):''}${xcLogo('tl')}<div class="cs-stack mid">${lead}${big}${body}${sl.cta?`<div class="cs-cta">${xcTeal(sl.cta)}</div>`:''}</div>${pg}`; break;
-    case 'ifyou': h = sl.frame ? `<div class="cs-blur" style="${sl.photo?`background-image:url('${esc(sl.photo)}')`:''}"></div>${xcPhoto(sl,'frame')}` : `${xcPhoto(sl,'full')}<div class="cs-shade bottom"></div>`;
-      h += `${xcLogo()}<div class="cs-stack ify">${lead}${big}${sub}</div>${xcPaper(sl.note!=null?sl.note:'…this podcast is for you.')}`; break;
-    case 'outnow': h = `<div class="cs-blur dark"></div>${xcLogo()}<div class="cs-stack top">${lead||'<div class="cs-lead">…then this podcast is for you.</div>'}${big||'<div class="cs-big"><span class="t">OUT NOW</span></div>'}</div>${xcPhoto(sl,'card')}<div class="cs-plat">on the Verus Performance<br><b><i class="yt">▶</i> YOUTUBE</b> &amp; <b><i class="sp">●</i> SPOTIFY</b></div>${xcPaper(sl.note||'Learn more about Verus Performance → link in bio')}`; break;
-    case 'storytop': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-stack low">${k}${big}${body}</div>`; break;
-    case 'polaroid': h = `${xcLogo()}${xcPhoto(sl,'pola')}${sl.note?`<div class="cs-marker">${xcTeal(sl.note)}</div>`:''}<div class="cs-stack low">${big}${body}</div>`; break;
-    case 'ingredients': h = `${xcPhoto(sl,'top short')}<div class="cs-shade topfade"></div><div class="cs-stack low">${k}${big}<div class="cs-ingr">${xcPipe(sl.list).map(([a,b])=>`<div><b>${esc(b!=null?a:'')}</b><span>${xcTeal(b!=null?b:a)}</span></div>`).join('')}</div></div>${pg}`; break;
-    case 'step': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div><div class="cs-stack low">${k}${big}${body}${sl.adds?`<div class="cs-adds"><div class="cs-k sm">What it adds</div><div class="cs-addg">${xcPipe(sl.adds).map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b||'')}</b></div>`).join('')}</div></div>`:''}</div>${pg}`; break;
-    case 'nutrition': h = `${xcPhoto(sl,'top short')}<div class="cs-shade topfade"></div><div class="cs-stack low">${k}${big}<div class="cs-ntab">${xcPipe(sl.list).map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b||'')}</b><small>${esc(c||'')}</small></div>`).join('')}</div>${body}</div>${pg}`; break;
-    case 'lesson': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-ghost">${esc(String(sl.num||ix).padStart(2,'0'))}</div><div class="cs-stack low">${sl.k?`<div class="cs-pill">${esc(sl.k)}</div>`:''}${big}${body}</div>${src}`; break;
-    case 'recap': { const ok = !/caught|✗|didn/i.test(sl.badge||'worked');
-      h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-stack low"><div class="cs-badge ${ok?'ok':'no'}">${ok?'✓':'✗'} ${esc(sl.badge||'Worked')}</div>${big}${stats?`<div class="cs-stats row">${stats}</div>`:''}${body}${sl.next?`<div class="cs-next"><div class="cs-k sm">Next time:</div><div class="cs-lead sm">${xcTeal(sl.next)}</div></div>`:''}</div>`; break; }
-    case 'move': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}${sl.k?`<div class="cs-k abs">${esc(sl.k)}</div>`:''}<div class="cs-stack low"><div class="cs-move"><span>MOVE</span><b>${esc(sl.num||ix)}</b></div>${big}${body}</div>`; break;
-    case 'quote': h = `${xcPhoto(sl,'side')}<div class="cs-shade left"></div>${xcLogo()}${sl.k?`<div class="cs-k abs">${esc(sl.k)}</div>`:''}<div class="cs-stack mid narrow">${lead}${big}</div><div class="cs-quote"><p>“${xcTeal(sl.quote||'')}”</p><span>${esc(sl.who||'')}</span></div>`; break;
-    case 'checklist': h = `${xcLogo()}${sl.k?`<div class="cs-k abs">${esc(sl.k)}</div>`:''}<div class="cs-stack top">${lead}<div class="cs-check">${xcLines(sl.list).map((t,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(t)}</span></div>`).join('')}</div></div>${sl.photo||sl.hint?xcPhoto(sl,'corner'):''}${xcPaper(sl.note)}`; break;
-    default: h = `<div class="cs-stack mid">${big}${body}</div>`;
+    case 'cover':
+      if (style === 'data') h = `${P(540, 0, 540, 1350, {ty:.3, dan:true, css:'-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 110px)'})}<i class="cs-ink-l"></i><i class="cs-glow" style="left:-380px;top:260px"></i>
+        ${sl.k?`<div class="cs-eyebrow">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="300" data-lim="1150" style="left:72px;right:520px;top:300px">${lead('sm')}${big('teal xl fitw')}${sub?`<div class="cs-lead sm">${xcTeal(sl.sub)}</div>`:''}${body('caps')}</div>
+        <div class="cs-swipe">SWIPE →</div>${xcFoot(ix, n)}`;
+      else if (style === 'moves') h = `${P(0, 0, 1080, 860, {ty:.34, dan:true})}${xcFade(440, 420)}${XC_TOP}${XC_GRAIN}${xcChip(sl.k)}
+        <div class="cs-stack" data-bottom="300" style="left:56px;right:56px;bottom:300px">${big('w xl2')}${lead()}${sub}</div>${xcStrip(sl.note || sl.body && xcFirstLine(sl.body, 60) || 'Save this for later ↓', sd, 1095, 44)}`;
+      else if (style === 'recipe') h = `${P(0, 0, 1080, 1350, {ty:.36, dan:true})}${xcScrim(470)}${XC_TOP}${XC_GRAIN}${kick}
+        <div class="cs-stack" data-bottom="290" style="left:64px;right:64px;bottom:290px">${lead()}${big('xl2')}${sub}${body()}</div>${xcStrip(sl.note || 'Save this recipe ↓', sd, 1110, 50)}`;
+      else if (style === 'recap') h = `${P(0, 0, 1080, 1350, {ty:.3, dan:true})}${xcScrim(470, 70)}${XC_TOP}${XC_GRAIN}
+        <div class="cs-stack" data-bottom="80" style="left:60px;right:60px;bottom:80px">${sl.k?`<div class="cs-kick">${esc(sl.k)}</div>`:''}${lead('sh')}${big('xl2 sh')}${stats('row')}${sub?`<div class="cs-lead sh">${xcTeal(sl.sub)}</div>`:''}${body('sh')}<div class="cs-lead sh sm">Here’s what I learned →</div></div>`;
+      else /* lessons + fallback */ h = `${P(0, 0, 1080, 1350, {ty:.3, dan:true})}<i class="cs-topsh tall"></i>${xcScrim(560, 55)}${XC_GRAIN}
+        ${sl.k?`<div class="cs-eyebrow">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-bottom="110" style="left:72px;right:72px;bottom:110px">${lead()}${big('teal xl fitw')}${sub?`<div class="cs-lead">${xcTeal(sl.sub)}</div>`:''}${body('mute')}</div>`;
+      h += xcLogo(); break;
+    case 'photo': h = `${P(0, 0, 1080, 1350, {ty:.3})}${xcScrim(520)}${XC_TOP}${XC_GRAIN}${xcLogo()}<div class="cs-stack" data-bottom="${sl.note?290:90}" style="left:64px;right:64px;bottom:${sl.note?290:90}px">${lead()}${big('xl2')}${sub}</div>${xcStrip(sl.note, sd)}`; break;
+    case 'stat': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="1150" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>${stats('grid')}${body('mute')}</div>${src}${xcFoot(ix, n)}`; break;
+    case 'bars': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="1150" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>
+      ${xcPipe(sl.stats).map(([v,u,l])=>`<div class="cs-bar"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv">${esc(v||'')}<small>${esc(u||'')}</small></div><div class="cs-track"><i style="width:${Math.min(100,Math.max(8,parseFloat(String(v).replace(/[^\d.]/g,''))||50))}%"></i></div></div>`).join('')}${body('mute')}</div>${src}${xcFoot(ix, n)}`; break;
+    case 'list': h = `${style==='data'||style==='lessons'?dataBg:XC_TEX+xcGlow(.45)}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}${style==='data'?'':xcLogo()}
+      <div class="cs-stack" data-top="${sl.k?170:150}" data-lim="1160" style="left:72px;right:72px;top:${sl.k?170:150}px">${big(style==='data'?'serif':'md')}
+      <div class="cs-list">${xcPipe(sl.list).map((p,i)=>p.length>1?`<div class="cs-li tbl"><span>${xcTeal(p[1])}</span><b>${esc(p[0])}</b></div>`:`<div class="cs-li"><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(p[0])}</span></div>`).join('')}</div>${body('mute')}</div>${src}${style==='data'?xcFoot(ix, n):''}`; break;
+    case 'text':
+      if (style === 'story') h = `${xcGlow(.8)}${XC_GRAIN}${XC_TOP}${xcLogo()}<div class="cs-stack" data-top="230" data-lim="1290" style="left:60px;right:60px;top:230px">${lead('lg')}${big('w xl2')}${body('story')}</div>`;
+      else if (style === 'recipe') h = `<i class="cs-paperbg"></i>${xcLogo('dark')}${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}<div class="cs-stack mid" style="left:72px;right:72px">${lead()}${big('md')}${body()}</div>${src}${xcFoot(ix, n)}`;
+      else h = `${style==='data'?dataBg:XC_TEX+xcGlow(.5)}${XC_GRAIN}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}${style==='data'?'':xcLogo()}<div class="cs-stack mid" style="left:72px;right:72px">${lead()}${big('md')}${body(style==='data'?'mute':'')}</div>${src}${style==='data'?xcFoot(ix, n):''}`;
+      break;
+    case 'cta': h = `${xcGlow(.9)}${XC_GRAIN}<img class="cs-wordmark" src="${XC_A}tex/verus-logo-white.svg" alt="">
+      <div class="cs-stack" data-top="200" data-lim="650" style="left:64px;right:64px;top:200px">${lead()}${big('w lg')}${body('story')}</div>
+      <div class="cs-site"><div class="bar"><i></i><i></i><i></i><span>verusperformance.com</span></div><img src="${XC_A}tex/site-hero.jpg" alt=""></div>
+      ${xcStrip(sl.cta ? '→ ' + String(sl.cta).replace(/^→\s*/,'') : '→ Apply through the link in bio|or at verusperformance.com', sd, 1110, 50)}`; break;
+    case 'ifyou': h = sl.frame ? `<div class="cs-ph" style="${xcBox(-60,-60,1200,1470,'filter:blur(36px) brightness(.5)')}${xcBg(sl, ix, seed, 1200, 1470)}"></div>${xcPrint(sl, ix, seed, 150, 110, 780, 760, -3)}`
+        : `${P(0, 0, 1080, 1190, {ty:.3})}${xcScrim(480, 60)}`;
+      h += `${XC_TOP}${XC_GRAIN}${xcLogo()}<div class="cs-stack" data-bottom="280" style="left:58px;right:58px;bottom:280px">${lead('sh')}${big('teal xxl fitw')}${sub}</div>${xcStrip(sl.note!=null?sl.note:'…this podcast is for you.', sd, 1100, 64)}`; break;
+    case 'outnow': h = `${xcGlow(.85)}${XC_GRAIN}${xcLogo()}<div class="cs-stack" data-top="120" data-lim="520" style="left:64px;right:64px;top:120px;align-items:center;text-align:center">${sl.lead?lead():'<div class="cs-lead">…then this podcast is for you.</div>'}${sl.big?big('teal xl'):'<div class="cs-big teal xl">OUT NOW</div>'}</div>
+      ${xcPrint(sl, ix, seed, 230, 500, 620, 420, -2.5, 16)}<div class="cs-plat">on the Verus Performance podcast<br><b><i class="yt">▶</i> YOUTUBE</b> &nbsp;&amp;&nbsp; <b><i class="sp">●</i> SPOTIFY</b></div>${xcStrip(sl.note||'Learn more about Verus Performance → link in bio', sd, 1110, 46)}`; break;
+    case 'storytop': h = `${P(0, 0, 1080, 1350, {ty:.27})}${xcScrim(360)}${XC_TOP}${XC_GRAIN}${xcLogo()}
+      <div class="cs-stack" data-bottom="76" style="left:64px;right:64px;bottom:76px">${sl.k?`<div class="cs-pill">${esc(sl.k)}</div>`:''}${big('w md')}${body('story')}</div>`; break;
+    case 'polaroid': h = `${xcGlow(.6)}${XC_GRAIN}${XC_TOP}${xcLogo()}${xcPrint(sl, ix, seed, 110, 110, 540, 640, -3.5)}
+      ${sl.note?`<div class="cs-note" style="left:690px;top:300px;right:40px">${xcTeal(sl.note)}</div>`:''}
+      <div class="cs-stack" data-bottom="76" style="left:64px;right:64px;bottom:76px">${sl.k?`<div class="cs-pill">${esc(sl.k)}</div>`:''}${big('w md')}${body('story')}</div>`; break;
+    case 'ingredients': h = `<i class="cs-paperbg"></i>${P(0, 0, 1080, 560, {ty:.45, cls:'torn', css:`clip-path:polygon(0 0,100% 0,${xcTornB(sd, 560)})`})}${xcLogo()}
+      <div class="cs-stack" data-top="600" data-lim="1250" style="left:72px;right:72px;top:600px">${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}${big('md ink')}<div class="cs-ingr">${xcPipe(sl.list).map(([a,b])=>`<div><b>${esc(b!=null?a:'')}</b><span>${xcTeal(b!=null?b:a)}</span></div>`).join('')}</div></div>${xcFoot(ix, n)}`; break;
+    case 'step': h = `<i class="cs-paperbg"></i>${P(0, 0, 1080, 640, {ty:.4, cls:'torn', css:`clip-path:polygon(0 0,100% 0,${xcTornB(sd, 640)})`})}${XC_TOP}${xcLogo()}
+      <div class="cs-stack" data-top="680" data-lim="1250" style="left:72px;right:72px;top:680px">${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}${big('md ink')}${body('ink')}${sl.adds?`<div class="cs-adds">${xcPipe(sl.adds).map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b||'')}</b></div>`).join('')}</div>`:''}</div>${xcFoot(ix, n)}`; break;
+    case 'nutrition': h = `<i class="cs-paperbg"></i>${P(0, 0, 1080, 480, {ty:.45, cls:'torn', css:`clip-path:polygon(0 0,100% 0,${xcTornB(sd, 480)})`})}${xcLogo()}
+      <div class="cs-stack" data-top="520" data-lim="1250" style="left:72px;right:72px;top:520px">${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}${big('md ink')}<div class="cs-ntab">${xcPipe(sl.list).map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b||'')}</b><small>${esc(c||'')}</small></div>`).join('')}</div>${body('ink')}</div>${xcFoot(ix, n)}`; break;
+    case 'lesson': { const num = String(sl.num||ix).padStart(2,'0'), tag = String(sl.k||'').replace(/^lesson\s*\d+\s*[·:.\-–—]?\s*/i,'');
+      h = `${XC_TEX}${P(0, 0, 1080, 700, {ty:.4})}${xcFade(400, 302)}${XC_TOP}${xcLogo('sm')}<div class="cs-ghost">${esc(num)}</div>
+      <div class="cs-stack" data-top="735" data-lim="${sl.src?1250:1290}" style="left:72px;right:72px;top:735px"><div class="cs-lkick"><b>Lesson ${esc(num)}</b>${esc(tag)}</div>${big('head')}${body('mute')}</div>${src}`; break; }
+    case 'recap': { const ok = !/caught|✗|didn|wrong|miss/i.test(sl.badge||'worked'), nx = sl.next;
+      h = `${P(0, 0, 1080, 1350, {ty:.3})}${xcScrim(560, 70)}${XC_TOP}${XC_GRAIN}${xcLogo()}
+      <div class="cs-stack" data-bottom="${nx?290:80}" style="left:60px;right:60px;bottom:${nx?290:80}px"><div class="cs-badge ${ok?'ok':'no'}"><i>${ok?'✓':'✗'}</i>${esc(sl.badge||'Worked')}</div>${big('w lg sh')}${body('sh')}${stats('row')}</div>
+      ${nx?xcStrip(nx, sd, 1112, 48, 'Next time:'):''}`; break; }
+    case 'move': h = `${P(0, 0, 1080, 700, {ty:.38})}${xcFade(280, 420)}${XC_TOP}${XC_GRAIN}${xcLogo()}${xcChip(sl.k)}
+      <div class="cs-movebadge"><span>MOVE</span><b>${esc(sl.num||ix)}</b></div>
+      <div class="cs-stack" data-top="770" data-lim="1270" style="left:56px;right:56px;top:770px">${big('w lg')}${body('move')}</div>
+      <div class="cs-rail"><i style="width:${Math.round((ix+1)/n*100)}%"></i></div>`; break;
+    case 'quote': h = `<div class="cs-ph" style="${xcBox(-60,-60,1200,1470,'filter:blur(30px) brightness(.55);opacity:.7')}${xcBg(sl, ix, seed, 1200, 1470)}"></div><i class="cs-scrim" style="top:0;background:linear-gradient(180deg,rgba(10,22,24,.35),#0A1618 92%)"></i>
+      ${P(520, 140, 560, 860, {ty:.32, dan:true, css:'-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect'})}
+      ${XC_TOP}${XC_GRAIN}${xcLogo()}${xcChip(sl.k)}<div class="cs-stack" data-top="230" data-lim="${sl.quote?960:1290}" style="left:56px;right:470px;top:230px">${lead()}${big('w lg')}</div>
+      ${sl.quote?`<div class="cs-quote"><p>“${xcTeal(sl.quote)}”</p>${sl.who?`<span>${esc(sl.who)}</span>`:''}</div>`:''}`; break;
+    case 'checklist': h = `<i class="cs-radial"></i>${XC_TEX}${XC_GRAIN}${xcLogo()}${xcChip(sl.k)}
+      <div class="cs-stack" data-top="170" data-lim="${sl.note?1080:1290}" style="left:64px;right:64px;top:170px">${lead()}<div class="cs-check">${xcLines(sl.list).map((t,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(t)}</span></div>`).join('')}</div></div>${xcStrip(sl.note, sd, 1120, 46)}`; break;
+    default: h = `${XC_TEX}<div class="cs-stack mid" style="left:72px;right:72px">${big('md')}${body()}</div>`;
   }
   return `<div class="cs st-${style} l-${L}" data-ix="${ix}">${h}</div>`;
 }
+function xcTornB(seed, H){ let r = (xcHash(seed + 'b') % 233280) || 7; const pts = [];
+  for (let x = 1100; x >= -20; x -= 14) { r = (r * 9301 + 49297) % 233280; pts.push(`${x}px ${Math.round(H - 34 + (r / 233280) * 26)}px`); } return pts.join(','); }
+
 const xcCar = id => S.carousels.find(c=>c.id===id);
 let xcOpen = '', xcSel = 0, xcF = 'all', xcCmp = '';
 
@@ -5337,13 +5474,13 @@ function viewXCarousels(){
   const list = xcF==='designs' ? [] : S.carousels.filter(c => xcF==='all' || (xcF==='ww' ? c.wwId : xcF==='gaps' ? (c.slides||[]).some(s=>xcNeedsPhoto(s)&&!s.photo) : c.status===xcF)).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
   const gaps = c => (c.slides||[]).filter(s=>xcNeedsPhoto(s)&&!s.photo).length;
   return `<div class="vhead"><h2>Carousels</h2><span class="muted">Every style from Daniel's carousels. Leave photo gaps, fill them later.</span><button class="btn primary" data-xcnew>+ New carousel</button></div>
-    <div class="ww-filters">${[['all','All',S.carousels.length],['ww','From Weekly Words',S.carousels.filter(c=>c.wwId).length],['designs','🎨 Pick designs',`${S.carousels.filter(c=>c.wwId&&c.picked).length}/${S.carousels.filter(c=>c.wwId).length}`],['gaps','Photos missing',S.carousels.filter(c=>gaps(c)).length],['draft','Draft',null],['ready','Ready',null],['posted','Posted',null]].map(([k,l,n])=>`<button class="${xcF===k?'on':''}" data-xcf="${k}">${l}${n!=null?` <span>${n}</span>`:''}</button>`).join('')}</div>
+    <div class="ww-filters">${[['all','All',S.carousels.length],['ww','From Weekly Words',S.carousels.filter(c=>c.wwId).length],['designs','🎨 Pick designs',`${S.carousels.filter(c=>c.wwId&&c.picked).length}/${S.carousels.filter(c=>c.wwId).length}`],['gaps','Suggested photos',S.carousels.filter(c=>gaps(c)).length],['draft','Draft',null],['ready','Ready',null],['posted','Posted',null]].map(([k,l,n])=>`<button class="${xcF===k?'on':''}" data-xcf="${k}">${l}${n!=null?` <span>${n}</span>`:''}</button>`).join('')}</div>
     ${xcF==='designs' ? xcBoard() : `<div class="xc-grid">${list.map(c=>{ const st = XC_STYLES.find(s=>s.id===c.style)||XC_STYLES[0], w = S.weeklyword.find(x=>x.id===c.wwId);
-      return `<button class="card xc-card" data-xcopen="${c.id}"><div class="xc-mini"><div class="xc-scale">${xcSlide((c.slides||[])[0]||{}, 0, (c.slides||[]).length||1, c.style)}</div></div>
+      return `<button class="card xc-card" data-xcopen="${c.id}"><div class="xc-mini"><div class="xc-scale">${xcSlide((c.slides||[])[0]||{}, 0, (c.slides||[]).length||1, c.style, c.id)}</div></div>
         <div class="xc-cb"><b>${esc(c.title||'Untitled')}</b><span class="tiny">${esc(st.name)} · ${(c.slides||[]).length} slides${w?` · Weekly Word ${w.date?fmtDate(w.date):''}`:''}</span>
-        <span class="x-pc-m"><span class="chip">${esc(c.status||'draft')}</span>${gaps(c)?`<span class="chip warn">📷 ${gaps(c)} photo${gaps(c)>1?'s':''} to add</span>`:'<span class="chip ok">📷 all photos in</span>'}</span></div></button>`; }).join('') || '<div class="card empty">No carousels yet.</div>'}</div>`}
+        <span class="x-pc-m"><span class="chip">${esc(c.status||'draft')}</span>${gaps(c)?`<span class="chip warn">📷 ${gaps(c)} suggested photo${gaps(c)>1?'s':''} to check</span>`:'<span class="chip ok">📷 all photos in</span>'}</span></div></button>`; }).join('') || '<div class="card empty">No carousels yet.</div>'}</div>`}
     <h3 style="margin:24px 0 10px">The styles</h3>
-    <div class="xc-styles">${XC_STYLES.map(s=>`<div class="card xc-style"><div class="xc-mini"><div class="xc-scale">${xcSlide(XC_SAMPLE[s.id], 0, 6, s.id)}</div></div><div class="xc-cb"><b>${esc(s.name)}</b><span class="tiny">From: ${esc(s.from)}</span><p class="tiny" style="color:var(--ink2)">${esc(s.use)}</p><button class="btn sm" data-xcnew="${s.id}">Use this style</button></div></div>`).join('')}</div>`;
+    <div class="xc-styles">${XC_STYLES.map(s=>`<div class="card xc-style"><div class="xc-mini"><div class="xc-scale">${xcSlide(XC_SAMPLE[s.id], 0, 6, s.id, 'sample')}</div></div><div class="xc-cb"><b>${esc(s.name)}</b><span class="tiny">From: ${esc(s.from)}</span><p class="tiny" style="color:var(--ink2)">${esc(s.use)}</p><button class="btn sm" data-xcnew="${s.id}">Use this style</button></div></div>`).join('')}</div>`;
 }
 const xcNeedsPhoto = s => ['cover','photo','ifyou','outnow','storytop','polaroid','ingredients','step','nutrition','lesson','recap','move','quote'].includes(s.lay) || !!s.hint;
 const XC_SAMPLE = {
@@ -5361,7 +5498,7 @@ function xcEditor(c){
   const sl = c.slides||[], cur = sl[xcSel] || sl[0] || {}, st = XC_STYLES.find(s=>s.id===c.style)||XC_STYLES[0], lay = XC_LAYS[cur.lay] || XC_LAYS.text;
   const w = S.weeklyword.find(x=>x.id===c.wwId);
   const fld = f => { const v = cur[f]; const multi = ['body','stats','list','adds','note','quote','big','lead'].includes(f);
-    if (f==='photo') return `<div class="field"><label class="f">Photo ${cur.photo?'':'<span class="chip warn">gap</span>'}</label>
+    if (f==='photo') return `<div class="field"><label class="f">Photo ${cur.photo?'':'<span class="chip warn">suggested from the library: upload or pick to replace</span>'}</label>
       <input class="xc-in" data-f="hint" value="${esc(cur.hint||'')}" placeholder="What photo goes here (so it's easy to find later)">
       <div class="row" style="margin-top:6px;gap:6px">${xUploadBox('xc-up', cur.photo?'⇪ Replace photo':'⇪ Upload photo','image/*')}<button class="btn sm" data-xcpick>🖼 From Photos</button>${cur.photo?'<button class="btn sm ghost" data-xcclr>Leave a gap</button>':''}</div>
       ${cur.photo?`<label class="f" style="margin-top:8px">Focus</label><select class="xc-in" data-f="pos">${['center','top','bottom','left','right','center 30%','center 70%'].map(p=>`<option ${p===(cur.pos||'center')?'selected':''}>${p}</option>`).join('')}</select>`:''}</div>`;
@@ -5373,9 +5510,9 @@ function xcEditor(c){
       <button class="btn" data-xccmp="${c.id}">🎨 Every design</button><button class="btn" data-xcexp>⬇ Export PNGs</button><button class="btn sm ghost" data-xcdel>Delete</button></div>
     ${w?`<p class="tiny" style="margin:-6px 0 10px">From the Weekly Word of ${w.date?fmtDate(w.date):'—'} · <a href="#" data-act="nav" data-v="word">open it</a></p>`:''}
     <div class="xc-ed">
-      <div class="xc-rail">${sl.map((s,i)=>`<div class="xc-th ${i===xcSel?'on':''}" data-xcs="${i}"><div class="xc-scale">${xcSlide(s,i,sl.length,c.style)}</div><span>${i+1}${xcNeedsPhoto(s)&&!s.photo?' 📷':''}</span></div>`).join('')}
+      <div class="xc-rail">${sl.map((s,i)=>`<div class="xc-th ${i===xcSel?'on':''}" data-xcs="${i}"><div class="xc-scale">${xcSlide(s,i,sl.length,c.style,c.id)}</div><span>${i+1}${xcNeedsPhoto(s)&&!s.photo?' 📷':''}</span></div>`).join('')}
         ${sl.length<10?`<button class="btn sm" data-xcadd>＋ Slide</button>`:'<p class="tiny">10 slides max</p>'}</div>
-      <div class="xc-stage"><div class="xc-big"><div class="xc-scale">${xcSlide(cur, xcSel, sl.length, c.style)}</div></div>
+      <div class="xc-stage"><div class="xc-big"><div class="xc-scale">${xcSlide(cur, xcSel, sl.length, c.style, c.id)}</div></div>
         <div class="row" style="justify-content:center;gap:6px;margin-top:8px"><button class="btn sm" data-xcmv="-1" ${xcSel?'':'disabled'}>‹ Move</button><button class="btn sm" data-xcdup>Duplicate</button><button class="btn sm ghost" data-xcrm>Remove</button><button class="btn sm" data-xcmv="1" ${xcSel<sl.length-1?'':'disabled'}>Move ›</button></div></div>
       <div class="xc-form card pad"><div class="field"><label class="f">Layout</label><select class="xc-in" data-f="lay">${Object.entries(XC_LAYS).map(([k,l])=>`<option value="${k}" ${k===cur.lay?'selected':''} ${st.lays.includes(k)?'':'class="other"'}>${st.lays.includes(k)?'':'· '}${esc(l.n)}</option>`).join('')}</select></div>
         ${lay.f.map(fld).join('')}</div>
@@ -5389,8 +5526,8 @@ let xcSaveT = null, xcPend = null;
 function xcPatch(c, patch, rerender=true){
   Object.assign(c, patch); xcPend = {...(xcPend||{}), ...patch}; clearTimeout(xcSaveT);
   xcSaveT = setTimeout(async () => { const p = xcPend; xcPend = null; await store.update('carousels', c.id, {...clean(p), updatedAt:Date.now(), updatedBy:xMe()}); }, 500);
-  if (rerender) { const big = $('.xc-big .xc-scale'); if (big) { big.innerHTML = xcSlide(c.slides[xcSel], xcSel, c.slides.length, c.style); }
-    const th = $(`.xc-th[data-xcs="${xcSel}"] .xc-scale`); if (th) th.innerHTML = xcSlide(c.slides[xcSel], xcSel, c.slides.length, c.style); }
+  if (rerender) { const big = $('.xc-big .xc-scale'); if (big) { big.innerHTML = xcSlide(c.slides[xcSel], xcSel, c.slides.length, c.style, c.id); }
+    const th = $(`.xc-th[data-xcs="${xcSel}"] .xc-scale`); if (th) th.innerHTML = xcSlide(c.slides[xcSel], xcSel, c.slides.length, c.style, c.id); }
 }
 XH.x_carousels = XH.xv_carousels = v => {
   const c = xcCar(xcOpen); if (!c) return;
@@ -5454,7 +5591,7 @@ async function xcExport(c){
     await document.fonts.ready;
     const sl = c.slides||[];
     for (let i=0;i<sl.length;i++){
-      host.innerHTML = xcSlide(sl[i], i, sl.length, c.style); const el = host.firstElementChild; xcFit(host);
+      host.innerHTML = xcSlide(sl[i], i, sl.length, c.style, c.id); const el = host.firstElementChild; xcFit(host);
       // photos as data URLs so the canvas isn't blocked
       for (const ph of $$('[style*="background-image"]', el)) { const m = ph.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/); if (!m || m[1].startsWith('data:')) continue;
         try { const b = await (await fetch(m[1])).blob(); const du = await new Promise(r=>{ const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); ph.style.backgroundImage = `url('${du}')`; } catch {} }
@@ -5543,14 +5680,15 @@ function xcRole(s, i, n){
   if (s.photo || s.hint || xcNeedsPhoto(s)) return 'photo';
   return 'text';
 }
-function xcConvert(slides, from, to){
-  if (from === to) return (slides||[]).map(s => ({...s}));
+function xcConvert(slides, from, to){ let k = 0; return xcConvert0(slides, from, to).map(x => ['move','lesson'].includes(x.lay) ? {...x, num: ++k} : x); }
+function xcConvert0(slides, from, to){
+  if (from === to) return (slides||[]).map((s, i, a) => xcPhotoUp({...s}, i, a.length, to));
   let num = 0;
   return (slides||[]).map((s0, i, a) => {
     const r = xcRole(s0, i, a.length);
     const s = {k:s0.k||s0.badge||'', lead:s0.lead||'', big:s0.big||(s0.quote?`“${s0.quote}”`:''), body:s0.body||'', list:s0.list||'', hint:s0.hint||'', photo:s0.photo||'', pos:s0.pos||'', cta:s0.cta||'', src:s0.src||'', sub:s0.sub||''};
     const ph = {photo:s.photo, hint:s.hint, pos:s.pos}, ph2 = {photo:s.photo, hint:s.hint || 'A photo that fits this slide', pos:s.pos};
-    const text = {lay:'text', k:s.k, lead:s.lead, big:s.big, body:s.body, src:s.src};
+    const text = xcPhotoUp({lay:'text', k:s.k, lead:s.lead, big:s.big, body:s.body, src:s.src, hint:s.hint, photo:s.photo, pos:s.pos}, i, a.length, to);
     if (r==='last') return {lay:'cta', lead:s.lead, big:s.big, body:s.body, cta:s.cta || 'Link in *bio*', photo:s.photo};
     if (r==='list') return to==='moves' ? {lay:'checklist', k:s.k, lead:s.big, list:s.list, note:''} : {lay:'list', k:s.k, big:s.big, list:s.list, body:s.body, src:s.src};
     if (to==='teaser') return {lay:'ifyou', lead: s.k ? s.k.replace(/[.:]$/,'') + '…' : s.lead, big:s.big, sub:'', note: xcFirstLine(s.body, 64), ...ph2};
@@ -5566,28 +5704,44 @@ function xcConvert(slides, from, to){
     return text;
   });
 }
+// Daniel's real carousels carry a photo on almost every slide: a plain text slide becomes that design's photo slide
+// (story keeps one type-led slide in every three for a breath, as in "You won't always win"; research stays type-led).
+function xcPhotoUp(s, i, n, to){
+  if (s.lay !== 'text' || to === 'data') return s;
+  const b = {k:s.k, big:s.big || s.lead, body:s.body, hint:s.hint||'', photo:s.photo||'', pos:s.pos||''};
+  switch (to) {
+    case 'story': return i % 3 === 2 ? s : {lay: i % 2 ? 'storytop' : 'polaroid', ...b, note:''};
+    case 'teaser': return {lay:'ifyou', lead: s.k ? s.k.replace(/[.:]$/,'') + '…' : s.lead, big:s.big, sub:'', note: xcFirstLine(s.body, 64), hint:b.hint, photo:b.photo, pos:b.pos};
+    case 'recipe': return {lay:'step', ...b};
+    case 'lessons': return {lay:'lesson', num: s.num || i, ...b, src:s.src};
+    case 'recap': return {lay:'recap', badge: s.k || 'Worked', big:b.big, body:b.body, hint:b.hint, photo:b.photo, pos:b.pos};
+    case 'moves': return {lay:'move', num: s.num || i, ...b};
+  }
+  return s;
+}
 function xcIn(c, to){ // c's words in style `to`, keeping photos already added
   const b = xcBase(c), out = xcConvert(b.slides, b.style, to), cur = c.slides || [];
   return out.map((s, i) => cur[i]?.photo ? {...s, photo:cur[i].photo, pos:cur[i].pos||''} : s);
 }
-// Shrink any text block that runs off its slide (only kicks in where it's needed)
+// Fit the words to the slide: one-line headlines shrink to the width, then any text block that runs past its limit
+// (the slide edge, the torn paper strip, the website card) is scaled down in small steps. Only kicks in where needed.
 function xcFit(root){
   for (const cs of (root||document).querySelectorAll('.cs')) {
     const box = cs.getBoundingClientRect(); if (!box.width) continue; const sc = box.width / 1080;
+    for (const b of cs.querySelectorAll('.cs-big.fitw')) { b.style.fontSize = ''; let fs = parseFloat(getComputedStyle(b).fontSize);
+      for (let k = 0; k < 24 && b.scrollWidth > b.clientWidth + 2; k++) { fs *= .94; b.style.fontSize = fs + 'px'; } }
     for (const st of cs.querySelectorAll('.cs-stack')) {
-      st.style.zoom = ''; st.style.top = ''; st.style.bottom = '';
-      const cst = getComputedStyle(st), byBottom = cst.bottom !== 'auto' && cst.top === 'auto';
-      let b0 = parseFloat(cst.bottom) || 0; const t0 = parseFloat(cst.top) || 0;
-      const pa = st.classList.contains('ify') && cs.querySelector('.cs-paper');
-      if (pa) b0 = Math.max(b0, 1350 - (pa.getBoundingClientRect().top - box.top) / sc + 24); // sit above the paper note
+      st.style.zoom = ''; st.style.top = st.dataset.top ? st.dataset.top + 'px' : ''; st.style.bottom = st.dataset.bottom ? st.dataset.bottom + 'px' : '';
+      const cst = getComputedStyle(st), byBottom = st.dataset.bottom != null || (cst.bottom !== 'auto' && cst.top === 'auto');
+      const b0 = parseFloat(cst.bottom) || 0, t0 = parseFloat(cst.top) || 0;
+      const lim = byBottom ? 1350 - b0 + 2 : (+st.dataset.lim || 1310), minTop = byBottom ? 130 : 24;
       let z = 1;
-      for (let k = 0; k < 12; k++) {
+      for (let k = 0; k < 14; k++) {
         if (byBottom) st.style.bottom = (b0 / z) + 'px'; else st.style.top = (t0 / z) + 'px';
         const r = st.getBoundingClientRect(), top = (r.top - box.top) / sc, bot = (r.bottom - box.top) / sc;
-        if (top >= 24 && bot <= 1326 && st.scrollWidth <= st.clientWidth + 2) break;
-        z = Math.round((z - .06) * 100) / 100; if (z < .45) break; st.style.zoom = z;
+        if (top >= minTop && bot <= lim && st.scrollWidth <= st.clientWidth + 2) break;
+        z = Math.round((z - .05) * 100) / 100; if (z < .45) break; st.style.zoom = z;
       }
-      if (z === 1) { st.style.top = ''; if (!pa) st.style.bottom = ''; }
     }
   }
 }
@@ -5602,7 +5756,7 @@ function xcCompare(c){
           ${st.id===b.style?'<span class="chip">Claude\'s first choice</span>':''}${on?`<span class="chip ok">★ Picked${c.pickedBy?' by '+esc(c.pickedBy):''}</span>`:''}
           <span class="tiny" style="flex:1;min-width:200px">${esc(st.use)}</span>
           <button class="btn sm ${on?'':'primary'}" data-xcpk="${st.id}" data-id="${c.id}" ${on?'disabled':''}>${on?'✓ Picked':'★ Pick this design'}</button></div>
-        <div class="xc-strip">${sl.map((s,i)=>`<div class="xc-mini"><div class="xc-scale">${xcSlide(s, i, sl.length, st.id)}</div></div>`).join('')}</div></div>`; }).join('')}`;
+        <div class="xc-strip">${sl.map((s,i)=>`<div class="xc-mini"><div class="xc-scale">${xcSlide(s, i, sl.length, st.id, c.id)}</div></div>`).join('')}</div></div>`; }).join('')}`;
 }
 function xcBoard(){
   const wd = c => (S.weeklyword.find(x=>x.id===c.wwId)||{}).date || '';
@@ -5613,7 +5767,7 @@ function xcBoard(){
       return `<div class="card xc-brow"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px"><b>${esc(c.title||'Untitled')}</b><span class="tiny">${w?fmtDate(w):''}</span>
           ${c.picked?`<span class="chip ok">★ ${esc(xcStyleName(c.picked))}</span>`:'<span class="chip">Not picked yet</span>'}<div class="sp"></div><button class="btn sm" data-xccmp="${c.id}">See every slide</button></div>
         <div class="xc-strip">${XC_STYLES.map(st => { const s0 = xcIn(c, st.id); return `<button class="xc-bopt ${c.picked===st.id?'on':''}" data-xccmp="${c.id}" title="${esc(st.name)}">
-          <div class="xc-mini"><div class="xc-scale">${xcSlide(s0[0]||{}, 0, s0.length||1, st.id)}</div></div><span>${c.picked===st.id?'★ ':''}${esc(st.name)}</span></button>`; }).join('')}</div></div>`; }).join('') || '<div class="card empty">No Weekly Word carousels yet.</div>'}</div>`;
+          <div class="xc-mini"><div class="xc-scale">${xcSlide(s0[0]||{}, 0, s0.length||1, st.id, c.id)}</div></div><span>${c.picked===st.id?'★ ':''}${esc(st.name)}</span></button>`; }).join('')}</div></div>`; }).join('') || '<div class="card empty">No Weekly Word carousels yet.</div>'}</div>`;
 }
 async function xcPick(c, to){
   if (c.pickedAt && (c.updatedAt||0) - c.pickedAt > 5000 && !await askConfirm(`Switch "${c.title}" to ${xcStyleName(to)}? Edits made to the ${xcStyleName(c.style)} version are replaced (photos you added stay).`)) return;
