@@ -918,6 +918,15 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .x-push{margin-bottom:14px}.x-pushk{display:flex;flex-direction:column;gap:4px;margin-top:10px}
 .chk-line{display:flex;gap:8px;align-items:center;font-size:13px}
 .x-seedcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;border-color:var(--mint)}
+/* every design */
+.xc-strip{display:flex;gap:10px;overflow-x:auto;padding:10px 12px 12px;scroll-snap-type:x proximity}
+.xc-strip .xc-mini{--s:calc(180/1080);width:180px;height:225px;scroll-snap-align:start}
+.xc-cmp{margin-bottom:12px;padding:12px 0 0}.xc-cmp>.row{padding:0 12px}.xc-cmp.on{outline:2px solid var(--mint)}
+.xc-board{display:flex;flex-direction:column;gap:12px}.xc-brow{padding:0}
+.xc-bopt{display:flex;flex-direction:column;gap:6px;align-items:center;background:none;border:0;padding:0;color:inherit;font:600 12px/1.2 Manrope,sans-serif;cursor:pointer;flex:none;width:150px;text-align:center}
+.xc-bopt .xc-mini{--s:calc(150/1080);width:150px;height:187.5px;outline:2px solid transparent;outline-offset:2px}
+.xc-bopt.on .xc-mini{outline-color:var(--mint)}.xc-bopt.on span{color:var(--mint)}
+.xc-bopt:hover .xc-mini{outline-color:var(--line2)}
 
 /* ---------- carousel slides: 1080×1350, scaled by the container's --s ---------- */
 .xc-mini,.xc-th,.xc-big{position:relative;overflow:hidden;border-radius:10px;background:#0A1618;flex:none}
@@ -5299,7 +5308,7 @@ function xcSlide(sl, ix, n, style){
     case 'text': h = `${xcLogo('bl')}<div class="cs-stack mid">${k}${lead}${big}${body}</div>${src}${style==='data'?pg:''}`; break;
     case 'cta': h = `${sl.photo?xcPhoto(sl,'full dim'):''}${xcLogo('tl')}<div class="cs-stack mid">${lead}${big}${body}${sl.cta?`<div class="cs-cta">${xcTeal(sl.cta)}</div>`:''}</div>${pg}`; break;
     case 'ifyou': h = sl.frame ? `<div class="cs-blur" style="${sl.photo?`background-image:url('${esc(sl.photo)}')`:''}"></div>${xcPhoto(sl,'frame')}` : `${xcPhoto(sl,'full')}<div class="cs-shade bottom"></div>`;
-      h += `${xcLogo()}<div class="cs-stack ify">${lead}${big}${sub}</div>${xcPaper(sl.note||'…this podcast is for you.')}`; break;
+      h += `${xcLogo()}<div class="cs-stack ify">${lead}${big}${sub}</div>${xcPaper(sl.note!=null?sl.note:'…this podcast is for you.')}`; break;
     case 'outnow': h = `<div class="cs-blur dark"></div>${xcLogo()}<div class="cs-stack top">${lead||'<div class="cs-lead">…then this podcast is for you.</div>'}${big||'<div class="cs-big"><span class="t">OUT NOW</span></div>'}</div>${xcPhoto(sl,'card')}<div class="cs-plat">on the Verus Performance<br><b><i class="yt">▶</i> YOUTUBE</b> &amp; <b><i class="sp">●</i> SPOTIFY</b></div>${xcPaper(sl.note||'Learn more about Verus Performance → link in bio')}`; break;
     case 'storytop': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-stack low">${k}${big}${body}</div>`; break;
     case 'polaroid': h = `${xcLogo()}${xcPhoto(sl,'pola')}${sl.note?`<div class="cs-marker">${xcTeal(sl.note)}</div>`:''}<div class="cs-stack low">${big}${body}</div>`; break;
@@ -5317,19 +5326,20 @@ function xcSlide(sl, ix, n, style){
   return `<div class="cs st-${style} l-${L}" data-ix="${ix}">${h}</div>`;
 }
 const xcCar = id => S.carousels.find(c=>c.id===id);
-let xcOpen = '', xcSel = 0, xcF = 'all';
+let xcOpen = '', xcSel = 0, xcF = 'all', xcCmp = '';
 
 // ---- list + style library
 function viewXCarousels(){
+  if (xcCmp && xcCar(xcCmp)) return xcCompare(xcCar(xcCmp));
   const c = xcCar(xcOpen); if (c) return xcEditor(c);
-  const list = S.carousels.filter(c => xcF==='all' || (xcF==='ww' ? c.wwId : xcF==='gaps' ? (c.slides||[]).some(s=>xcNeedsPhoto(s)&&!s.photo) : c.status===xcF)).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+  const list = xcF==='designs' ? [] : S.carousels.filter(c => xcF==='all' || (xcF==='ww' ? c.wwId : xcF==='gaps' ? (c.slides||[]).some(s=>xcNeedsPhoto(s)&&!s.photo) : c.status===xcF)).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
   const gaps = c => (c.slides||[]).filter(s=>xcNeedsPhoto(s)&&!s.photo).length;
   return `<div class="vhead"><h2>Carousels</h2><span class="muted">Every style from Daniel's carousels. Leave photo gaps, fill them later.</span><button class="btn primary" data-xcnew>+ New carousel</button></div>
-    <div class="ww-filters">${[['all','All',S.carousels.length],['ww','From Weekly Words',S.carousels.filter(c=>c.wwId).length],['gaps','Photos missing',S.carousels.filter(c=>gaps(c)).length],['draft','Draft',null],['ready','Ready',null],['posted','Posted',null]].map(([k,l,n])=>`<button class="${xcF===k?'on':''}" data-xcf="${k}">${l}${n!=null?` <span>${n}</span>`:''}</button>`).join('')}</div>
-    <div class="xc-grid">${list.map(c=>{ const st = XC_STYLES.find(s=>s.id===c.style)||XC_STYLES[0], w = S.weeklyword.find(x=>x.id===c.wwId);
+    <div class="ww-filters">${[['all','All',S.carousels.length],['ww','From Weekly Words',S.carousels.filter(c=>c.wwId).length],['designs','🎨 Pick designs',`${S.carousels.filter(c=>c.wwId&&c.picked).length}/${S.carousels.filter(c=>c.wwId).length}`],['gaps','Photos missing',S.carousels.filter(c=>gaps(c)).length],['draft','Draft',null],['ready','Ready',null],['posted','Posted',null]].map(([k,l,n])=>`<button class="${xcF===k?'on':''}" data-xcf="${k}">${l}${n!=null?` <span>${n}</span>`:''}</button>`).join('')}</div>
+    ${xcF==='designs' ? xcBoard() : `<div class="xc-grid">${list.map(c=>{ const st = XC_STYLES.find(s=>s.id===c.style)||XC_STYLES[0], w = S.weeklyword.find(x=>x.id===c.wwId);
       return `<button class="card xc-card" data-xcopen="${c.id}"><div class="xc-mini"><div class="xc-scale">${xcSlide((c.slides||[])[0]||{}, 0, (c.slides||[]).length||1, c.style)}</div></div>
         <div class="xc-cb"><b>${esc(c.title||'Untitled')}</b><span class="tiny">${esc(st.name)} · ${(c.slides||[]).length} slides${w?` · Weekly Word ${w.date?fmtDate(w.date):''}`:''}</span>
-        <span class="x-pc-m"><span class="chip">${esc(c.status||'draft')}</span>${gaps(c)?`<span class="chip warn">📷 ${gaps(c)} photo${gaps(c)>1?'s':''} to add</span>`:'<span class="chip ok">📷 all photos in</span>'}</span></div></button>`; }).join('') || '<div class="card empty">No carousels yet.</div>'}</div>
+        <span class="x-pc-m"><span class="chip">${esc(c.status||'draft')}</span>${gaps(c)?`<span class="chip warn">📷 ${gaps(c)} photo${gaps(c)>1?'s':''} to add</span>`:'<span class="chip ok">📷 all photos in</span>'}</span></div></button>`; }).join('') || '<div class="card empty">No carousels yet.</div>'}</div>`}
     <h3 style="margin:24px 0 10px">The styles</h3>
     <div class="xc-styles">${XC_STYLES.map(s=>`<div class="card xc-style"><div class="xc-mini"><div class="xc-scale">${xcSlide(XC_SAMPLE[s.id], 0, 6, s.id)}</div></div><div class="xc-cb"><b>${esc(s.name)}</b><span class="tiny">From: ${esc(s.from)}</span><p class="tiny" style="color:var(--ink2)">${esc(s.use)}</p><button class="btn sm" data-xcnew="${s.id}">Use this style</button></div></div>`).join('')}</div>`;
 }
@@ -5358,7 +5368,7 @@ function xcEditor(c){
   return `<div class="vhead"><button class="btn sm" data-xcback>‹ Carousels</button><input class="xc-title" value="${esc(c.title||'')}" aria-label="Title" placeholder="Carousel title">
       <select class="xc-meta" data-m="style">${XC_STYLES.map(s=>`<option value="${s.id}" ${s.id===c.style?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
       <select class="xc-meta" data-m="status">${['draft','ready','posted'].map(s=>`<option ${s===(c.status||'draft')?'selected':''}>${s}</option>`).join('')}</select>
-      <button class="btn" data-xcexp>⬇ Export PNGs</button><button class="btn sm ghost" data-xcdel>Delete</button></div>
+      <button class="btn" data-xccmp="${c.id}">🎨 Every design</button><button class="btn" data-xcexp>⬇ Export PNGs</button><button class="btn sm ghost" data-xcdel>Delete</button></div>
     ${w?`<p class="tiny" style="margin:-6px 0 10px">From the Weekly Word of ${w.date?fmtDate(w.date):'—'} · <a href="#" data-act="nav" data-v="word">open it</a></p>`:''}
     <div class="xc-ed">
       <div class="xc-rail">${sl.map((s,i)=>`<div class="xc-th ${i===xcSel?'on':''}" data-xcs="${i}"><div class="xc-scale">${xcSlide(s,i,sl.length,c.style)}</div><span>${i+1}${xcNeedsPhoto(s)&&!s.photo?' 📷':''}</span></div>`).join('')}
@@ -5399,8 +5409,8 @@ document.addEventListener('click', async e => {
   if (t.hasAttribute('data-xcnew')) { const style = d.xcnew || 'data', s0 = XC_SAMPLE[style];
     const id = await store.add('carousels', {title:'New carousel', style, slides:[{...s0}, {lay:XC_STYLES.find(s=>s.id===style).lays[1]||'text'}], caption:'', status:'draft', createdBy:xMe(), createdAt:Date.now(), updatedAt:Date.now()});
     xcOpen = id; xcSel = 0; if (!S.view.includes('carousels')) { S.view = 'x_carousels'; setHash(S.view); renderShell(); } renderView(); return; }
-  if (d.xcopen) { xcOpen = d.xcopen; xcSel = 0; renderView(); window.scrollTo(0,0); return; }
-  if (t.hasAttribute('data-xcback')) { xcOpen = ''; renderView(); return; }
+  if (d.xcopen) { xcCmp = ''; xcOpen = d.xcopen; xcSel = 0; renderView(); window.scrollTo(0,0); return; }
+  if (t.hasAttribute('data-xcback')) { xcCmp = ''; xcOpen = ''; renderView(); return; }
   if (!c) return;
   const sl = (c.slides||[]).slice();
   if (d.xcs) { xcSel = +d.xcs; renderView(); return; }
@@ -5442,7 +5452,7 @@ async function xcExport(c){
     await document.fonts.ready;
     const sl = c.slides||[];
     for (let i=0;i<sl.length;i++){
-      host.innerHTML = xcSlide(sl[i], i, sl.length, c.style); const el = host.firstElementChild;
+      host.innerHTML = xcSlide(sl[i], i, sl.length, c.style); const el = host.firstElementChild; xcFit(host);
       // photos as data URLs so the canvas isn't blocked
       for (const ph of $$('[style*="background-image"]', el)) { const m = ph.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/); if (!m || m[1].startsWith('data:')) continue;
         try { const b = await (await fetch(m[1])).blob(); const du = await new Promise(r=>{ const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); ph.style.backgroundImage = `url('${du}')`; } catch {} }
@@ -5520,9 +5530,99 @@ const xcListOrig = viewXCarousels;
 VIEWS.x_carousels = VIEWS.xv_carousels = () => { if (!xcOpen) xcLoadSeed(); const h = xcListOrig(); const left = xcOpen ? [] : xcSeedLeft();
   return left.length ? h.replace('<div class="ww-filters">', `<div class="card pad x-seedcard"><b>🗂️ ${left.length} Weekly Word carousel${left.length===1?'':'s'} ready</b><span class="tiny"> ${left.map(s=>esc(s.title)).join(' · ')}. Written by Claude from Daniel's emails, with gaps for photos.</span><button class="btn primary sm" data-xcseed>Add them</button></div><div class="ww-filters">`) : h; };
 document.addEventListener('click', async e => { const b = e.target.closest('[data-xcseed]'); if (!b) return; b.disabled = true; await xcImportSeed(); });
+// ---- Every design: each Weekly Word carousel shown in all 7 styles, so Daniel can pick the one he likes.
+// The words Claude wrote stay in c.base ({style, slides}); a pick rebuilds c.slides in the new style from it (photos already added are kept).
+const xcBase = c => c.base || {style:c.style, slides:c.slides||[]};
+const xcFirstLine = t => { const f = String(t||'').split('\n')[0].replace(/\*\*/g,''); const m = f.match(/^.+?[.!?…”](?=\s|$)/); const x = (m ? m[0] : f).trim(); return x.length <= 90 ? x : ''; };
+function xcRole(s, i, n){
+  if (i===0) return 'first';
+  if (i===n-1 && ['cta','outnow'].includes(s.lay)) return 'last';
+  if (s.list && !['ingredients','nutrition'].includes(s.lay)) return 'list';
+  if (s.photo || s.hint || xcNeedsPhoto(s)) return 'photo';
+  return 'text';
+}
+function xcConvert(slides, from, to){
+  if (from === to) return (slides||[]).map(s => ({...s}));
+  let num = 0;
+  return (slides||[]).map((s0, i, a) => {
+    const r = xcRole(s0, i, a.length);
+    const s = {k:s0.k||s0.badge||'', lead:s0.lead||'', big:s0.big||(s0.quote?`“${s0.quote}”`:''), body:s0.body||'', list:s0.list||'', hint:s0.hint||'', photo:s0.photo||'', pos:s0.pos||'', cta:s0.cta||'', src:s0.src||'', sub:s0.sub||''};
+    const ph = {photo:s.photo, hint:s.hint, pos:s.pos}, ph2 = {photo:s.photo, hint:s.hint || 'A photo that fits this slide', pos:s.pos};
+    const text = {lay:'text', k:s.k, lead:s.lead, big:s.big, body:s.body, src:s.src};
+    if (r==='last') return {lay:'cta', lead:s.lead, big:s.big, body:s.body, cta:s.cta || 'Link in *bio*', photo:s.photo};
+    if (r==='list') return to==='moves' ? {lay:'checklist', k:s.k, lead:s.big, list:s.list, note:''} : {lay:'list', k:s.k, big:s.big, list:s.list, body:s.body, src:s.src};
+    if (to==='teaser') return {lay:'ifyou', lead: s.k ? s.k.replace(/[.:]$/,'') + '…' : s.lead, big:s.big, sub:'', note: xcFirstLine(s.body), frame: i%2===1, ...ph2};
+    if (to==='story') return r==='text' ? text : {lay: s0.lay==='polaroid' ? 'polaroid' : 'storytop', k:s.k, big:s.big, body:s.body, note:s0.note||'', ...ph2};
+    if (r==='first') return {lay:'cover', k:s.k, lead:s.lead, big:s.big, sub:s.sub, body:s.body, ...ph2};
+    switch (to) {
+      case 'data': return r==='photo' ? {lay:'cover', k:s.k, lead:s.lead, big:s.big, body:s.body, ...ph} : text;
+      case 'recipe': return r==='photo' ? {lay:'step', k:s.k, big:s.big, body:s.body, ...ph} : text;
+      case 'lessons': return {lay:'lesson', num:++num, k:s.k, big:s.big, body:s.body, src:s.src, ...ph2};
+      case 'recap': return r==='photo' ? {lay:'recap', badge:s.k || 'Worked', big:s.big, body:s.body, ...ph} : text;
+      case 'moves': return r==='photo' ? {lay:'move', num:++num, k:s.k, big:s.big, body:s.body, ...ph} : text;
+    }
+    return text;
+  });
+}
+function xcIn(c, to){ // c's words in style `to`, keeping photos already added
+  const b = xcBase(c), out = xcConvert(b.slides, b.style, to), cur = c.slides || [];
+  return out.map((s, i) => cur[i]?.photo ? {...s, photo:cur[i].photo, pos:cur[i].pos||''} : s);
+}
+// Shrink any text block that runs off its slide (only kicks in where it's needed)
+function xcFit(root){
+  for (const cs of (root||document).querySelectorAll('.cs')) {
+    const box = cs.getBoundingClientRect(); if (!box.width) continue; const sc = box.width / 1080;
+    for (const st of cs.querySelectorAll('.cs-stack')) {
+      st.style.zoom = ''; let z = 1;
+      for (let k = 0; k < 10; k++) {
+        const r = st.getBoundingClientRect(), top = (r.top - box.top) / sc, bot = (r.bottom - box.top) / sc;
+        if (top >= 24 && bot <= 1326 && st.scrollWidth <= st.clientWidth + 2) break;
+        z = Math.round((z - .07) * 100) / 100; if (z < .5) break; st.style.zoom = z;
+      }
+    }
+  }
+}
+const xcStyleName = id => (XC_STYLES.find(s=>s.id===id) || {}).name || id;
+function xcCompare(c){
+  const b = xcBase(c), w = S.weeklyword.find(x=>x.id===c.wwId);
+  return `<div class="vhead"><button class="btn sm" data-xcback>‹ Carousels</button><div style="flex:1;min-width:200px"><h2 style="margin:0">${esc(c.title||'Untitled')}</h2>
+      <span class="tiny">${w?`Weekly Word ${w.date?fmtDate(w.date):''} · `:''}The same words in all ${XC_STYLES.length} designs. Pick the one you like most.</span></div>
+      <button class="btn sm" data-xcopen="${c.id}">✎ Edit the picked one</button></div>
+    ${XC_STYLES.map(st => { const sl = xcIn(c, st.id), on = c.picked===st.id;
+      return `<div class="card pad xc-cmp ${on?'on':''}"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:16px">${esc(st.name)}</b>
+          ${st.id===b.style?'<span class="chip">Claude\'s first choice</span>':''}${on?`<span class="chip ok">★ Picked${c.pickedBy?' by '+esc(c.pickedBy):''}</span>`:''}
+          <span class="tiny" style="flex:1;min-width:200px">${esc(st.use)}</span>
+          <button class="btn sm ${on?'':'primary'}" data-xcpk="${st.id}" data-id="${c.id}" ${on?'disabled':''}>${on?'✓ Picked':'★ Pick this design'}</button></div>
+        <div class="xc-strip">${sl.map((s,i)=>`<div class="xc-mini"><div class="xc-scale">${xcSlide(s, i, sl.length, st.id)}</div></div>`).join('')}</div></div>`; }).join('')}`;
+}
+function xcBoard(){
+  const wd = c => (S.weeklyword.find(x=>x.id===c.wwId)||{}).date || '';
+  const list = S.carousels.filter(c=>c.wwId).sort((a,b) => (wd(b)||'').localeCompare(wd(a)||''));
+  const done = list.filter(c=>c.picked).length;
+  return `<p class="muted" style="margin:0 0 12px">Every Weekly Word in all ${XC_STYLES.length} designs. Tap a cover to see every slide, then pick the design you like most. <b>${done} of ${list.length} picked.</b></p>
+    <div class="xc-board">${list.map(c => { const w = wd(c);
+      return `<div class="card xc-brow"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px"><b>${esc(c.title||'Untitled')}</b><span class="tiny">${w?fmtDate(w):''}</span>
+          ${c.picked?`<span class="chip ok">★ ${esc(xcStyleName(c.picked))}</span>`:'<span class="chip">Not picked yet</span>'}<div class="sp"></div><button class="btn sm" data-xccmp="${c.id}">See every slide</button></div>
+        <div class="xc-strip">${XC_STYLES.map(st => { const s0 = xcIn(c, st.id); return `<button class="xc-bopt ${c.picked===st.id?'on':''}" data-xccmp="${c.id}" title="${esc(st.name)}">
+          <div class="xc-mini"><div class="xc-scale">${xcSlide(s0[0]||{}, 0, s0.length||1, st.id)}</div></div><span>${c.picked===st.id?'★ ':''}${esc(st.name)}</span></button>`; }).join('')}</div></div>`; }).join('') || '<div class="card empty">No Weekly Word carousels yet.</div>'}</div>`;
+}
+async function xcPick(c, to){
+  if (c.pickedAt && (c.updatedAt||0) - c.pickedAt > 5000 && !await askConfirm(`Switch "${c.title}" to ${xcStyleName(to)}? Edits made to the ${xcStyleName(c.style)} version are replaced (photos you added stay).`)) return;
+  const now = Date.now();
+  await store.update('carousels', c.id, clean({base: xcBase(c), style:to, slides: xcIn(c, to), picked:to, pickedBy:xMe(), pickedAt:now, updatedAt:now, updatedBy:xMe()}));
+  toast(`★ ${xcStyleName(to)} picked`);
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-xccmp],[data-xcpk]'); if (!t) return; e.preventDefault();
+  if (t.dataset.xccmp) { xcCmp = t.dataset.xccmp; xcOpen = ''; if (!S.view.includes('carousels')) { S.view = sideOf(S.view)==='verus' ? 'xv_carousels' : 'x_carousels'; setHash(S.view); renderShell(); } renderView(); window.scrollTo(0,0); return; }
+  const c = xcCar(t.dataset.id); if (!c) return; t.disabled = true; await xcPick(c, t.dataset.xcpk); renderView();
+});
+{ const h0 = XH.x_carousels; XH.x_carousels = XH.xv_carousels = v => { if (h0) h0(v); requestAnimationFrame(() => xcFit(v)); }; }
+
 window.xc = {importSeed: xcImportSeed, loadSeed: xcLoadSeed,
   ww: () => S.weeklyword.map(w => ({id:w.id, date:w.date, title:w.title, text:w.text, status:w.status, gmailId:w.gmailId||'', carousels:(w.carousels||w.ideas||[])})),
-  list: () => S.carousels.map(c => ({id:c.id, title:c.title, wwId:c.wwId, seedKey:c.seedKey})),
+  list: () => S.carousels.map(c => ({id:c.id, title:c.title, wwId:c.wwId, seedKey:c.seedKey, style:c.style, picked:c.picked||''})),
+  convert: (slides, from, to) => xcConvert(slides, from, to), fit: xcFit,
   // add carousels Claude wrote: [{wwId, title, style, slides, caption, key}] (skips any key already in)
   add: async arr => { let n = 0; for (const c of arr) { if (c.key && S.carousels.some(x=>x.seedKey===c.key)) continue;
     await store.add('carousels', {title:c.title, style:c.style||'story', slides:(c.slides||[]).slice(0,10), caption:c.caption||'', status:'draft', wwId:c.wwId||'', seedKey:c.key||'', createdBy:'Claude', createdAt:Date.now(), updatedAt:Date.now()});
