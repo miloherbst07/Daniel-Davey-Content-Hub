@@ -5341,6 +5341,7 @@ const XC_TOPIC = {
   food:/protein|meal|food|eat|breakfast|lunch|dinner|snack|carb|fibre|fiber|calori|recipe|porridge|oat|yog|fruit|veg|kitchen|cook|hydrat|drink|water|caffeine|coffee|alcohol|sugar|nutri|fuel|diet|plate|portion|supplement|creatine|shop|fridge|takeaway/g,
   sport:/train|gym|session|match|game|pitch|season|athlete|player|team|sport|run|race|strength|muscle|exercise|workout|injur|fitness|compet|coach|county|club|squad|gaa|rugby/g,
   plan:/plan|week|routine|habit|schedul|prep|goal|system|track|consisten|calendar|organis|organiz|diary|list|structure/g };
+const XC_USED = new Map();
 function xcAuto(sl, ix, seed, W, H, needDaniel){
   const t = [sl.hint, sl.k, sl.big, sl.lead, sl.sub, sl.body, sl.badge].join(' ').toLowerCase();
   let g = 'talk', best = 0;
@@ -5354,7 +5355,12 @@ function xcAuto(sl, ix, seed, W, H, needDaniel){
   const by = {}; pool.slice().sort((a, b) => xcHash(s + a[0]) - xcHash(s + b[0])).forEach(p => (by[p[7]] = by[p[7]] || []).push(p));
   const shoots = Object.keys(by).sort((a, b) => xcHash(s + a) - xcHash(s + b)), perm = [];
   for (let r = 0; perm.length < pool.length; r++) shoots.forEach(k => by[k][r] && perm.push(by[k][r]));
-  const p = perm[ix % perm.length];
+  // one photo per slide across the carousel: keep this slide's earlier pick, skip photos other slides already use
+  const memo = XC_USED.get(s) || new Map(); XC_USED.set(s, memo);
+  const taken = new Set([...memo].filter(([k]) => k !== ix).map(([, f]) => f));
+  let p = memo.has(ix) && perm.find(q => q[0] === memo.get(ix) && !taken.has(q[0]));
+  if (!p) p = perm.slice(ix % perm.length).concat(perm).find(q => !taken.has(q[0])) || perm[ix % perm.length];
+  memo.set(ix, p[0]);
   return {src: XC_A + 'ph/' + p[0], w:p[2], h:p[3], fx:p[4], fy:p[5], auto:true};
 }
 // background for a W×H box: a library photo is placed so the face sits at `ty` of the box height
