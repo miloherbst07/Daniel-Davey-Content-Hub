@@ -1051,6 +1051,15 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .st-recipe.l-list .cs-li{color:#0A1618;border-color:rgba(10,22,24,.15)}.st-recipe.l-list .cs-big{color:#0A1618}.st-recipe.l-list .cs-big .t{color:#0f8a74}.st-recipe.l-list .cs-vp{filter:invert(1) brightness(.3)}
 .st-recipe.l-list .cs-kickbar{color:#0f8a74}.st-recipe.l-list .cs-kickbar::before{background:#0f8a74}
 
+/* photo space under the words */
+.cs-slot{position:absolute;z-index:3;border:3px dashed rgba(33,216,185,.55);border-radius:22px;background:rgba(33,216,185,.05) repeating-linear-gradient(135deg,transparent 0 22px,rgba(242,244,241,.025) 22px 44px);display:flex;align-items:center;justify-content:center;text-align:center;color:#21D8B9}
+.cs-slot>div{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:80%}
+.cs-slot b{font:800 34px/1 Manrope,sans-serif;letter-spacing:.22em}
+.cs-slot span{font:500 26px/1.35 Manrope,sans-serif;color:rgba(242,244,241,.6)}
+.cs-slot.dark{border-color:rgba(15,138,116,.6);background:rgba(15,138,116,.06) repeating-linear-gradient(135deg,transparent 0 22px,rgba(10,22,24,.03) 22px 44px);color:#0f8a74}
+.cs-slot.dark span{color:rgba(10,22,24,.55)}
+.cs-slotph{z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+
 </style>
 </head>
 <body>
@@ -5313,9 +5322,9 @@ const XC_STYLES = [
    lays:['cover','move','quote','checklist','outnow']},
 ];
 const XC_LAYS = {
-  cover:{n:'Cover', f:['k','lead','big','sub','body','photo','note']}, stat:{n:'Big numbers', f:['k','big','stats','body','src']},
-  bars:{n:'Number + bar', f:['k','big','stats','body','src']}, list:{n:'Numbered list', f:['k','big','list','body','src']},
-  text:{n:'Text', f:['k','lead','big','body','src']}, photo:{n:'Full photo', f:['lead','big','sub','photo','note']},
+  cover:{n:'Cover', f:['k','lead','big','sub','body','photo','note']}, stat:{n:'Big numbers', f:['k','big','stats','body','src','photo']},
+  bars:{n:'Number + bar', f:['k','big','stats','body','src','photo']}, list:{n:'Numbered list', f:['k','big','list','body','src','photo']},
+  text:{n:'Text', f:['k','lead','big','body','src','photo']}, photo:{n:'Full photo', f:['lead','big','sub','photo','note']},
   cta:{n:'Call to action', f:['lead','big','body','cta','photo']}, ifyou:{n:'"If you…" (photo + paper note)', f:['lead','big','sub','photo','frame','note']},
   outnow:{n:'Out now (episode card)', f:['lead','big','photo','note']}, storytop:{n:'Photo top + story', f:['k','big','body','photo']},
   polaroid:{n:'Polaroid photo', f:['big','body','photo','note']}, ingredients:{n:'Ingredients', f:['k','big','list','photo']},
@@ -5383,6 +5392,10 @@ const xcScrim = (from, solid = 62) => `<i class="cs-scrim" style="top:${from}px;
 const xcFade = (top, h) => `<i class="cs-scrim" style="top:${top}px;height:${h}px;bottom:auto;background:linear-gradient(180deg,rgba(10,22,24,0),#0A1618 92%)"></i>`;
 const xcLogo = (cls = '') => `<img class="cs-vp ${cls}" src="${XC_A}tex/vpw.svg" alt="">`;
 const xcChip = t => t ? `<div class="cs-chip">${esc(t)}</div>` : '';
+// A photo space under the words: Daniel's own photo once one is added, otherwise a clear "PHOTO HERE" box with what goes there.
+const XC_CAM = '<svg viewBox="0 0 48 40" width="64" height="54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 12h9l4-6h14l4 6h9v24H4z"/><circle cx="24" cy="22" r="8"/></svg>';
+const xcSlot = (sl, ix, seed, x, y, w, h, dark) => sl.photo ? `<div class="cs-ph cs-slotph" style="${xcBox(x, y, w, h, 'border-radius:22px')}${xcBg(sl, ix, seed, w, h, .34, false)}"></div>`
+  : `<div class="cs-slot ${dark?'dark':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div>${XC_CAM}<b>PHOTO HERE</b>${sl.hint?`<span>${esc(sl.hint)}</span>`:''}</div></div>`;
 const xcFoot = (ix, n) => `<div class="cs-foot"><img src="${XC_A}tex/vpw.svg" alt=""><span>${String(ix+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span></div>`;
 const xcPhoto = (sl, cls='') => `<div class="cs-ph ${cls}" style="${xcBg(sl, 0, '', 1080, 1350)}"></div>`; // kept for older callers
 const xcPaper = (txt, cls='') => xcStrip(txt, 'p' + txt);
@@ -5415,16 +5428,16 @@ function xcSlide(sl, ix, n, style, seed){
         ${sl.k?`<div class="cs-eyebrow">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-bottom="110" style="left:72px;right:72px;bottom:110px">${lead()}${big('teal xl fitw')}${sub?`<div class="cs-lead">${xcTeal(sl.sub)}</div>`:''}${body('mute')}</div>`;
       h += xcLogo(); break;
     case 'photo': h = `${P(0, 0, 1080, 1350, {ty:.3})}${xcScrim(520)}${XC_TOP}${XC_GRAIN}${xcLogo()}<div class="cs-stack" data-bottom="${sl.note?290:90}" style="left:64px;right:64px;bottom:${sl.note?290:90}px">${lead()}${big('xl2')}${sub}</div>${xcStrip(sl.note, sd)}`; break;
-    case 'stat': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="1150" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>${stats('grid')}${body('mute')}</div>${src}${xcFoot(ix, n)}`; break;
-    case 'bars': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="1150" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>
-      ${xcPipe(sl.stats).map(([v,u,l])=>`<div class="cs-bar"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv">${esc(v||'')}<small>${esc(u||'')}</small></div><div class="cs-track"><i style="width:${Math.min(100,Math.max(8,parseFloat(String(v).replace(/[^\d.]/g,''))||50))}%"></i></div></div>`).join('')}${body('mute')}</div>${src}${xcFoot(ix, n)}`; break;
+    case 'stat': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="800" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>${stats('grid')}${body('mute')}</div>${xcSlot(sl, ix, seed, 72, 840, 936, sl.src?320:370)}${src}${xcFoot(ix, n)}`; break;
+    case 'bars': h = `${dataBg}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="170" data-lim="800" style="left:72px;right:72px;top:170px">${big('serif')}<i class="cs-rule"></i>
+      ${xcPipe(sl.stats).map(([v,u,l])=>`<div class="cs-bar"><div class="cs-sl">${esc(l||'')}</div><div class="cs-sv">${esc(v||'')}<small>${esc(u||'')}</small></div><div class="cs-track"><i style="width:${Math.min(100,Math.max(8,parseFloat(String(v).replace(/[^\d.]/g,''))||50))}%"></i></div></div>`).join('')}${body('mute')}</div>${xcSlot(sl, ix, seed, 72, 840, 936, sl.src?320:370)}${src}${xcFoot(ix, n)}`; break;
     case 'list': h = `${style==='data'||style==='lessons'?dataBg:XC_TEX+xcGlow(.45)}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}${style==='data'?'':xcLogo()}
-      <div class="cs-stack" data-top="${sl.k?170:150}" data-lim="1160" style="left:72px;right:72px;top:${sl.k?170:150}px">${big(style==='data'?'serif':'md')}
-      <div class="cs-list">${xcPipe(sl.list).map((p,i)=>p.length>1?`<div class="cs-li tbl"><span>${xcTeal(p[1])}</span><b>${esc(p[0])}</b></div>`:`<div class="cs-li"><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(p[0])}</span></div>`).join('')}</div>${body('mute')}</div>${src}${style==='data'?xcFoot(ix, n):''}`; break;
+      <div class="cs-stack" data-top="${sl.k?170:150}" data-lim="${style==='data'?810:830}" style="left:72px;right:72px;top:${sl.k?170:150}px">${big(style==='data'?'serif':'md')}
+      <div class="cs-list">${xcPipe(sl.list).map((p,i)=>p.length>1?`<div class="cs-li tbl"><span>${xcTeal(p[1])}</span><b>${esc(p[0])}</b></div>`:`<div class="cs-li"><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(p[0])}</span></div>`).join('')}</div>${body('mute')}</div>${xcSlot(sl, ix, seed, 72, 860, 936, style==='data'?(sl.src?300:350):410, style==='recipe')}${src}${style==='data'?xcFoot(ix, n):''}`; break;
     case 'text':
-      if (style === 'story') h = `${xcGlow(.8)}${XC_GRAIN}${XC_TOP}${xcLogo()}<div class="cs-stack" data-top="230" data-lim="1290" style="left:60px;right:60px;top:230px">${lead('lg')}${big('w xl2')}${body('story')}</div>`;
-      else if (style === 'recipe') h = `<i class="cs-paperbg"></i>${xcLogo('dark')}${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}<div class="cs-stack mid" style="left:72px;right:72px">${lead()}${big('md')}${body()}</div>${src}${xcFoot(ix, n)}`;
-      else h = `${style==='data'?dataBg:XC_TEX+xcGlow(.5)}${XC_GRAIN}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}${style==='data'?'':xcLogo()}<div class="cs-stack mid" style="left:72px;right:72px">${lead()}${big('md')}${body(style==='data'?'mute':'')}</div>${src}${style==='data'?xcFoot(ix, n):''}`;
+      if (style === 'story') h = `${xcGlow(.8)}${XC_GRAIN}${XC_TOP}${xcLogo()}<div class="cs-stack" data-top="170" data-lim="730" style="left:60px;right:60px;top:170px">${lead('lg')}${big('w xl2')}${body('story')}</div>${xcSlot(sl, ix, seed, 60, 770, 960, 500)}`;
+      else if (style === 'recipe') h = `<i class="cs-paperbg"></i>${xcLogo('dark')}${sl.k?`<div class="cs-pill dark">${esc(sl.k)}</div>`:''}<div class="cs-stack" data-top="200" data-lim="720" style="left:72px;right:72px;top:200px">${lead()}${big('md')}${body()}</div>${xcSlot(sl, ix, seed, 72, 760, 936, sl.src?400:450, true)}${src}${xcFoot(ix, n)}`;
+      else h = `${style==='data'?dataBg:XC_TEX+xcGlow(.5)}${XC_GRAIN}${kick?`<div class="cs-kickbar">${esc(sl.k)}</div>`:''}${style==='data'?'':xcLogo()}<div class="cs-stack" data-top="170" data-lim="730" style="left:72px;right:72px;top:170px">${lead()}${big('md')}${body(style==='data'?'mute':'')}</div>${xcSlot(sl, ix, seed, 72, 770, 936, style==='data'?(sl.src?380:430):480)}${src}${style==='data'?xcFoot(ix, n):''}`;
       break;
     case 'cta': h = `${xcGlow(.9)}${XC_GRAIN}<img class="cs-wordmark" src="${XC_A}tex/verus-logo-white.svg" alt="">
       <div class="cs-stack" data-top="200" data-lim="650" style="left:64px;right:64px;top:200px">${lead()}${big('w lg')}${body('story')}</div>
@@ -5462,7 +5475,7 @@ function xcSlide(sl, ix, n, style, seed){
       ${XC_TOP}${XC_GRAIN}${xcLogo()}${xcChip(sl.k)}<div class="cs-stack" data-top="230" data-lim="${sl.quote?960:1290}" style="left:56px;right:470px;top:230px">${lead()}${big('w lg')}</div>
       ${sl.quote?`<div class="cs-quote"><p>“${xcTeal(sl.quote)}”</p>${sl.who?`<span>${esc(sl.who)}</span>`:''}</div>`:''}`; break;
     case 'checklist': h = `<i class="cs-radial"></i>${XC_TEX}${XC_GRAIN}${xcLogo()}${xcChip(sl.k)}
-      <div class="cs-stack" data-top="170" data-lim="${sl.note?1080:1290}" style="left:64px;right:64px;top:170px">${lead()}<div class="cs-check">${xcLines(sl.list).map((t,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(t)}</span></div>`).join('')}</div></div>${xcStrip(sl.note, sd, 1120, 46)}`; break;
+      <div class="cs-stack" data-top="170" data-lim="830" style="left:64px;right:64px;top:170px">${lead()}<div class="cs-check">${xcLines(sl.list).map((t,i)=>`<div><b>${String(i+1).padStart(2,'0')}</b><span>${xcTeal(t)}</span></div>`).join('')}</div></div>${xcSlot(sl, ix, seed, 64, 870, 952, sl.note?220:400)}${xcStrip(sl.note, sd, 1120, 46)}`; break;
     default: h = `${XC_TEX}<div class="cs-stack mid" style="left:72px;right:72px">${big('md')}${body()}</div>`;
   }
   return `<div class="cs st-${style} l-${L}" data-ix="${ix}">${h}</div>`;
@@ -5516,11 +5529,11 @@ function xcEditor(c){
       <button class="btn" data-xccmp="${c.id}">🎨 Every design</button><button class="btn" data-xcexp>⬇ Export PNGs</button><button class="btn sm ghost" data-xcdel>Delete</button></div>
     ${w?`<p class="tiny" style="margin:-6px 0 10px">From the Weekly Word of ${w.date?fmtDate(w.date):'—'} · <a href="#" data-act="nav" data-v="word">open it</a></p>`:''}
     <div class="xc-ed">
-      <div class="xc-rail">${sl.map((s,i)=>`<div class="xc-th ${i===xcSel?'on':''}" data-xcs="${i}"><div class="xc-scale">${xcSlide(s,i,sl.length,c.style,c.id)}</div><span>${i+1}${xcNeedsPhoto(s)&&!s.photo?' 📷':''}</span></div>`).join('')}
+      <div class="xc-rail">${sl.map((s,i)=>`<div class="xc-th ${i===xcSel?'on':''}" data-xcs="${i}"><div class="xc-scale">${xcSlide(s,i,sl.length,c.style,c.id)}</div><span>${i+1}${(xcNeedsPhoto(s)||s.hint)&&!s.photo?' 📷':''}</span></div>`).join('')}
         ${sl.length<10?`<button class="btn sm" data-xcadd>＋ Slide</button>`:'<p class="tiny">10 slides max</p>'}</div>
       <div class="xc-stage"><div class="xc-big"><div class="xc-scale">${xcSlide(cur, xcSel, sl.length, c.style, c.id)}</div></div>
         <div class="row" style="justify-content:center;gap:6px;margin-top:8px"><button class="btn sm" data-xcmv="-1" ${xcSel?'':'disabled'}>‹ Move</button><button class="btn sm" data-xcdup>Duplicate</button><button class="btn sm ghost" data-xcrm>Remove</button><button class="btn sm" data-xcmv="1" ${xcSel<sl.length-1?'':'disabled'}>Move ›</button></div></div>
-      <div class="xc-form card pad"><div class="field"><label class="f">Layout</label><select class="xc-in" data-f="lay">${Object.entries(XC_LAYS).map(([k,l])=>`<option value="${k}" ${k===cur.lay?'selected':''} ${st.lays.includes(k)?'':'class="other"'}>${st.lays.includes(k)?'':'· '}${esc(l.n)}</option>`).join('')}</select></div>
+      <div class="xc-form card pad">${cur.goal?`<p class="tiny" style="margin:0 0 8px;color:#21D8B9"><b>Slide goal:</b> ${esc(cur.goal)}</p>`:''}${cur.hint&&!cur.photo?`<p class="tiny" style="margin:0 0 8px">📷 <b>Photo here:</b> ${esc(cur.hint)}</p>`:''}<div class="field"><label class="f">Layout</label><select class="xc-in" data-f="lay">${Object.entries(XC_LAYS).map(([k,l])=>`<option value="${k}" ${k===cur.lay?'selected':''} ${st.lays.includes(k)?'':'class="other"'}>${st.lays.includes(k)?'':'· '}${esc(l.n)}</option>`).join('')}</select></div>
         ${lay.f.map(fld).join('')}</div>
     </div>
     <div class="card pad" style="margin-top:14px"><div class="row" style="align-items:center"><h3 style="margin:0">Caption</h3><div class="sp"></div><button class="btn sm ghost" data-xccapq>✦ Caption prompt for Claude</button><button class="btn sm ghost" data-xccapc>Copy</button>
@@ -5686,7 +5699,7 @@ function xcRole(s, i, n){
   if (s.photo || s.hint || xcNeedsPhoto(s)) return 'photo';
   return 'text';
 }
-function xcConvert(slides, from, to){ let k = 0; return xcConvert0(slides, from, to).map(x => ['move','lesson'].includes(x.lay) ? {...x, num: ++k} : x); }
+function xcConvert(slides, from, to){ let k = 0; return xcConvert0(slides, from, to).map((x, i) => { if (slides?.[i]?.goal) x = {...x, goal: slides[i].goal}; return ['move','lesson'].includes(x.lay) ? {...x, num: ++k} : x; }); }
 function xcConvert0(slides, from, to){
   if (from === to) return (slides||[]).map((s, i, a) => xcPhotoUp({...s}, i, a.length, to));
   let num = 0;
@@ -5793,6 +5806,14 @@ window.xc = {importSeed: xcImportSeed, loadSeed: xcLoadSeed,
   list: () => S.carousels.map(c => ({id:c.id, title:c.title, wwId:c.wwId, seedKey:c.seedKey, style:c.style, picked:c.picked||''})),
   convert: (slides, from, to) => xcConvert(slides, from, to), fit: xcFit, slide: xcSlide, styles: XC_STYLES,
   // add carousels Claude wrote: [{wwId, title, style, slides, caption, key}] (skips any key already in)
+  // Claude's rewrites: [{id, slides}] -> new words kept as the base; a picked design is re-made from them, photos stay. Undo: xc.unrewrite()
+  rewrite: async arr => { let n = 0; for (const r of arr) { const c = S.carousels.find(x=>x.id===r.id); if (!c || !r.slides?.length) continue;
+    const now = Date.now(), b = xcBase(c), sl = r.slides.slice(0,10), u = {prevSlides: c.slides||[], prevBase: c.base||null, rewrittenAt: now, updatedAt: now, updatedBy: 'Claude'};
+    if (c.picked || c.base) { u.base = {style: b.style, slides: sl}; const out = xcConvert(sl, b.style, c.style), cur = c.slides||[]; u.slides = out.map((s,i) => cur[i]?.photo ? {...s, photo:cur[i].photo, pos:cur[i].pos||''} : s); }
+    else u.slides = sl;
+    await store.update('carousels', c.id, clean(u)); n++; } return n; },
+  unrewrite: async () => { let n = 0; for (const c of S.carousels.filter(x=>x.rewrittenAt && x.prevSlides)) { await store.update('carousels', c.id, clean({slides: c.prevSlides, base: c.prevBase || null, rewrittenAt: 0, updatedAt: Date.now()})); n++; } return n; },
+  get: id => S.carousels.find(x=>x.id===id),
   add: async arr => { let n = 0; for (const c of arr) { if (c.key && S.carousels.some(x=>x.seedKey===c.key)) continue;
     await store.add('carousels', {title:c.title, style:c.style||'story', slides:(c.slides||[]).slice(0,10), caption:c.caption||'', status:'draft', wwId:c.wwId||'', seedKey:c.key||'', createdBy:'Claude', createdAt:Date.now(), updatedAt:Date.now()});
     if (c.wwId) { const w = S.weeklyword.find(x=>x.id===c.wwId); if (w && (w.status||'not')==='not') await store.update('weeklyword', w.id, {status:'created'}); } n++; } return n; }};
