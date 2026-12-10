@@ -5705,11 +5705,12 @@ function xcConvert0(slides, from, to){
   let num = 0;
   return (slides||[]).map((s0, i, a) => {
     const r = xcRole(s0, i, a.length);
-    const s = {k:s0.k||s0.badge||'', lead:s0.lead||'', big:s0.big||(s0.quote?`“${s0.quote}”`:''), body:s0.body||'', list:s0.list||'', hint:s0.hint||'', photo:s0.photo||'', pos:s0.pos||'', cta:s0.cta||'', src:s0.src||'', sub:s0.sub||''};
+    const stl = (s0.stats && !s0.list && to!=='data' && i>0) ? xcPipe(s0.stats).map(([v,u,l]) => [v,u].filter(Boolean).join(' ') + (l ? (/^[×x%]$/.test(u||'') ? ' ' : ' — ') + l : '')).join('\n') : '';
+    const s = {k:s0.k||s0.badge||'', lead:s0.lead||'', big:s0.big||(s0.quote?`“${s0.quote}”`:''), body:s0.body||'', list:s0.list||stl, hint:s0.hint||'', photo:s0.photo||'', pos:s0.pos||'', cta:s0.cta||'', src:s0.src||'', sub:s0.sub||''};
     const ph = {photo:s.photo, hint:s.hint, pos:s.pos}, ph2 = {photo:s.photo, hint:s.hint || 'A photo that fits this slide', pos:s.pos};
     const text = xcPhotoUp({lay:'text', k:s.k, lead:s.lead, big:s.big, body:s.body, src:s.src, hint:s.hint, photo:s.photo, pos:s.pos}, i, a.length, to);
     if (r==='last') return {lay:'cta', lead:s.lead, big:s.big, body:s.body, cta:s.cta || 'Link in *bio*', photo:s.photo};
-    if (r==='list') return to==='moves' ? {lay:'checklist', k:s.k, lead:s.big, list:s.list, note:''} : {lay:'list', k:s.k, big:s.big, list:s.list, body:s.body, src:s.src};
+    if (r==='list' || stl) return to==='moves' ? {lay:'checklist', k:s.k, lead:s.big, list:s.list, note:''} : {lay:'list', k:s.k, big:s.big, list:s.list, body:s.body, src:s.src};
     if (to==='teaser') return {lay:'ifyou', lead: s.k ? s.k.replace(/[.:]$/,'') + '…' : s.lead, big:s.big, sub:'', note: xcFirstLine(s.body, 64), ...ph2};
     if (to==='story') return r==='text' ? text : {lay: s0.lay==='polaroid' ? 'polaroid' : 'storytop', k:s.k, big:s.big, body:s.body, note:s0.note||'', ...ph2};
     if (r==='first') return {lay:'cover', k:s.k, lead:s.lead, big:s.big, sub:s.sub, body:s.body, ...ph2};
