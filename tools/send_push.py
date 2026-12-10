@@ -85,9 +85,9 @@ def main():
                     continue
                 titles = ', '.join(t.get('title', '') for t in mine[:3]) + ('…' if len(mine) > 3 else '')
                 if slot == 'mon':
-                    send(name, 'week', 'This week in the Content Hub', f'{len(mine)} job{"s" if len(mine) != 1 else ""}: {titles}' if mine else 'No jobs yet: add them in This week.', 'beta/#x_week', 'week')
+                    send(name, 'week', 'This week in the Content Hub', f'{len(mine)} job{"s" if len(mine) != 1 else ""}: {titles}' if mine else 'No jobs yet: add them in This week.', '#x_week', 'week')
                 else:
-                    send(name, 'week', 'Still open this week', f'{len(mine)} left: {titles}', 'beta/#x_week', 'week')
+                    send(name, 'week', 'Still open this week', f'{len(mine)} left: {titles}', '#x_week', 'week')
             if not dry:
                 db.collection('pushlog').document(log_id).set({'at': now_ms, 'slot': slot})
             print('weekly', slot, 'done')
