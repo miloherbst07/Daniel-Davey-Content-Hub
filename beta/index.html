@@ -917,6 +917,7 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .x-mentions{display:flex;gap:4px;flex-wrap:wrap}.x-mentions button{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
 .x-push{margin-bottom:14px}.x-pushk{display:flex;flex-direction:column;gap:4px;margin-top:10px}
 .chk-line{display:flex;gap:8px;align-items:center;font-size:13px}
+.x-seedcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;border-color:var(--mint)}
 
 /* ---------- carousel slides: 1080×1350, scaled by the container's --s ---------- */
 .xc-mini,.xc-th,.xc-big{position:relative;overflow:hidden;border-radius:10px;background:#0A1618;flex:none}
@@ -996,6 +997,7 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .st-recipe.cs{background:#F2F4F1;color:#13221f}.st-recipe .cs-body{color:#33433f}.st-recipe .cs-shade.topfade{background:linear-gradient(180deg,rgba(242,244,241,0) 30%,rgba(242,244,241,.7) 52%,#F2F4F1 64%)}
 .st-recipe .cs-ingr>div,.st-recipe .cs-ntab>div{border-color:rgba(19,34,31,.12)}.st-recipe .cs-adds{background:rgba(19,34,31,.06)}.st-recipe .t,.st-recipe .cs-k,.st-recipe .cs-ingr b,.st-recipe .cs-ntab b{color:#0f8a74}
 .st-recipe .cs-pg{color:#5d6d69}
+.cs-ph.full.gap,.cs-ph.top.gap{place-items:start center}.cs-ph.full.gap>div{margin-top:22%}.cs-ph.top.gap>div{margin-top:24%}
 
 </style>
 </head>
@@ -5261,7 +5263,7 @@ const XC_LAYS = {
   bars:{n:'Number + bar', f:['k','big','stats','body','src']}, list:{n:'Numbered list', f:['k','big','list','body','src']},
   text:{n:'Text', f:['k','lead','big','body','src']}, photo:{n:'Full photo', f:['lead','big','sub','photo','note']},
   cta:{n:'Call to action', f:['lead','big','body','cta','photo']}, ifyou:{n:'"If you…" (photo + paper note)', f:['lead','big','sub','photo','frame','note']},
-  outnow:{n:'Out now (episode card)', f:['lead','big','photo','note']}, storytop:{n:'Photo top + story', f:['big','body','photo']},
+  outnow:{n:'Out now (episode card)', f:['lead','big','photo','note']}, storytop:{n:'Photo top + story', f:['k','big','body','photo']},
   polaroid:{n:'Polaroid photo', f:['big','body','photo','note']}, ingredients:{n:'Ingredients', f:['k','big','list','photo']},
   step:{n:'Recipe step', f:['k','big','body','adds','photo']}, nutrition:{n:'Nutrition table', f:['k','big','list','body','photo']},
   lesson:{n:'Lesson (big number)', f:['num','k','big','body','src','photo']}, recap:{n:'Worked / caught me out', f:['badge','big','body','stats','next','photo']},
@@ -5297,7 +5299,7 @@ function xcSlide(sl, ix, n, style){
     case 'ifyou': h = sl.frame ? `<div class="cs-blur" style="${sl.photo?`background-image:url('${esc(sl.photo)}')`:''}"></div>${xcPhoto(sl,'frame')}` : `${xcPhoto(sl,'full')}<div class="cs-shade bottom"></div>`;
       h += `${xcLogo()}<div class="cs-stack ify">${lead}${big}${sub}</div>${xcPaper(sl.note||'…this podcast is for you.')}`; break;
     case 'outnow': h = `<div class="cs-blur dark"></div>${xcLogo()}<div class="cs-stack top">${lead||'<div class="cs-lead">…then this podcast is for you.</div>'}${big||'<div class="cs-big"><span class="t">OUT NOW</span></div>'}</div>${xcPhoto(sl,'card')}<div class="cs-plat">on the Verus Performance<br><b><i class="yt">▶</i> YOUTUBE</b> &amp; <b><i class="sp">●</i> SPOTIFY</b></div>${xcPaper(sl.note||'Learn more about Verus Performance → link in bio')}`; break;
-    case 'storytop': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-stack low">${big}${body}</div>`; break;
+    case 'storytop': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div>${xcLogo()}<div class="cs-stack low">${k}${big}${body}</div>`; break;
     case 'polaroid': h = `${xcLogo()}${xcPhoto(sl,'pola')}${sl.note?`<div class="cs-marker">${xcTeal(sl.note)}</div>`:''}<div class="cs-stack low">${big}${body}</div>`; break;
     case 'ingredients': h = `${xcPhoto(sl,'top short')}<div class="cs-shade topfade"></div><div class="cs-stack low">${k}${big}<div class="cs-ingr">${xcPipe(sl.list).map(([a,b])=>`<div><b>${esc(b!=null?a:'')}</b><span>${xcTeal(b!=null?b:a)}</span></div>`).join('')}</div></div>${pg}`; break;
     case 'step': h = `${xcPhoto(sl,'top')}<div class="cs-shade topfade"></div><div class="cs-stack low">${k}${big}${body}${sl.adds?`<div class="cs-adds"><div class="cs-k sm">What it adds</div><div class="cs-addg">${xcPipe(sl.adds).map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b||'')}</b></div>`).join('')}</div></div>`:''}</div>${pg}`; break;
@@ -5420,6 +5422,16 @@ const xPostAfterOrig = xPostAfter;
 xPostAfter = async (data, id) => { await xPostAfterOrig(data, id); if (data.carouselId) { const c = xcCar(data.carouselId); if (c && c.postId !== id) await store.update('carousels', c.id, {postId:id}); } };
 
 // ---- export: each slide → PNG at 1080×1350 (html-to-image, loaded only when needed)
+let xcFontsCSS = null;
+async function xcFontCSS(){ // Google Fonts CSS with every font file inlined, so the PNG uses the real brand fonts
+  if (xcFontsCSS) return xcFontsCSS;
+  const href = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].map(l=>l.href).pop(); if (!href) return '';
+  let css = await (await fetch(href)).text();
+  const blocks = css.split('/* ').filter(b => b.startsWith('latin */')).map(b => '/* ' + b); if (blocks.length) css = blocks.join('\n'); // latin only: smaller
+  const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))];
+  await Promise.all(urls.map(async u => { try { const b = await (await fetch(u)).blob(); const du = await new Promise(r=>{ const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); css = css.split(u).join(du); } catch {} }));
+  return xcFontsCSS = css;
+}
 async function xcExport(c){
   toast('Making the PNGs…');
   let lib; try { lib = await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm'); } catch(e) { return toast("Couldn't load the exporter: "+e.message, 'err'); }
@@ -5433,7 +5445,7 @@ async function xcExport(c){
       for (const ph of $$('[style*="background-image"]', el)) { const m = ph.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/); if (!m || m[1].startsWith('data:')) continue;
         try { const b = await (await fetch(m[1])).blob(); const du = await new Promise(r=>{ const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); ph.style.backgroundImage = `url('${du}')`; } catch {} }
       await new Promise(r=>setTimeout(r,120));
-      const png = await lib.toPng(el, {width:1080, height:1350, pixelRatio:1, cacheBust:true});
+      const png = await lib.toPng(el, {width:1080, height:1350, pixelRatio:1, cacheBust:true, fontEmbedCSS: await xcFontCSS(), skipFonts:false});
       const a = document.createElement('a'); a.href = png; a.download = `${xSlug(c.title||'carousel')} - Slide ${String(i+1).padStart(2,'0')}.png`; document.body.appendChild(a); a.click(); a.remove();
       await new Promise(r=>setTimeout(r,350));
     }
@@ -5485,6 +5497,28 @@ Reply with ONLY JSON: {"title":"…","slides":[{"lay":"…","k":"…","lead":"�
 TEXT:
 ${text}`;
 }
+
+// ---- Weekly Word carousels Claude wrote (beta/ww-carousels.json): a card on Carousels adds any not yet in the hub
+let xcSeed = null, xcSeedBusy = false;
+async function xcLoadSeed(){ if (xcSeed || xcSeedBusy) return; xcSeedBusy = true; try { const r = await fetch('beta/ww-carousels.json', {cache:'no-cache'}); xcSeed = r.ok ? await r.json() : []; } catch { xcSeed = []; } if (S.view.includes('carousels')) renderView(); }
+const xcSeedLeft = () => (xcSeed||[]).filter(s => !S.carousels.some(c=>c.seedKey===s.key));
+async function xcImportSeed(){
+  let n = 0;
+  for (const s of xcSeedLeft()) {
+    let w = S.weeklyword.find(x => (s.gmailId && x.gmailId===s.gmailId) || x.date===s.wwDate);
+    let wid = w?.id;
+    if (!wid) wid = await store.add('weeklyword', {date:s.wwDate, title:s.wwTitle, text:`Weekly Word: ${s.wwWord||''} (full email in Gmail)`, status:'created', gmailId:s.gmailId||'', createdBy:'Gmail sync', createdAt:Date.now()});
+    else if ((w.status||'not')==='not') await store.update('weeklyword', wid, {status:'created'});
+    await store.add('carousels', {title:s.title, style:s.style, slides:s.slides.slice(0,10), caption:s.caption||'', status:'draft', wwId:wid, seedKey:s.key, createdBy:'Claude', createdAt:Date.now(), updatedAt:Date.now()});
+    n++;
+  }
+  toast(`${n} Weekly Word carousel${n===1?'':'s'} added`);
+}
+const xcListOrig = viewXCarousels;
+VIEWS.x_carousels = VIEWS.xv_carousels = () => { if (!xcOpen) xcLoadSeed(); const h = xcListOrig(); const left = xcOpen ? [] : xcSeedLeft();
+  return left.length ? h.replace('<div class="ww-filters">', `<div class="card pad x-seedcard"><b>🗂️ ${left.length} Weekly Word carousel${left.length===1?'':'s'} ready</b><span class="tiny"> ${left.map(s=>esc(s.title)).join(' · ')}. Written by Claude from Daniel's emails, with gaps for photos.</span><button class="btn primary sm" data-xcseed>Add them</button></div><div class="ww-filters">`) : h; };
+document.addEventListener('click', async e => { const b = e.target.closest('[data-xcseed]'); if (!b) return; b.disabled = true; await xcImportSeed(); });
+window.xc = {importSeed: xcImportSeed, loadSeed: xcLoadSeed};
 
 /* ---- 50-yt.js ---- */
 // ---------- YouTube space (home pane): one channel (VERUS, carries Daniel's videos too) ----------
