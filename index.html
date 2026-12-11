@@ -1059,6 +1059,110 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .cs-slot.dark span{color:rgba(10,22,24,.55)}
 .cs-slotph{z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 
+
+/* ===== Spaces 2026-12-11: one site, clear panes like the Éanna calendar ===== */
+.sp-home{min-height:100vh;padding:clamp(24px,5vw,60px) clamp(16px,5vw,64px);position:relative;overflow:hidden}
+.sp-home:before{content:"";position:absolute;right:-15vw;top:-25vw;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(33,216,185,.22),transparent);pointer-events:none}
+.sp-home:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;-webkit-mask:linear-gradient(#000,transparent 75%);mask:linear-gradient(#000,transparent 75%);pointer-events:none}
+.sp-hh{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:0 0 24px}
+.sp-hh .who{display:flex;align-items:center;gap:12px}
+.sp-hh .who img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
+.sp-hh p{margin:0 0 4px;color:var(--ink3);font-weight:600;font-size:14px}
+.sp-hh h1{margin:0;font-size:clamp(32px,4.5vw,48px);letter-spacing:-.02em;color:var(--ink)}
+.sp-panes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1240px}
+.sp-pane{position:relative;text-align:left;border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px;min-height:220px;display:flex;flex-direction:column;gap:10px;color:var(--ink);font:inherit;cursor:pointer;
+  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.sp-pane:hover{transform:translateY(-3px);border-color:rgba(33,216,185,.6)}
+.sp-pane:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.sp-art{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:rgba(33,216,185,.08);border:1px solid rgba(33,216,185,.22)}
+.sp-art svg{width:34px;height:34px}
+.sp-nm{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sp-sb{color:var(--ink2);font-size:14px;line-height:1.4}
+.sp-ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.sp-ls span{font-size:12px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.sp-go{position:absolute;top:22px;right:22px;font-weight:700;font-size:13px;color:var(--mint)}
+.sp-cnt{position:absolute;top:50px;right:22px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(244,184,96,.16);color:#F4B860}
+.sp-foot{position:relative;z-index:1;color:var(--ink3);font-size:12px;margin-top:18px}
+@media (max-width:980px){.sp-panes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sp-panes{grid-template-columns:1fr}.sp-pane{min-height:0}.sp-cnt{position:static;align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){.sp-pane{transition:none}}
+
+/* sidebar */
+.sp-back{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink2);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:left;margin:0 4px 10px}
+.sp-back:hover{color:var(--mint)}
+.sp-sph{display:flex;align-items:center;gap:10px;margin:0 6px 12px;cursor:pointer}
+.sp-sph .sp-art{width:38px;height:38px;border-radius:11px}.sp-sph .sp-art svg{width:22px;height:22px}
+.sp-sph b{font-size:16px;font-weight:800}
+.sb-nav.sp-sub{padding-left:38px;font-size:13px}
+@media (max-width:900px){.sp-back{margin:0 6px 0 0;flex:none;white-space:nowrap}.sp-sph{display:none}.sb-nav.sp-sub{padding-left:11px}}
+
+/* account switch */
+.sp-acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.sp-acct .seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sp-acct .seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:34px}
+.sp-acct .seg button.on{background:var(--ink);color:#0A1618}
+.sp-acct .seg button.on[data-acct=d]{background:#F4B860}.sp-acct .seg button.on[data-acct=v]{background:var(--mint)}
+.sp-acct .seg button:disabled{opacity:.35;cursor:not-allowed}
+.sp-acct .tiny{color:var(--ink3)}
+.sp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.sp-dot.d{background:#F4B860}.sp-dot.v{background:var(--mint)}.sp-dot.c{background:linear-gradient(90deg,#F4B860 50%,#21D8B9 50%)}
+.sp-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sp-pill.d{background:rgba(244,184,96,.16);color:#F4B860}.sp-pill.v{background:rgba(33,216,185,.14);color:var(--mint)}.sp-pill.c{background:linear-gradient(90deg,rgba(244,184,96,.2) 50%,rgba(33,216,185,.2) 50%);color:var(--ink)}
+
+/* merged calendar */
+.sp-calh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.sp-calh h2{margin:0 auto 0 0;font-size:24px}
+.sp-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink3);margin:0 0 12px}
+.sp-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sp-cal .h{font-size:12px;color:var(--ink3);font-weight:700;padding:0 4px}
+.sp-day{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;min-height:120px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.sp-day.out{opacity:.4}.sp-day.today{box-shadow:inset 0 0 0 2px var(--mint)}
+.sp-day .n{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink3)}
+.sp-day .n button{border:0;background:none;color:var(--ink3);font-size:16px;line-height:1;cursor:pointer;padding:0 4px;border-radius:6px}
+.sp-day .n button:hover{color:var(--mint);background:rgba(33,216,185,.1)}
+.sp-it{border:0;text-align:left;font:inherit;font-size:12px;line-height:1.3;color:var(--ink);border-radius:8px;padding:5px 7px;background:rgba(255,255,255,.06);border-left:4px solid var(--mint);cursor:pointer}
+.sp-it.d{border-left-color:#F4B860}.sp-it.c{border-left:0;box-shadow:inset 4px 0 0 #F4B860,inset 8px 0 0 #21D8B9;padding-left:12px}
+.sp-it .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-it .s{display:block;color:var(--ink3);font-size:11px}
+.sp-it:hover{background:rgba(255,255,255,.1)}
+@media (max-width:760px){.sp-cal{grid-template-columns:1fr}.sp-cal .h{display:none}.sp-day{min-height:0}.sp-day.empty{display:none}}
+
+/* cards, lists */
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sp-card{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sp-card h3{margin:0;font-size:15.5px;line-height:1.3}
+.sp-card p{margin:0}
+.sp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-link{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;background:rgba(0,0,0,.15);cursor:pointer;color:var(--ink);font-family:inherit;text-align:left;width:100%}
+.sp-link:hover{border-color:rgba(33,216,185,.5)}
+.sp-link .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-link .v{color:var(--ink3);white-space:nowrap}
+.sp-ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.sp-ov{grid-template-columns:1fr}}
+.sp-ban{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border:1px solid rgba(33,216,185,.3);background:linear-gradient(90deg,rgba(33,216,185,.14),rgba(33,216,185,.03));border-radius:16px;padding:14px 18px;margin:0 0 14px;cursor:pointer}
+.sp-ban b{font-size:17px}
+.sp-ul{list-style:none;margin:0;padding:0}
+.sp-ul li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.sp-ul li:last-child{border:0}
+.sp-ul .dt{color:var(--ink3);font-size:12px;white-space:nowrap;min-width:52px}
+.sp-big{display:flex;gap:18px;flex-wrap:wrap}.sp-big div{font-size:13px;color:var(--ink3)}.sp-big b{display:block;font-size:22px;color:var(--ink)}
+.sp-add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto auto;gap:8px;align-items:end;margin:0 0 16px}
+@media (max-width:760px){.sp-add{grid-template-columns:1fr}}
+.sp-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.sp-tools input[type=search]{flex:1;min-width:200px;max-width:380px}
+.sp-ed{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:rgba(255,255,255,.03)}
+.sp-ed .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.sp-ed .seg button{border:1px solid var(--line);background:none;color:var(--ink2);font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:8px 12px;cursor:pointer}
+.sp-ed .seg button.on.d{background:#F4B860;border-color:#F4B860;color:#0A1618}.sp-ed .seg button.on.v{background:var(--mint);border-color:var(--mint);color:#0A1618}
+.sp-ed .seg button:disabled:not(.on){opacity:.4;cursor:not-allowed}
+.sp-ed label.tk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.sp-ed label.tk input{width:18px;height:18px;accent-color:var(--mint)}
+.sp-rpick{display:flex;flex-direction:column;gap:6px}
+.sp-rpick .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sp-rpick .chips span{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;border:1px solid rgba(33,216,185,.35);border-radius:999px;padding:3px 4px 3px 10px}
+.sp-rpick .chips button{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:14px}
+.sp-help h3{margin:18px 0 6px}.sp-help p,.sp-help li{color:var(--ink2);max-width:70ch;line-height:1.55}
+
 </style>
 </head>
 <body>
@@ -1240,7 +1344,7 @@ function compressImage(file, max, quality) {
 }
 
 // ---------- stores ----------
-const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms','cjobs','reviews','wtasks','bites','photos','carousels','pushSubs'];
+const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms','cjobs','reviews','wtasks','bites','photos','carousels','pushSubs','insp'];
 
 const idb = {
   _db:null, mem:new Map(),
@@ -1294,8 +1398,8 @@ class FirebaseStore {
 // ---------- app state ----------
 let store = null;
 const S = {
-  settings:null, followers:[], messages:[], cjobs:[], reviews:[], wtasks:[], bites:[], photos:[], carousels:[], pushSubs:[], cjob:'', cscr:'', cpap:'', crv:0, cres:'', cedit:'', ccmp:false, vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
-  me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^(?:[vcy]|x|xv)_[a-z]+$/.test(h) || h==='ytsoon') ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
+  settings:null, followers:[], messages:[], cjobs:[], reviews:[], wtasks:[], bites:[], photos:[], carousels:[], pushSubs:[], insp:[], cjob:'', cscr:'', cpap:'', crv:0, cres:'', cedit:'', ccmp:false, vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
+  me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^(?:[vcys]|x|xv)_[a-z]+$/.test(h) || h==='ytsoon') ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
   cal:{ month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: todayISO() },
   idf:{ q:'', series:'', showScheduled:false, review:'all', who:(()=>{ try{ return localStorage.getItem('verus_idwho')||'all'; }catch{ return 'all'; } })() },
   ytwho:(()=>{ try{ return localStorage.getItem('verus_ytwho')||'all'; }catch{ return 'all'; } })(),
@@ -2825,7 +2929,7 @@ function openVPost(p={}){
     if (!data.title) { $('#vp-err',m).textContent = 'Give it a title first.'; return; }
     if (data.status==='Posted' && !d.postedAt) data.postedAt = Date.now();
     if (isNew) { data.createdAt = Date.now(); data.createdBy = S.me.name; data.version = data.version || 1; if (d.ideaId) data.ideaId = d.ideaId; if (d.crossFrom) data.crossFrom = d.crossFrom; if (d.researchId) data.researchId = d.researchId; if (d.cjobId) data.cjobId = d.cjobId;
-      const id = await store.add('vposts', data); if (d.ideaId) await store.update('videas', d.ideaId, {postId:id}); if (d.researchId) await store.update('vresearch', d.researchId, {postId:id}); if (d.cjobId) await store.update('cjobs', d.cjobId, {vpostId:id}); }
+      const id = await store.add('vposts', data); d._newId = id; if (d.ideaId) await store.update('videas', d.ideaId, {postId:id}); if (d.researchId) await store.update('vresearch', d.researchId, {postId:id}); if (d.cjobId) await store.update('cjobs', d.cjobId, {vpostId:id}); }
     else await store.update('vposts', d.id, data);
     try { xVPostAfter(d, data, extra); } catch(e) { console.error(e); }
     closeModal(true); toast(extra.status ? `Sent for approval · Daniel and Gemma will see it in For approval` : 'Saved');
@@ -6198,6 +6302,384 @@ document.addEventListener('click', async e => {
   } catch(err) { console.error(err); toast('Couldn\'t change notifications: '+err.message, 'err'); }
 });
 document.addEventListener('change', async e => { const c = e.target.closest('[data-xpk]'); if (!c) return; await saveSettings(s => { s.pushPrefs ??= {}; s.pushPrefs[xMe()] = {...(s.pushPrefs[xMe()]||{}), [c.dataset.xpk]: c.checked}; }); });
+
+// =====================================================================
+// SPACES (2026-12-11): one site for Daniel Davey + VERUS Performance, split into clear panes like
+// the Éanna Media Calendar. Account switch (All / Daniel / VERUS), "Post on" + Collab on every post
+// (a collab post gets a twin on the other account so each account's stats sync keeps matching its
+// own post), Library › Research linked both ways to posts, Library › Inspiration (links play here),
+// Google Drive videos play inside the hub.
+// Data is unchanged: Daniel = posts/ideas/…, VERUS = vposts/videas/…; nothing is migrated.
+// =====================================================================
+const SP_ICON = {
+  content:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="15" r="1.5" fill="#F4B860" stroke="none"/><circle cx="13" cy="15" r="1.5" fill="#21D8B9" stroke="none"/></svg>',
+  create:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/><path d="M8 9.5v5l4-2.5z" fill="#F4B860" stroke="none"/></svg>',
+  library:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 5l3.8 1-3.6 14-3.8-1" stroke="#F4B860"/></svg>',
+  results:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="M5 9l5-4 4 3 6-5" stroke="#F4B860"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#FF0000"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+  team:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3" stroke="#F4B860"/><path d="M2.5 19c1-3 3-4.5 5.5-4.5S12.5 16 13.5 19M11 19c1-3 2.5-4.5 5-4.5s4.5 1.5 5.5 4.5"/></svg>'};
+// item: [label, icon, keys] · keys.a = page for "All" (or the only page), keys.d / keys.v = Daniel / VERUS versions
+const SPACES = [
+  {id:'content', nm:'Content', sb:'Plan and post for Daniel, VERUS or both', it:[
+    ['Overview','⌂',{a:'s_over'}], ['Calendar','▦',{a:'s_cal', d:'calendar', v:'v_calendar'}], ['This week','☑',{d:'x_week', v:'xv_week'}],
+    ['Ideas','✦',{d:'ideas', v:'v_ideas'}], ['Filming days','🎥',{d:'filming', v:'v_film'}], ['Approvals','◷',{a:'v_approval'}]]},
+  {id:'create', nm:'Create', sb:'Make the videos, carousels and emails', it:[
+    ['VP Creation','✦',{a:'c_pipeline'}], ['Carousels','🗂',{d:'x_carousels', v:'xv_carousels'}], ['Weekly Word','✉',{a:'word'}], ['Send in','⇪',{a:'v_send'}], ['Paper → video','❒',{a:'v_flow'}]]},
+  {id:'library', nm:'Library', sb:'Every video, paper, idea link, photo and sound, linked, with stats', it:[
+    ['Videos','▤',{a:'library'}], ['Research','📄',{a:'s_res'}], ['Inspiration','✧',{a:'s_insp'}], ['Reviews','◷',{a:'x_reviews'}],
+    ['Photos','🖼',{d:'x_photos', v:'xv_photos'}], ['Soundbites','🎙',{a:'x_bites'}], ['Footage','🎞',{a:'x_footage'}], ['Music','♪',{a:'x_music'}]]},
+  {id:'results', nm:'Stats', sb:'What worked, per account and together', it:[
+    ['Stats','▲',{d:'stats', v:'v_stats'}], ['Weekly review','◷',{a:'weekly'}]]},
+  {id:'youtube', nm:'YouTube', sb:'One channel: VERUS, with Daniel\'s videos', it:[
+    ['Videos','▶',{a:'y_board'}], ['Upload calendar','▦',{a:'y_cal'}], ['Structure','☰',{a:'y_struct'}], ['Thumbnails','🖼',{a:'y_thumbs'}], ['Channel stats','▲',{a:'y_stats'}]]},
+  {id:'team', nm:'Team', sb:'Chat, rules, playbooks, settings and how it all works', it:[
+    ['Chat','💬',{a:'chat'}], ['Rules & styles','☰',{a:'v_rules'}], ['Topic playbooks','📘',{a:'xv_playbook'}], ['How this works','?',{a:'s_help'}], ['Settings','⚙',{d:'settings', v:'v_settings'}]]}];
+const SP_AWARE = new Set(['s_over','s_cal','s_res','s_insp']); // pages that show All / Daniel / VERUS together
+let spAcct = (() => { try { return localStorage.getItem('verus_acct') || 'all'; } catch { return 'all'; } })();
+const spSetAcct = a => { spAcct = a; try { localStorage.setItem('verus_acct', a); } catch {} };
+const spHas = k => !!VIEWS[k];
+// which space + item a view belongs to (sub-pages like v_drop or plan count as their group)
+const SP_EXTRA = {v_research:['library','Research'], v_chat:['team','Chat'], youtube:['youtube','Videos']};
+function spFind(view){
+  const keys = [view, typeof groupOf==='function' ? groupOf(view) : view, String(view).startsWith('c_') ? 'c_pipeline' : ''];
+  for (const k of keys) for (const sp of SPACES) for (const it of sp.it) { const o = it[2]; if (o.a===k||o.d===k||o.v===k) return {sp, it, which: o.d===k?'d':o.v===k?'v':'a'}; }
+  const x = SP_EXTRA[view]; if (x) { const sp = SPACES.find(s=>s.id===x[0]), it = sp.it.find(i=>i[0]===x[1]); return {sp, it, which:'a'}; }
+  return null;
+}
+function spKey(it, acct=spAcct){
+  const o = it[2];
+  if (acct==='d' && o.d && spHas(o.d)) return o.d;
+  if (acct==='v' && o.v && spHas(o.v)) return o.v;
+  if (o.a && spHas(o.a)) return o.a;
+  return (o.d && spHas(o.d)) ? o.d : o.v;
+}
+const spItems = sp => sp.it.filter(it => [it[2].a,it[2].d,it[2].v].some(k => k && spHas(k)));
+const spGo = v => { S.view = v; setHash(v); closeModal(false,true); renderShell(); renderView(); window.scrollTo(0,0); };
+
+// ---------- home: pick a space ----------
+function spCount(id){
+  try {
+    if (id==='content') { const n = vMyApprovals(); return n ? `${n} to approve` : ''; }
+    if (id==='create') { const n = (S.cjobs||[]).filter(j=>!['done','posted','archived'].includes(j.stage)).length; return n ? `${n} in progress` : ''; }
+    if (id==='library') { const n = (S.insp||[]).filter(x => x.at > (+localStorage.getItem('verus_insp_seen')||0) && x.by !== xMe()).length; return n ? `${n} new inspiration` : ''; }
+    if (id==='team') { const n = typeof xUnread==='function' ? xUnread('everyone') : 0; return n ? `${n} new messages` : ''; }
+  } catch {}
+  return '';
+}
+VIEWS.home = () => `<div class="sp-home"><div class="sp-hh"><div class="who"><img src="daniel.jpg" alt="" onerror="this.remove()"><div><p>Daniel Davey + VERUS Performance</p><h1>Pick a space</h1></div></div></div>
+  <div class="sp-panes">${SPACES.map(sp => { const c = spCount(sp.id), its = spItems(sp);
+    return `<button class="sp-pane" data-act="nav" data-v="${spKey(its[0])}"><span class="sp-go">Open →</span>${c?`<span class="sp-cnt">${esc(c)}</span>`:''}<span class="sp-art">${SP_ICON[sp.id]}</span><span class="sp-nm">${esc(sp.nm)}</span><span class="sp-sb">${esc(sp.sb)}</span><span class="sp-ls">${its.map(i=>`<span>${esc(i[0])}</span>`).join('')}</span></button>`; }).join('')}</div>
+  <p class="sp-foot">Signed in as ${esc(S.me?.name||'')}</p></div>`;
+
+// ---------- sidebar per space + account switch ----------
+const spShellOrig = renderShell;
+renderShell = function(){
+  spShellOrig();
+  if (sideOf(S.view)==='home') return;
+  const f = spFind(S.view); if (!f) return;
+  const foot = $('#sbar .sb-foot')?.outerHTML || '';
+  const createSub = f.sp.id==='create' && String(S.view).startsWith('c_') && typeof cNavItems==='function' ? cNavItems(cGroup(S.view)).replace(/class="sb-nav/g, 'class="sb-nav sp-sub') : '';
+  const badge = k => { const n = k==='v_approval' ? vMyApprovals() : k==='v_send' ? vSendWaiting() : k==='stats' ? S.posts.filter(statsDue).length : (typeof xBadge==='function' ? xBadge(k) : 0); return n ? `<span class="badge">${n}</span>` : ''; };
+  $('#sbar').innerHTML = `<button class="sp-back" data-act="nav" data-v="home">‹ All spaces</button>
+    <div class="sp-sph" data-act="nav" data-v="home"><span class="sp-art">${SP_ICON[f.sp.id]}</span><b>${esc(f.sp.nm)}</b></div>`
+    + spItems(f.sp).map(it => { const k = it===f.it ? S.view : spKey(it); const on = it===f.it;
+        return `<button class="sb-nav ${on?'on':''}" data-act="nav" data-v="${on && f.sp.id==='create' && String(S.view).startsWith('c_') ? 'c_pipeline' : k}"><i aria-hidden="true">${it[1]}</i>${esc(it[0])}${badge(spKey(it))}</button>` + (on ? createSub : ''); }).join('')
+    + foot;
+  // account switch above the page
+  const o = f.it[2], paired = o.d || o.v, aware = SP_AWARE.has(S.view);
+  const cur = aware ? spAcct : f.which==='a' ? spAcct : f.which;
+  const sw = (paired || aware) ? `<div class="sp-acct"><div class="seg" role="group" aria-label="Account">
+      <button data-acct="all" class="${cur==='all'?'on':''}" ${o.a?'':'disabled title="This page is per account"'}>All</button>
+      <button data-acct="d" class="${cur==='d'?'on':''}"><span class="sp-dot d"></span>Daniel Davey</button>
+      <button data-acct="v" class="${cur==='v'?'on':''}"><span class="sp-dot v"></span>VERUS</button></div>
+      ${!o.a ? `<span class="tiny">This page is per account</span>` : ''}</div>` : '';
+  const sub = $('#subtabs');
+  if (f.sp.id==='library' && (typeof groupOf==='function' ? groupOf(S.view) : '')==='library') sub.innerHTML = '';
+  sub.insertAdjacentHTML('afterbegin', sw);
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acct]'); if (!b || b.disabled || !b.closest('.sp-acct')) return;
+  const f = spFind(S.view); spSetAcct(b.dataset.acct); if (!f) return;
+  const k = spKey(f.it, b.dataset.acct); if (k===S.view) { renderShell(); renderView(); } else spGo(k);
+});
+
+// ---------- merged posts ----------
+const spViews = p => { let t = 0, any = false; for (const s of Object.values(p.stats||{})) if (s && s.views!=null && s.views!=='') { t += +s.views; any = true; } return any ? t : null; };
+const spDStatus = s => ({'Posted':'Posted','Scheduled':'Scheduled','To film':'To film','Making':'Edited','For approval':'Edited','Changes asked':'Edited'})[s] || 'To film';
+const spVStatus = s => ({'Posted':'Posted','Scheduled':'Scheduled','To film':'To film','Edited':'Making'})[s] || 'Idea';
+const spHasStats = p => Object.values(p?.stats||{}).some(s => s && Object.values(s).some(v => v!=null && v!==''));
+// one list of everything on the calendar; a collab pair (twins, or the same Instagram link on both) shows once
+function spMerged(){
+  const out = [], seen = new Set();
+  const dp = S.posts.filter(p => p.date && p.source!=='manual' && !p.mergedInto);
+  const vp = S.vposts.filter(p => p.date);
+  const vByLink = new Map(); vp.forEach(p => postLinks(p).forEach(l => l && vByLink.set(l, p)));
+  for (const p of dp) {
+    let tw = p.collabTwin && vp.find(x=>x.id===p.collabTwin);
+    if (!tw) for (const l of postLinks(p)) { if (l && vByLink.has(l)) { tw = vByLink.get(l); break; } }
+    if (tw) { seen.add(tw.id); out.push({a:'c', d:p, v:tw, date:p.date, title:p.title||tw.title, status:p.status, format:p.format||tw.format, time:p.time||(tw.slot==='PM'?'18:00':'08:30')}); }
+    else out.push({a:'d', d:p, date:p.date, title:p.title, status:p.status, format:p.format, time:p.time||''});
+  }
+  for (const p of vp) if (!seen.has(p.id)) {
+    const tw = p.collabTwin && S.posts.find(x=>x.id===p.collabTwin);
+    if (tw) continue; // shown through the Daniel post above
+    out.push({a: p.collab ? 'c' : 'v', v:p, date:p.date, title: vHideFor(p) ? 'Hidden until the call' : (p.title||'Untitled'), status:p.status, format:p.format, time: p.slot==='PM'?'18:00':'08:30'});
+  }
+  return out.sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+}
+const spShow = x => spAcct==='all' || x.a===spAcct || x.a==='c';
+const spLbl = a => a==='c' ? 'Daniel + VERUS' : a==='d' ? 'Daniel' : 'VERUS';
+const spPill = a => `<span class="sp-pill ${a}">${spLbl(a)}</span>`;
+function spOpen(x){ if (x.d && spAcct!=='v') openPostEditor(x.d); else if (x.v) openVPost(x.v); else openPostEditor(x.d); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-spopen]'); if (!t) return;
+  const [c, id] = t.dataset.spopen.split(':');
+  if (c==='d') { const p = S.posts.find(x=>x.id===id); if (p) openPostEditor(p); }
+  else { const p = S.vposts.find(x=>x.id===id); if (p) openVPost(p); }
+});
+function spOpenAttr(x){ return x.d && (spAcct!=='v' || !x.v) ? `d:${x.d.id}` : `v:${x.v.id}`; }
+function spNewPost(date){
+  if (spAcct==='d') return openPostEditor({date});
+  if (spAcct==='v') return openVPost({date});
+  const m = openModal(`<div class="mh"><h3>New post${date?' · '+esc(fmtDay(date)):''}</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb"><p class="muted" style="margin-top:0">Which account is it for? You can tick Collab inside the post to put it on both.</p>
+    <div class="row" style="gap:10px"><button class="btn" id="sp-nd"><span class="sp-dot d"></span>Daniel Davey</button><button class="btn" id="sp-nv"><span class="sp-dot v"></span>VERUS Performance</button></div></div>`, {small:true});
+  $('#sp-nd',m).onclick = () => { closeModal(false,true); openPostEditor({date}); };
+  $('#sp-nv',m).onclick = () => { closeModal(false,true); openVPost({date}); };
+}
+
+// ---------- Content › Overview ----------
+let spCalMonth = null;
+VIEWS.s_over = function(){
+  const all = spMerged().filter(spShow), t = todayISO();
+  const next = all.filter(x => x.date>=t && x.status!=='Posted');
+  const week = all.filter(x => x.date>=t && x.date<=iso(addDays(parseISO(t),7)));
+  const me = S.me?.name, need = [];
+  if (isApprover()) S.vposts.filter(p => ['Script approval','For approval'].includes(p.status) && (p.approvals||{})[me]!=='ok').forEach(p => need.push({k:'Approve', t:p.title, go:'v_approval'}));
+  S.vposts.filter(p => p.status==='Changes asked' && (p.createdBy===me || p.cutBy===me)).forEach(p => need.push({k:'Changes', t:p.title, open:`v:${p.id}`}));
+  if (typeof xNoFile==='function') { const nf = S.posts.filter(xNoFile).length; if (nf) need.push({k:'Files', t:`${nf} posted video${nf>1?'s have':' has'} no final file yet`, go:'library'}); }
+  try { if (vSendWaiting()) need.push({k:'Send in', t:'This week\'s drop or paper is still to come', go:'v_send'}); } catch {}
+  const mon = t.slice(0,7), inMon = all.filter(x => x.date.slice(0,7)===mon);
+  const sum = (list, side) => list.reduce((a,x) => a + (spViews(side==='d'?x.d||{}:x.v||{})||0), 0);
+  const dV = sum(inMon.filter(x=>x.d),'d'), vV = sum(inMon.filter(x=>x.v),'v');
+  const n0 = next[0];
+  return `${n0 ? `<div class="sp-ban" data-spopen="${spOpenAttr(n0)}"><span class="sp-pill v">Next up</span><b>${esc(fmtDay(n0.date))} · ${esc(n0.title)}</b>${spPill(n0.a)}<span class="tiny">${esc(n0.status||'')}${next[1]?` · then ${esc(fmtDay(next[1].date))}: ${esc(next[1].title)}`:''}</span></div>` : ''}
+  <div class="sp-ov">
+    <div class="sp-card"><h3>What needs you, ${esc(me||'')}</h3>${need.length ? `<ul class="sp-ul">${need.slice(0,8).map(n=>`<li ${n.go?`data-act="nav" data-v="${n.go}"`:`data-spopen="${n.open}"`}><span class="sp-pill v">${esc(n.k)}</span>${esc(n.t||'')}</li>`).join('')}</ul>` : '<p class="muted">Nothing waiting for you. 🎉</p>'}</div>
+    <div class="sp-card"><h3>Next 7 days</h3>${week.length ? `<ul class="sp-ul">${week.slice(0,9).map(x=>`<li data-spopen="${spOpenAttr(x)}"><span class="dt">${esc(fmtDay(x.date))}</span><span style="flex:1">${esc(x.title)}</span><span class="sp-dot ${x.a}"></span></li>`).join('')}</ul>` : '<p class="muted">Nothing planned in the next 7 days.</p>'}
+      <button class="btn sm" data-act="nav" data-v="s_cal" style="align-self:flex-start">Open the calendar</button></div>
+    <div class="sp-card"><h3>This month so far</h3><div class="sp-big"><div><b>${inMon.filter(x=>x.status==='Posted').length}</b>posted</div>${spAcct!=='v'?`<div><b>${fmtNum(dV)}</b>Daniel views</div>`:''}${spAcct!=='d'?`<div><b>${fmtNum(vV)}</b>VERUS views</div>`:''}</div>
+      <p class="tiny">Views come from the stats sync. A collab post counts on both accounts.</p></div>
+  </div>`;
+};
+
+// ---------- Content › Calendar (All) ----------
+VIEWS.s_cal = function(){
+  const now = new Date(); if (!spCalMonth) spCalMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  const m0 = spCalMonth, y = m0.getFullYear(), mo = m0.getMonth(), t = todayISO();
+  const start = addDays(m0, -((m0.getDay()+6)%7)), last = new Date(y, mo+1, 0), end = addDays(last, 6-((last.getDay()+6)%7));
+  const list = spMerged().filter(spShow), by = {}; list.forEach(x => (by[x.date] ??= []).push(x));
+  let cells = '';
+  for (let d = start; d <= end; d = addDays(d,1)) { const ds = iso(d), its = by[ds]||[];
+    cells += `<div class="sp-day ${d.getMonth()!==mo?'out':''} ${ds===t?'today':''} ${its.length?'':'empty'}"><div class="n"><span>${VDAYS[(d.getDay()+6)%7]} ${d.getDate()}</span><button data-spnew="${ds}" aria-label="New post on ${esc(ds)}">＋</button></div>
+      ${its.map(x => { const v = x.a==='c' ? [spViews(x.d||{}), spViews(x.v||{})].filter(n=>n!=null) : [spViews(x.d||x.v)].filter(n=>n!=null);
+        return `<button class="sp-it ${x.a}" data-spopen="${spOpenAttr(x)}" title="${esc(x.title)}"><span class="tt">${esc(x.title)}</span><span class="s">${esc(x.format==='carousel'?'Carousel':'Reel')} · ${esc(x.status||'')}${v.length?' · '+v.map(fmtNum).join(' + ')+' views':''}</span></button>`; }).join('')}</div>`; }
+  const label = m0.toLocaleDateString('en-IE', {month:'long', year:'numeric'});
+  return `<div class="sp-calh"><h2>${esc(label)}</h2><button class="btn sm" data-spmon="-1" aria-label="Previous month">‹</button><button class="btn sm" data-spmon="0">Today</button><button class="btn sm" data-spmon="1" aria-label="Next month">›</button><button class="btn primary" data-spnew="">＋ Post</button></div>
+    <div class="sp-leg"><span><span class="sp-dot d"></span>Daniel Davey</span><span><span class="sp-dot v"></span>VERUS Performance</span><span><span class="sp-dot c"></span>Collab (on both)</span><span>${list.filter(x=>x.date.slice(0,7)===iso(m0).slice(0,7)).length} posts this month</span><span>Tap a post to open it. Day and week views: pick Daniel or VERUS above.</span></div>
+    <div class="sp-cal">${VDAYS.map(d=>`<div class="h">${d}</div>`).join('')}${cells}</div>`;
+};
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-spmon]'); if (m) { const d = +m.dataset.spmon, n = new Date(); spCalMonth = d ? new Date(spCalMonth.getFullYear(), spCalMonth.getMonth()+d, 1) : new Date(n.getFullYear(), n.getMonth(), 1); renderView(); return; }
+  const n = e.target.closest('[data-spnew]'); if (n) { spNewPost(n.dataset.spnew || todayISO()); }
+});
+
+// ---------- "Post on" + Collab + linked research in both post editors ----------
+let spMove = null, spPending = null; // {coll, id, twin}: a post being moved to the other account (kept on the new editor until it's saved)
+function spResPicker(ids){
+  const opts = S.vresearch.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  return `<div class="field sp-rpick"><label class="f">Linked research <span class="tiny">(papers from Library › Research this post is built on)</span></label>
+    <div class="chips">${ids.map(id => { const r = S.vresearch.find(x=>x.id===id); return r ? `<span data-rid="${esc(id)}">📄 ${esc(r.title)}<button type="button" data-rrm="${esc(id)}" aria-label="Unlink">✕</button></span>` : ''; }).join('')}</div>
+    <select class="sp-radd"><option value="">＋ Link a paper…</option>${opts.filter(r=>!ids.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('')}</select></div>`;
+}
+function spEditorBlock(m, side, d, isNew){
+  m._spMove = spMove; spMove = null;
+  const locked = !isNew && (d.status==='Posted' || spHasStats(d));
+  const twin = d.collabTwin && (side==='d' ? S.vposts : S.posts).find(x=>x.id===d.collabTwin);
+  const box = document.createElement('div'); box.className = 'sp-ed';
+  box.innerHTML = `<div class="row" style="gap:10px;align-items:center"><b style="font-size:14px">Post on</b><div class="seg">
+      <button type="button" class="d ${side==='d'?'on':''}" data-pon="d" ${side!=='d'&&locked?'disabled':''}>Daniel Davey</button>
+      <button type="button" class="v ${side==='v'?'on':''}" data-pon="v" ${side!=='v'&&locked?'disabled':''}>VERUS Performance</button></div>
+      ${locked?'<span class="tiny">Posted posts stay on their account so the stats keep syncing</span>':''}</div>
+    <label class="tk"><input type="checkbox" class="sp-collab" ${d.collab?'checked':''}> Collab post: on both accounts (shows on both calendars and counts in both accounts' stats)</label>
+    ${twin ? `<p class="tiny" style="margin:6px 0 0">Twin on ${side==='d'?'VERUS':'Daniel'}'s calendar: ${esc(twin.title||'')}${spHasStats(twin)?' · has its own stats':''}</p>` : ''}
+    <div class="sp-rbox" style="margin-top:10px"></div>`;
+  $('.mb', m)?.prepend(box);
+  m._spRes = Array.isArray(d.researchIds) ? d.researchIds.slice() : (d.researchId ? [d.researchId] : []);
+  const drawR = () => { const rb = $('.sp-rbox',box); rb.innerHTML = spResPicker(m._spRes);
+    $$('[data-rrm]',rb).forEach(b => b.onclick = () => { m._spRes = m._spRes.filter(x=>x!==b.dataset.rrm); drawR(); });
+    $('.sp-radd',rb).onchange = e => { if (e.target.value) { m._spRes.push(e.target.value); drawR(); } }; };
+  drawR();
+  $$('[data-pon]',box).forEach(b => b.onclick = () => { if (b.dataset.pon===side || b.disabled) return;
+    const g = id => $(id,m)?.value ?? '';
+    if (side==='d') { const tm = g('#pe-time');
+      const nd = {title:g('#pe-title').trim()||d.title||'', date:g('#pe-date')||d.date||'', format:d.format||'reel', notes:g('#pe-notes')||d.notes||'', caption:g('#pe-caption')||d.caption||'',
+        insp:g('#pe-insp')||d.insp||'', videoLink:g('#pe-drive')||d.driveLink||'', collab:$('.sp-collab',box).checked, researchIds:m._spRes, slot: tm && tm>='15' ? 'PM' : 'AM', status: spVStatus(d.status), topic:1};
+      spMove = isNew ? null : {coll:'posts', id:d.id, twin:d.collabTwin||''}; closeModal(false,true); openVPost(nd); }
+    else { const nd = {title:g('#vp-title').trim()||d.title||'', date:g('#vp-date')||d.date||'', time: g('#vp-slot')==='PM' ? '18:00' : '08:30', format:g('#vp-format')||d.format||'reel', notes:g('#vp-notes')||d.notes||'',
+        caption:g('#vp-cap')||d.caption||'', insp:g('#vp-insp')||d.insp||'', driveLink:g('#vp-link')||d.videoLink||'', collab:$('.sp-collab',box).checked, researchIds:m._spRes,
+        status: spDStatus(d.status), platforms:['ig'], funnelId:S.settings.funnels[0]?.id||'', typeId:'', link:'', stats:{}, source:'calendar'};
+      spMove = isNew ? null : {coll:'vposts', id:d.id, twin:d.collabTwin||''}; closeModal(false,true); openPostEditor(nd); }
+    toast(isNew ? 'Switched account' : 'Moving it: save to finish (the old copy is removed then)'); });
+  // Drive links play here
+  const lk = $(side==='d' ? '#pe-drive' : '#vp-link', m);
+  if (lk) { const pl = document.createElement('div'); lk.after(pl); const draw = () => { pl.innerHTML = vembHTML(lk.value.trim(), 'Plays the Drive file right here'); }; lk.addEventListener('input', draw); draw(); }
+}
+async function spCollabAfter(coll, id, data){
+  if (!id) return;
+  const other = coll==='posts' ? 'vposts' : 'posts', olist = () => other==='posts' ? S.posts : S.vposts;
+  const tw = data.collabTwin && olist().find(x=>x.id===data.collabTwin);
+  if (data.collab) {
+    if (!tw) {
+      const base = {title:data.title||'', date:data.date||'', format:data.format||'reel', collab:true, collabTwin:id, researchIds:data.researchIds||[], createdBy:xMe(), createdAt:Date.now()};
+      const nd = other==='vposts'
+        ? {...base, topic:data.topic||1, slot: data.slot || ((data.time||'')>='15' ? 'PM' : 'AM'), status: spVStatus(data.status), version:1, notes:'Collab twin of Daniel\'s post (stats for the VERUS account land here).'}
+        : {...base, time: data.time || (data.slot==='PM' ? '18:00' : '08:30'), status: spDStatus(data.status), platforms:['ig'], funnelId:S.settings.funnels[0]?.id||'', typeId:'', caption:'', link:'', driveLink:'', stats:{}, source:'calendar', notes:'Collab twin of the VERUS post (stats for Daniel\'s account land here).'};
+      const tid = await store.add(other, nd); await store.update(coll, id, {collabTwin: tid, collab:true});
+    } else {
+      const patch = {title:data.title||tw.title, date:data.date||tw.date, format:data.format||tw.format, collab:true, collabTwin:id};
+      if (tw.status!=='Posted') patch.status = other==='vposts' ? spVStatus(data.status) : spDStatus(data.status);
+      await store.update(other, tw.id, patch);
+    }
+  } else if (tw) {
+    if (spHasStats(tw) || tw.status==='Posted') await store.update(other, tw.id, {collab:false, collabTwin:''}); else await store.remove(other, tw.id);
+    await store.update(coll, id, {collabTwin:''});
+  }
+}
+async function spMoveAfter(newColl, newId){
+  const mv = spPending; spPending = null; if (!mv || !newId || mv.coll===newColl) return;
+  try { await store.remove(mv.coll, mv.id); } catch(e) { console.error(e); }
+  if (mv.twin) { const tl = mv.coll==='posts' ? S.vposts : S.posts, tw = tl.find(x=>x.id===mv.twin);
+    if (tw && tl===( newColl==='posts' ? S.posts : S.vposts)) { if (!spHasStats(tw)) await store.remove(newColl, tw.id); } // twin now lives on the same account: drop it
+    else if (tw) await store.update(mv.coll==='posts'?'vposts':'posts', tw.id, {collabTwin:newId}); }
+  // research that pointed at the old post
+  for (const r of S.vresearch.filter(r=>r.postId===mv.id)) await store.update('vresearch', r.id, {postId: newColl==='vposts' ? newId : ''});
+}
+const spXPostOpen = xPostOpen;
+xPostOpen = function(m, p, isNew){ spXPostOpen(m, p, isNew); try { spEditorBlock(m, 'd', p, isNew); m._spP = p; } catch(e) { console.error(e); } };
+const spXPostSave = xPostSave;
+xPostSave = function(m, p){ spXPostSave(m, p); try { spPending = m._spMove || null; p.collab = !!$('.sp-collab',m)?.checked; p.researchIds = (m._spRes||[]).slice(); if (!p.collabTwin) delete p.collabTwin; } catch(e) { console.error(e); } };
+const spXPostAfter = xPostAfter;
+xPostAfter = async function(data, id){ await spXPostAfter(data, id); try { await spMoveAfter('posts', id); await spCollabAfter('posts', id, data); } catch(e) { console.error(e); toast('Saved, but the collab twin could not be updated', 'err'); } };
+const spXVOpen = xVPostOpen;
+xVPostOpen = function(m, d, isNew){ spXVOpen(m, d, isNew); try { spEditorBlock(m, 'v', d, isNew); m._spD = d; } catch(e) { console.error(e); } };
+const spXVCollect = xVPostCollect;
+xVPostCollect = function(m, d){ const o = spXVCollect(m, d) || {}; try { spPending = m._spMove || null; o.collab = !!$('.sp-collab',m)?.checked; o.researchIds = (m._spRes||[]).slice(); if (o.researchIds[0] && !d.researchId) o.researchId = o.researchIds[0]; if (d.collabTwin) o.collabTwin = d.collabTwin; } catch(e) { console.error(e); } return o; };
+const spXVAfter = xVPostAfter;
+xVPostAfter = function(d, data, extra){ spXVAfter(d, data, extra); const id = d.id || d._newId;
+  (async () => { try { await spMoveAfter('vposts', id); await spCollabAfter('vposts', id, {...data, collabTwin: data.collabTwin || d.collabTwin}); } catch(e) { console.error(e); toast('Saved, but the collab twin could not be updated', 'err'); } })(); };
+
+// ---------- Library › Research: papers linked both ways to posts, with their stats ----------
+let spResQ = '';
+// a collab pair counts once: the Daniel post carries the VERUS twin's numbers too
+const spUsedIn = r => { const d = S.posts.filter(p => (p.researchIds||[]).includes(r.id)).map(p=>({c:'d', p, tw: p.collabTwin && S.vposts.find(x=>x.id===p.collabTwin)}));
+  const twins = new Set(d.map(x=>x.tw?.id).filter(Boolean));
+  return [...d, ...S.vposts.filter(p => !twins.has(p.id) && !(p.collabTwin && S.posts.some(x=>x.id===p.collabTwin && (x.researchIds||[]).includes(r.id))) && (p.researchId===r.id || (p.researchIds||[]).includes(r.id) || r.postId===p.id)).map(p=>({c:'v', p}))]; };
+const spUVal = x => { const a = spViews(x.p), b = x.tw ? spViews(x.tw) : null; return a==null && b==null ? null : (a||0)+(b||0); };
+const spUTxt = x => { const a = spViews(x.p), b = x.tw ? spViews(x.tw) : null; if (a==null && b==null) return esc(x.p.status||''); return (x.tw ? [a,b].filter(n=>n!=null).map(fmtNum).join(' + ') : fmtNum(a)) + ' views'; };
+VIEWS.s_res = function(){
+  const q = xNorm(spResQ);
+  const list = S.vresearch.slice().sort((a,b)=>(b.at||0)-(a.at||0)).filter(r => !q || xNorm([r.title,r.finding,r.why,r.by].join(' ')).includes(q))
+    .filter(r => spAcct==='all' || spUsedIn(r).some(u=>u.c===spAcct) || !spUsedIn(r).length);
+  return `<div class="sp-calh"><h2>Research</h2><button class="btn primary" data-act="nav" data-v="v_research">＋ Send in a paper</button></div>
+    <div class="sp-tools"><input type="search" id="sp-rq" placeholder="Search papers, findings, who sent it" value="${esc(spResQ)}"><span class="tiny">${list.length} paper${list.length===1?'':'s'} · open a post to link a paper to it</span></div>
+    ${list.length ? `<div class="sp-grid">${list.map(r => { const u = spUsedIn(r), views = u.reduce((a,x)=>a+(spUVal(x)||0),0);
+      return `<div class="sp-card"><div class="sp-row"><span class="tiny">${esc(r.by||'')}${r.week?' · week of '+esc(fmtDay(r.week)):''}</span>${r.link?`<a class="tiny" href="${esc(r.link)}" target="_blank" rel="noopener" style="margin-left:auto">Paper ↗</a>`:''}</div>
+        <h3>${esc(r.title||'Untitled paper')}</h3>${r.finding?`<p class="tiny" style="color:var(--ink2)">${esc(r.finding)}</p>`:''}
+        <div class="sp-row"><span class="chip">${u.length ? `Used in ${u.length} post${u.length>1?'s':''}` : 'Not used yet'}</span>${u.length&&views?`<span class="chip">${fmtNum(views)} views</span>`:''}</div>
+        ${u.map(x => `<button class="sp-link" data-spopen="${x.c}:${x.p.id}"><span class="sp-dot ${x.p.collab||x.tw?'c':x.c}"></span><span class="t">${esc(x.p.title||'Untitled')}</span><span class="v">${spUTxt(x)}</span></button>`).join('')}
+        <div class="sp-row" style="margin-top:auto"><button class="btn sm" data-spres-open="${esc(r.id)}">Open</button><span class="tiny">Make from this:</span>
+          <button class="btn sm" data-spres-mk="v:${esc(r.id)}">VERUS post</button><button class="btn sm" data-spres-mk="d:${esc(r.id)}">Daniel post</button><button class="btn sm vio" data-act="nav" data-v="c_new">VP Creation</button></div></div>`; }).join('')}</div>`
+      : `<div class="sp-card"><p class="muted">${S.vresearch.length ? 'No paper matches that.' : 'No papers yet. Send one in and it shows here, linked to every post made from it.'}</p></div>`}`;
+};
+XH.s_res = el => { const i = $('#sp-rq', el); if (i) i.oninput = () => { spResQ = i.value; const pos = i.selectionStart; renderView(); const j = $('#sp-rq'); if (j) { j.focus(); j.setSelectionRange(pos,pos); } }; };
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-spres-open]'); if (o) { const r = S.vresearch.find(x=>x.id===o.dataset.spresOpen); if (r) openPaper(r); return; }
+  const k = e.target.closest('[data-spres-mk]'); if (!k) return; const [c, id] = k.dataset.spresMk.split(':'), r = S.vresearch.find(x=>x.id===id); if (!r) return;
+  const notes = [r.finding, r.why, r.link].filter(Boolean).join('\n');
+  if (c==='v') openVPost({title:r.title, researchId:r.id, researchIds:[r.id], notes, date:''});
+  else openPostEditor({title:r.title, researchIds:[r.id], notes, date:'', status:'To film', platforms:['ig'], funnelId:S.settings.funnels[0]?.id||'', typeId:'', caption:'', link:'', driveLink:'', stats:{}, source:'calendar'});
+});
+
+// ---------- Library › Inspiration: paste a link, it plays here ----------
+let spInspQ = '';
+const spPlat = u => { const v = vidInfo(u); return v ? v.name : (/drive\.google/.test(u) ? 'Google Drive' : 'Link'); };
+VIEWS.s_insp = function(){
+  try { localStorage.setItem('verus_insp_seen', Date.now()); } catch {}
+  const q = xNorm(spInspQ);
+  const list = (S.insp||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0))
+    .filter(x => spAcct==='all' || !x.acct || x.acct==='both' || x.acct===spAcct)
+    .filter(x => !q || xNorm([x.note,x.url,x.by].join(' ')).includes(q));
+  return `<div class="sp-calh"><h2>Inspiration</h2></div>
+    <div class="sp-card" style="margin-bottom:16px"><div class="sp-add">
+      <div class="field" style="margin:0"><label class="f" for="sp-iu">Paste a link</label><input id="sp-iu" type="url" inputmode="url" placeholder="Instagram, TikTok, YouTube or Google Drive link"></div>
+      <div class="field" style="margin:0"><label class="f" for="sp-in">Why it's good <span class="tiny">(optional)</span></label><input id="sp-in" placeholder="The hook, the edit, the format…"></div>
+      <div class="field" style="margin:0"><label class="f" for="sp-ia">For</label><select id="sp-ia"><option value="both">Both</option><option value="d" ${spAcct==='d'?'selected':''}>Daniel</option><option value="v" ${spAcct==='v'?'selected':''}>VERUS</option></select></div>
+      <button class="btn primary" id="sp-isave">Add</button></div><div id="sp-iprev"></div></div>
+    <div class="sp-tools"><input type="search" id="sp-iq" placeholder="Search notes and links" value="${esc(spInspQ)}"><span class="tiny">${list.length} saved · tap ▶ to watch it here</span></div>
+    ${list.length ? `<div class="sp-grid">${list.map(x => `<div class="sp-card"><div class="sp-row"><span class="chip">${esc(spPlat(x.url))}</span>${x.acct&&x.acct!=='both'?spPill(x.acct):'<span class="sp-pill c">Both</span>'}<span class="tiny" style="margin-left:auto">${esc(x.by||'')} · ${esc(fmtDay(iso(new Date(x.at||Date.now()))))}</span></div>
+        ${vembHTML(x.url) || `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>`}
+        ${x.note?`<p style="color:var(--ink2);font-size:14px">${esc(x.note)}</p>`:''}
+        ${x.ideaId?`<span class="tiny">✦ Turned into an idea</span>`:''}
+        <div class="sp-row" style="margin-top:auto"><button class="btn sm" data-spi-idea="d:${esc(x.id)}">＋ Daniel idea</button><button class="btn sm" data-spi-idea="v:${esc(x.id)}">＋ VERUS idea</button>${(x.by===xMe()||xMe()==='Milo')?`<button class="btn sm ghost" data-spi-del="${esc(x.id)}" aria-label="Delete">✕</button>`:''}</div></div>`).join('')}</div>`
+      : `<div class="sp-card"><p class="muted">${(S.insp||[]).length ? 'Nothing matches that.' : 'Nothing saved yet. Paste a reel, TikTok or YouTube link above and it plays here for the whole team.'}</p></div>`}`;
+};
+XH.s_insp = el => {
+  const u = $('#sp-iu',el), pv = $('#sp-iprev',el);
+  if (u) u.oninput = () => { pv.innerHTML = vembHTML(u.value.trim(), 'Check it before you add it'); };
+  const q = $('#sp-iq',el); if (q) q.oninput = () => { spInspQ = q.value; const pos = q.selectionStart; renderView(); const j = $('#sp-iq'); if (j) { j.focus(); j.setSelectionRange(pos,pos); } };
+  const sv = $('#sp-isave',el); if (sv) sv.onclick = async () => {
+    let url = u.value.trim(); if (!url) { u.focus(); return; } if (!/^https?:\/\//i.test(url)) url = 'https://'+url;
+    if ((S.insp||[]).some(x=>x.url===url)) { toast('Already saved', 'err'); return; }
+    sv.disabled = true;
+    try { await store.add('insp', {url, note:$('#sp-in',el).value.trim(), acct:$('#sp-ia',el).value, by:xMe(), at:Date.now()}); toast('Added to Inspiration'); }
+    catch(e) { toast('Could not save: '+(e.message||e), 'err'); sv.disabled = false; }
+  };
+};
+document.addEventListener('click', async e => {
+  const d = e.target.closest('[data-spi-del]'); if (d) { const x = (S.insp||[]).find(i=>i.id===d.dataset.spiDel); if (x && confirmInline(d)) await store.remove('insp', x.id); return; }
+  const k = e.target.closest('[data-spi-idea]'); if (!k) return; const [c, id] = k.dataset.spiIdea.split(':'), x = (S.insp||[]).find(i=>i.id===id); if (!x) return;
+  const title = (x.note || spPlat(x.url)+' idea').slice(0,90);
+  try {
+    const iid = c==='d'
+      ? await store.add('ideas', {title, description:x.note||'', funnelId:S.settings.funnels[0]?.id||'', typeId:'', series:'', research:x.url, link:x.url, imageIds:[], status:'open', createdBy:xMe(), createdAt:Date.now()})
+      : await store.add('videas', {title, topic:1, format:'reel', notes:x.url+(x.note?'\n'+x.note:''), insp:x.url, favs:[], createdBy:xMe(), createdAt:Date.now()});
+    await store.update('insp', x.id, {ideaId:iid, ideaSide:c}); toast(`Added to ${c==='d'?'Daniel':'VERUS'}'s ideas. Rename it there.`);
+  } catch(err) { toast('Could not add the idea: '+(err.message||err), 'err'); }
+});
+// two-tap delete (no browser confirm boxes)
+function confirmInline(b){ if (b.dataset.sure) return true; b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(()=>{ if (b.isConnected) { delete b.dataset.sure; b.textContent = '✕'; } }, 3000); return false; }
+
+// ---------- Google Drive files play inside the hub ----------
+const spVidInfo = vidInfo;
+vidInfo = function(u){
+  const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/i.exec(u||'');
+  if (m) return {k:'gd', name:'Google Drive', src:`https://drive.google.com/file/d/${m[1]}/preview`};
+  return spVidInfo(u);
+};
+
+// ---------- Team › How this works ----------
+VIEWS.s_help = () => `<div class="sp-help card pad" style="max-width:860px"><h2 style="margin-top:0">How this hub works</h2>
+  <p>One site for Daniel Davey and VERUS Performance. The home screen has six spaces; each space has its own short menu on the left. Tap <b>‹ All spaces</b> to go back.</p>
+  <h3>The account switch</h3><p>At the top of most pages: <b>All</b>, <b>Daniel Davey</b> or <b>VERUS</b>. The Overview, Calendar, Research and Inspiration show both accounts together on All. Pages that belong to one account (Ideas, This week, Filming days, Stats, Carousels, Photos, Settings) show Daniel's or VERUS's version.</p>
+  <h3>Posting on Daniel, VERUS or both</h3><ul><li>Every post has <b>Post on: Daniel Davey / VERUS Performance</b>. Switching it moves the post to the other account's calendar.</li>
+    <li>Tick <b>Collab post</b> when it goes out on both Instagram accounts. It shows once on the All calendar (both colours) and on each account's own calendar, so each account's stats sync keeps tracking its own numbers.</li>
+    <li>Once a post is posted or has stats it stays on its account.</li></ul>
+  <h3>Spaces</h3><ul><li><b>Content</b>: Overview (what needs you, next 7 days), Calendar, This week, Ideas, Filming days, Approvals.</li>
+    <li><b>Create</b>: VP Creation, Carousels, Weekly Word, Send in, Paper → video.</li>
+    <li><b>Library</b>: Videos (with stats), Research (each paper shows the posts made from it and their views; open a post to link a paper), Inspiration (paste a link, it plays here), Reviews, Photos, Soundbites, Footage, Music. Videos play from Google Drive.</li>
+    <li><b>Stats</b>: per account, plus the weekly review.</li><li><b>YouTube</b>: the one channel.</li><li><b>Team</b>: chat, rules, playbooks, settings and this page.</li></ul>
+  <h3>Stats</h3><p>The stats sync runs every 6 hours and fills in views, saves and shares for each account. Nothing to type in.</p></div>`;
 
 (async function boot(){
   const cfg = window.FIREBASE_CONFIG;
