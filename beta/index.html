@@ -1123,6 +1123,7 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .sp-day .n button:hover{color:var(--mint);background:rgba(33,216,185,.1)}
 .sp-it{border:0;text-align:left;font:inherit;font-size:12px;line-height:1.3;color:var(--ink);border-radius:8px;padding:5px 7px;background:rgba(255,255,255,.06);border-left:4px solid var(--mint);cursor:pointer}
 .sp-it.d{border-left-color:#F4B860}.sp-it.c{border-left:0;box-shadow:inset 4px 0 0 #F4B860,inset 8px 0 0 #21D8B9;padding-left:12px}
+.sp-it .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sp-it .s{display:block;color:var(--ink3);font-size:11px}
 .sp-it:hover{background:rgba(255,255,255,.1)}
 @media (max-width:760px){.sp-cal{grid-template-columns:1fr}.sp-cal .h{display:none}.sp-day{min-height:0}.sp-day.empty{display:none}}
@@ -6483,7 +6484,7 @@ VIEWS.s_cal = function(){
   for (let d = start; d <= end; d = addDays(d,1)) { const ds = iso(d), its = by[ds]||[];
     cells += `<div class="sp-day ${d.getMonth()!==mo?'out':''} ${ds===t?'today':''} ${its.length?'':'empty'}"><div class="n"><span>${VDAYS[(d.getDay()+6)%7]} ${d.getDate()}</span><button data-spnew="${ds}" aria-label="New post on ${esc(ds)}">＋</button></div>
       ${its.map(x => { const v = x.a==='c' ? [spViews(x.d||{}), spViews(x.v||{})].filter(n=>n!=null) : [spViews(x.d||x.v)].filter(n=>n!=null);
-        return `<button class="sp-it ${x.a}" data-spopen="${spOpenAttr(x)}">${esc(x.title)}<span class="s">${esc(x.format==='carousel'?'Carousel':'Reel')} · ${esc(x.status||'')}${v.length?' · '+v.map(fmtNum).join(' + ')+' views':''}</span></button>`; }).join('')}</div>`; }
+        return `<button class="sp-it ${x.a}" data-spopen="${spOpenAttr(x)}" title="${esc(x.title)}"><span class="tt">${esc(x.title)}</span><span class="s">${esc(x.format==='carousel'?'Carousel':'Reel')} · ${esc(x.status||'')}${v.length?' · '+v.map(fmtNum).join(' + ')+' views':''}</span></button>`; }).join('')}</div>`; }
   const label = m0.toLocaleDateString('en-IE', {month:'long', year:'numeric'});
   return `<div class="sp-calh"><h2>${esc(label)}</h2><button class="btn sm" data-spmon="-1" aria-label="Previous month">‹</button><button class="btn sm" data-spmon="0">Today</button><button class="btn sm" data-spmon="1" aria-label="Next month">›</button><button class="btn primary" data-spnew="">＋ Post</button></div>
     <div class="sp-leg"><span><span class="sp-dot d"></span>Daniel Davey</span><span><span class="sp-dot v"></span>VERUS Performance</span><span><span class="sp-dot c"></span>Collab (on both)</span><span>${list.filter(x=>x.date.slice(0,7)===iso(m0).slice(0,7)).length} posts this month</span><span>Tap a post to open it. Day and week views: pick Daniel or VERUS above.</span></div>
