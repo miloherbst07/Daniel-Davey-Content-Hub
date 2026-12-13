@@ -1163,6 +1163,24 @@ del{color:var(--danger);opacity:.85} ins{text-decoration:none;color:var(--mint)}
 .sp-rpick .chips span{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;border:1px solid rgba(33,216,185,.35);border-radius:999px;padding:3px 4px 3px 10px}
 .sp-rpick .chips button{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:14px}
 .sp-help h3{margin:18px 0 6px}.sp-help p,.sp-help li{color:var(--ink2);max-width:70ch;line-height:1.55}
+/* Short form ideas */
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.sf-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:14px;padding:8px;min-width:0;transition:transform .15s,border-color .15s}
+.sf-card:hover{transform:translateY(-2px);border-color:#21D8B9}
+.sf-card:focus-visible{outline:2px solid #21D8B9;outline-offset:2px}
+.sf-th{position:relative;display:block;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0b1a24}
+.sf-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-pl{position:absolute;inset:auto auto 8px 8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:12px}
+.sf-st{position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff}
+.sf-st.making{background:#F4B860;color:#1a1a1a}.sf-st.made{background:#21D8B9;color:#06231d}.sf-st.skip{background:#555}
+.sf-tt{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sf-meta{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-nt{font-size:12.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.modal.sf-modal{max-width:980px;width:min(980px,96vw)}
+.sf-m{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+.sf-vid iframe{width:100%;height:min(76vh,680px);border:0;border-radius:12px;background:#000}
+.sf-cap summary{cursor:pointer;font-size:13px;color:var(--ink2)}.sf-cap p{font-size:13px;color:var(--ink2);white-space:pre-wrap;margin:6px 0 0}
+@media (max-width:760px){.sf-m{grid-template-columns:1fr}.sf-vid iframe{height:70vh}.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -1345,7 +1363,7 @@ function compressImage(file, max, quality) {
 }
 
 // ---------- stores ----------
-const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms','cjobs','reviews','wtasks','bites','photos','carousels','pushSubs','insp'];
+const COLLS = ['posts','ideas','plans','reflections','comments','weekly','followers','weeklyword','youtube','messages','vposts','videas','vtopics','vhistory','vsend','vresearch','vdrops','vperms','cjobs','reviews','wtasks','bites','photos','carousels','pushSubs','insp','sfideas'];
 
 const idb = {
   _db:null, mem:new Map(),
@@ -1399,7 +1417,7 @@ class FirebaseStore {
 // ---------- app state ----------
 let store = null;
 const S = {
-  settings:null, followers:[], messages:[], cjobs:[], reviews:[], wtasks:[], bites:[], photos:[], carousels:[], pushSubs:[], insp:[], cjob:'', cscr:'', cpap:'', crv:0, cres:'', cedit:'', ccmp:false, vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
+  settings:null, followers:[], messages:[], cjobs:[], reviews:[], wtasks:[], bites:[], photos:[], carousels:[], pushSubs:[], insp:[], sfideas:[], cjob:'', cscr:'', cpap:'', crv:0, cres:'', cedit:'', ccmp:false, vposts:[], videas:[], vtopics:[], vhistory:[], vsend:[], vresearch:[], vdrops:[], vperms:[], vwk: iso(mondayOf(new Date())), vrSel:1, vif:{topic:'all',who:'all',unused:false,q:''}, chatRoom:'everyone', vstp:28, weeklyword:[], youtube:[], wwf:'all', wwq:'', ytq:'', posts:[], ideas:[], plans:[], reflections:[], comments:[], weekly:[],
   me:null, view: (h => ({review:'stats'})[h] || (h && (h in {calendar:1,ideas:1,filming:1,youtube:1,word:1,stats:1,library:1,weekly:1,plan:1,reflections:1,settings:1,home:1,chat:1} || /^(?:[vcys]|x|xv)_[a-z]+$/.test(h) || h==='ytsoon') ? h : 'home'))(location.hash.slice(1)), loaded:new Set(),
   cal:{ month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: todayISO() },
   idf:{ q:'', series:'', showScheduled:false, review:'all', who:(()=>{ try{ return localStorage.getItem('verus_idwho')||'all'; }catch{ return 'all'; } })() },
@@ -6318,6 +6336,7 @@ const SP_ICON = {
   library:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 5l3.8 1-3.6 14-3.8-1" stroke="#F4B860"/></svg>',
   results:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="M5 9l5-4 4 3 6-5" stroke="#F4B860"/></svg>',
   youtube:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#FF0000"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+  short:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9v6l4.5-3z" fill="#F4B860" stroke="none"/><path d="M3 7v10M21 7v10" stroke="#F4B860"/></svg>',
   team:'<svg viewBox="0 0 24 24" fill="none" stroke="#21D8B9" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3" stroke="#F4B860"/><path d="M2.5 19c1-3 3-4.5 5.5-4.5S12.5 16 13.5 19M11 19c1-3 2.5-4.5 5-4.5s4.5 1.5 5.5 4.5"/></svg>'};
 // item: [label, icon, keys] · keys.a = page for "All" (or the only page), keys.d / keys.v = Daniel / VERUS versions
 const SPACES = [
@@ -6326,6 +6345,8 @@ const SPACES = [
     ['Ideas','✦',{d:'ideas', v:'v_ideas'}], ['Filming days','🎥',{d:'filming', v:'v_film'}], ['Approvals','◷',{a:'v_approval'}]]},
   {id:'create', nm:'Create', sb:'Make the videos, carousels and emails', it:[
     ['VP Creation','✦',{a:'c_pipeline'}], ['Carousels','🗂',{d:'x_carousels', v:'xv_carousels'}], ['Weekly Word','✉',{a:'word'}], ['Send in','⇪',{a:'v_send'}], ['Paper → video','❒',{a:'v_flow'}]]},
+  {id:'short', nm:'Short form ideas', sb:'Saved reels to remake: watch them here, give each a title and notes', it:[
+    ['Saved reels','▶',{a:'s_short'}]]},
   {id:'library', nm:'Library', sb:'Every video, paper, idea link, photo and sound, linked, with stats', it:[
     ['Videos','▤',{a:'library'}], ['Research','📄',{a:'s_res'}], ['Inspiration','✧',{a:'s_insp'}], ['Reviews','◷',{a:'x_reviews'}],
     ['Photos','🖼',{d:'x_photos', v:'xv_photos'}], ['Soundbites','🎙',{a:'x_bites'}], ['Footage','🎞',{a:'x_footage'}], ['Music','♪',{a:'x_music'}]]},
@@ -6335,7 +6356,7 @@ const SPACES = [
     ['Videos','▶',{a:'y_board'}], ['Upload calendar','▦',{a:'y_cal'}], ['Structure','☰',{a:'y_struct'}], ['Thumbnails','🖼',{a:'y_thumbs'}], ['Channel stats','▲',{a:'y_stats'}]]},
   {id:'team', nm:'Team', sb:'Chat, rules, playbooks, settings and how it all works', it:[
     ['Chat','💬',{a:'chat'}], ['Rules & styles','☰',{a:'v_rules'}], ['Topic playbooks','📘',{a:'xv_playbook'}], ['How this works','?',{a:'s_help'}], ['Settings','⚙',{d:'settings', v:'v_settings'}]]}];
-const SP_AWARE = new Set(['s_over','s_cal','s_res','s_insp']); // pages that show All / Daniel / VERUS together
+const SP_AWARE = new Set(['s_over','s_cal','s_res','s_insp','s_short']); // pages that show All / Daniel / VERUS together
 let spAcct = (() => { try { return localStorage.getItem('verus_acct') || 'all'; } catch { return 'all'; } })();
 const spSetAcct = a => { spAcct = a; try { localStorage.setItem('verus_acct', a); } catch {} };
 const spHas = k => !!VIEWS[k];
@@ -6363,6 +6384,7 @@ function spCount(id){
     if (id==='content') { const n = vMyApprovals(); return n ? `${n} to approve` : ''; }
     if (id==='create') { const n = (S.cjobs||[]).filter(j=>!['done','posted','archived'].includes(j.stage)).length; return n ? `${n} in progress` : ''; }
     if (id==='library') { const n = (S.insp||[]).filter(x => x.at > (+localStorage.getItem('verus_insp_seen')||0) && x.by !== xMe()).length; return n ? `${n} new inspiration` : ''; }
+    if (id==='short') { const n = (S.sfideas||[]).filter(x=>(x.status||'idea')==='idea').length; return n ? `${n} ideas` : ''; }
     if (id==='team') { const n = typeof xUnread==='function' ? xUnread('everyone') : 0; return n ? `${n} new messages` : ''; }
   } catch {}
   return '';
@@ -6681,6 +6703,87 @@ VIEWS.s_help = () => `<div class="sp-help card pad" style="max-width:860px"><h2 
     <li><b>Library</b>: Videos (with stats), Research (each paper shows the posts made from it and their views; open a post to link a paper), Inspiration (paste a link, it plays here), Reviews, Photos, Soundbites, Footage, Music. Videos play from Google Drive.</li>
     <li><b>Stats</b>: per account, plus the weekly review.</li><li><b>YouTube</b>: the one channel.</li><li><b>Team</b>: chat, rules, playbooks, settings and this page.</li></ul>
   <h3>Stats</h3><p>The stats sync runs every 6 hours and fills in views, saves and shares for each account. Nothing to type in.</p></div>`;
+
+// ---------- Short form ideas (2026-12-13): saved reels (from Milo's Instagram saved folders or pasted),
+// each plays inside the hub, with an editable title, notes, account and status. Collection sfideas.
+let sfQ = '', sfSt = 'all', sfFolder = 'all';
+const SF_ST = [['idea','Idea'],['making','Making it'],['made','Made'],['skip','Not for us']];
+const sfLbl = k => (SF_ST.find(x=>x[0]===k)||SF_ST[0])[1];
+const sfEmbedSrc = u => { const m = /instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/i.exec(u||''); if (m) return `https://www.instagram.com/p/${m[1]}/embed/`; const v = vidInfo(u); return v && v.src ? v.src : ''; };
+const sfList = () => (S.sfideas||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0) || (a.order??0)-(b.order??0));
+VIEWS.s_short = function(){
+  const q = xNorm(sfQ), all = sfList();
+  const folders = [...new Set(all.map(x=>x.folder||'Added here'))];
+  const list = all.filter(x => spAcct==='all' || !x.acct || x.acct==='both' || x.acct===spAcct)
+    .filter(x => sfSt==='all' || (x.status||'idea')===sfSt)
+    .filter(x => sfFolder==='all' || (x.folder||'Added here')===sfFolder)
+    .filter(x => !q || xNorm([x.title,x.notes,x.caption,x.user,x.url].join(' ')).includes(q));
+  const cnt = k => all.filter(x=>(x.status||'idea')===k).length;
+  return `<div class="sp-calh"><h2>Short form ideas</h2></div>
+    <div class="sp-card" style="margin-bottom:16px"><div class="sp-add">
+      <div class="field" style="margin:0"><label class="f" for="sf-u">Add a reel</label><input id="sf-u" type="url" inputmode="url" placeholder="Instagram, TikTok or YouTube link"></div>
+      <div class="field" style="margin:0"><label class="f" for="sf-t">Title</label><input id="sf-t" placeholder="What's the idea?"></div>
+      <div class="field" style="margin:0"><label class="f" for="sf-a">For</label><select id="sf-a"><option value="both">Both</option><option value="d" ${spAcct==='d'?'selected':''}>Daniel</option><option value="v" ${spAcct==='v'?'selected':''}>VERUS</option></select></div>
+      <button class="btn primary" id="sf-add">Add</button></div></div>
+    <div class="sp-tools"><input type="search" id="sf-q" placeholder="Search titles, notes, captions" value="${esc(sfQ)}">
+      <select id="sf-st"><option value="all">All (${all.length})</option>${SF_ST.map(([k,l])=>`<option value="${k}" ${sfSt===k?'selected':''}>${l} (${cnt(k)})</option>`).join('')}</select>
+      ${folders.length>1?`<select id="sf-f"><option value="all">Every folder</option>${folders.map(f=>`<option ${sfFolder===f?'selected':''}>${esc(f)}</option>`).join('')}</select>`:''}
+      <span class="tiny">${list.length} shown · tap one to watch it and edit</span></div>
+    ${list.length ? `<div class="sf-grid">${list.map(x => `<button class="sf-card" data-sf="${esc(x.id)}">
+        <span class="sf-th">${x.thumb?`<img src="${esc(x.thumb)}" alt="" loading="lazy">`:''}<span class="sf-pl">▶</span><span class="sf-st ${esc(x.status||'idea')}">${esc(sfLbl(x.status))}</span></span>
+        <span class="sf-tt">${esc(x.title||'Untitled')}</span>
+        <span class="sf-meta">${x.user?'@'+esc(x.user):esc(spPlat(x.url))}${x.acct&&x.acct!=='both'?' · '+spLbl(x.acct):''}</span>
+        ${x.notes?`<span class="sf-nt">${esc(x.notes)}</span>`:''}</button>`).join('')}</div>`
+      : `<div class="sp-card"><p class="muted">${all.length ? 'Nothing matches that.' : 'No saved reels yet. Paste a link above.'}</p></div>`}`;
+};
+XH.s_short = el => {
+  const keep = (id, set) => { const i = $(id, el); if (i) i.oninput = i.onchange = () => { set(i.value); const pos = i.selectionStart; renderView(); const j = $(id); if (j && j.type==='search') { j.focus(); try { j.setSelectionRange(pos,pos); } catch {} } }; };
+  keep('#sf-q', v=>sfQ=v); keep('#sf-st', v=>sfSt=v); keep('#sf-f', v=>sfFolder=v);
+  const b = $('#sf-add', el); if (b) b.onclick = async () => {
+    const u = $('#sf-u', el); let url = u.value.trim(); if (!url) { u.focus(); return; } if (!/^https?:\/\//i.test(url)) url = 'https://'+url;
+    if ((S.sfideas||[]).some(x=>x.url===url)) { toast('Already in Short form ideas', 'err'); return; }
+    b.disabled = true;
+    try { const id = await store.add('sfideas', {url, title:$('#sf-t',el).value.trim(), notes:'', acct:$('#sf-a',el).value, status:'idea', folder:'Added here', by:xMe(), at:Date.now()}); toast('Added'); setTimeout(()=>sfOpen(id), 300); }
+    catch(e) { toast('Could not save: '+(e.message||e), 'err'); b.disabled = false; }
+  };
+};
+function sfOpen(id){
+  const x = (S.sfideas||[]).find(i=>i.id===id); if (!x) return;
+  const src = sfEmbedSrc(x.url);
+  const m = openModal(`<div class="mh"><h3>Short form idea</h3><button class="icon-btn" data-close>✕</button></div>
+    <div class="mb sf-m"><div class="sf-vid">${src?`<iframe src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:`<p class="muted">This link can't play inside the hub.</p>`}</div>
+      <div class="sf-f">
+        <div class="field"><label class="f" for="sf-et">Title</label><input id="sf-et" value="${esc(x.title||'')}"></div>
+        <div class="field"><label class="f" for="sf-en">Notes</label><textarea id="sf-en" rows="6" placeholder="What to take from it, how we'd do it for Daniel / VERUS…">${esc(x.notes||'')}</textarea></div>
+        <div class="sp-row"><div class="field" style="flex:1;margin:0"><label class="f" for="sf-ea">For</label><select id="sf-ea"><option value="both">Both</option><option value="d" ${x.acct==='d'?'selected':''}>Daniel</option><option value="v" ${x.acct==='v'?'selected':''}>VERUS</option></select></div>
+          <div class="field" style="flex:1;margin:0"><label class="f" for="sf-es">Status</label><select id="sf-es">${SF_ST.map(([k,l])=>`<option value="${k}" ${(x.status||'idea')===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+        <div class="field"><label class="f" for="sf-eu">Link</label><div class="sp-row"><input id="sf-eu" type="url" value="${esc(x.url)}" style="flex:1"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">Open ↗</a></div></div>
+        ${x.caption?`<details class="sf-cap"><summary>Original caption${x.user?' · @'+esc(x.user):''}</summary><p>${esc(x.caption)}</p></details>`:''}
+        <p class="tiny">${x.folder?'From '+esc(x.folder)+' · ':''}${esc(x.by||'')}${x.ideaId?' · ✦ Turned into an idea':''}</p>
+        <div class="sp-row" style="flex-wrap:wrap"><button class="btn primary" id="sf-save">Save</button><button class="btn sm" data-sf-idea="d">＋ Daniel idea</button><button class="btn sm" data-sf-idea="v">＋ VERUS idea</button><button class="btn sm ghost" id="sf-del" style="margin-left:auto">✕ Delete</button></div>
+      </div></div>`);
+  m.classList.add('sf-modal');
+  const val = () => ({title:$('#sf-et',m).value.trim(), notes:$('#sf-en',m).value, acct:$('#sf-ea',m).value, status:$('#sf-es',m).value, url:$('#sf-eu',m).value.trim()||x.url});
+  $('#sf-save',m).onclick = async () => { try { await store.update('sfideas', x.id, val()); toast('Saved'); closeModal(true); } catch(e) { toast('Could not save: '+(e.message||e), 'err'); } };
+  $('#sf-del',m).onclick = async e => { const b = e.currentTarget; if (b.dataset.sure) { await store.remove('sfideas', x.id); closeModal(true); toast('Deleted'); } else { b.dataset.sure='1'; b.textContent='Sure? Tap again'; } };
+  m.querySelectorAll('[data-sf-idea]').forEach(b => b.onclick = async () => {
+    const c = b.dataset.sfIdea, v = val(), title = v.title || 'Short form idea', notes = [v.url, v.notes].filter(Boolean).join('\n');
+    try {
+      const iid = c==='d'
+        ? await store.add('ideas', {title, description:v.notes||'', funnelId:S.settings.funnels[0]?.id||'', typeId:'', series:'', research:v.url, link:v.url, imageIds:[], status:'open', createdBy:xMe(), createdAt:Date.now()})
+        : await store.add('videas', {title, topic:1, format:'reel', notes, insp:v.url, favs:[], createdBy:xMe(), createdAt:Date.now()});
+      await store.update('sfideas', x.id, {...v, ideaId:iid, ideaSide:c, status: v.status==='idea'?'making':v.status}); toast(`Added to ${c==='d'?'Daniel':'VERUS'}'s ideas`); closeModal(true);
+    } catch(err) { toast('Could not add the idea: '+(err.message||err), 'err'); }
+  });
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-sf]'); if (c) sfOpen(c.dataset.sf); });
+// bulk import (used by Claude): window.sfi.import([{url,title,caption,user,thumb,folder,order}]) skips links already in
+window.sfi = {
+  list: () => sfList(),
+  async import(items){ let n = 0; const have = new Set((S.sfideas||[]).map(x=>x.code||x.url));
+    for (const it of items) { if (have.has(it.code||it.url)) continue; await store.add('sfideas', {notes:'', acct:'both', status:'idea', by:'Instagram saved', at:Date.now()-(it.order||0)*1000, ...it}); n++; }
+    return n; }
+};
 
 (async function boot(){
   const cfg = window.FIREBASE_CONFIG;
