@@ -205,6 +205,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .due b{color:var(--warn)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .filters>*{width:auto;min-width:130px;flex:1 1 130px;max-width:240px}
+.lf-date{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink3);flex:0 1 170px!important;min-width:0!important}
+.lf-date input{min-width:0;flex:1}
+.lf-quick{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;flex-wrap:wrap}
+.chip-btn{border:1px solid var(--line,#2a3a3c);background:transparent;color:inherit;border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.chip-btn.on{background:var(--mint);color:#0E1317;border-color:var(--mint)}
+.lr-rank{display:inline-block;min-width:24px;font-weight:800;color:var(--mint);margin-right:6px;font-variant-numeric:tabular-nums}
+.lr-rec{margin-right:6px}
+.rec-tick{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px dashed var(--line,#2a3a3c);cursor:pointer}
+.rec-tick input{width:auto;margin:0}
+.rec-line{margin-bottom:12px}
 .filters label.chk{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;flex:0 0 auto;min-width:0;color:var(--ink2)}
 /* ---------- weekly / plan / reflections ---------- */
 .wk-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
@@ -1421,7 +1431,7 @@ const S = {
   cal:{ month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: todayISO() },
   idf:{ q:'', series:'', showScheduled:false, review:'all', who:(()=>{ try{ return localStorage.getItem('verus_idwho')||'all'; }catch{ return 'all'; } })() },
   ytwho:(()=>{ try{ return localStorage.getItem('verus_ytwho')||'all'; }catch{ return 'all'; } })(),
-  lf:{ funnel:'all', recycle:'all', format:'all', ready:false, sort:'new', q:'' },
+  lf:{ funnel:'all', recycle:'all', format:'all', ready:false, sort:'new', q:'', cat:'all', from:'', to:'', group:'funnel' },
   rv:{ platform:'all', funnel:'all', type:'all', from:'', to:'', sort:'views', dir:-1, best:'views' },
   wk: iso(mondayOf(new Date())),
   rf:{ author:'all', q:'' },
@@ -1441,6 +1451,11 @@ const repostReady = p => !isRepostEntry(p) && !pendingRepost(p) && (isPosted(p) 
 const notInLib = p => p.source!=='manual' && !isPosted(p) && !!p.date && p.date < todayISO();
 const igOld = p => p.igStatus === 'old';
 const totalViews = p => (p.platforms||[]).reduce((a,pl)=>a+(p.stats?.[pl]?.views||0),0);
+// RECIPE-LIB 2026-12-21: recipe flag + all-platform totals (original + reposts)
+const isRecipe = p => p.recipe === true || (p.recipe !== false && p.typeId === 't_recipe');
+const statSum = (p, k) => Object.values(p.stats||{}).reduce((a,st)=>a+(+(st?.[k])||0),0);
+const libTot = (p, k) => statSum(p,k) + repostsOf(p.id).filter(isPosted).reduce((a,r)=>a+statSum(r,k),0);
+const libEng = p => { const v = libTot(p,'views'); return v ? ['likes','comments','saves','shares'].reduce((a,k)=>a+libTot(p,k),0)/v*100 : 0; };
 const byCreated = (a,b) => (a.createdAt||0)-(b.createdAt||0);
 
 // ---------- image cache / hydration ----------
@@ -1598,6 +1613,7 @@ function openPostEditor(post={}, opts={}){
   const html = `
   <div class="mh"><h3>${isNew ? (manual?'Add old video':'New post') : (manual?'Edit video':'Edit post')}</h3><button class="icon-btn" data-close>✕</button></div>
   <div class="mb">
+    <label class="chk-line rec-line"><input type="checkbox" id="pe-recipe" ${isRecipe(p)?'checked':''}> 🍳 This is a recipe <span class="tiny">(shows under Library › Recipes)</span></label>
     ${manual ? '' : `<div class="field repost-box"><label class="chk-line"><input type="checkbox" id="pe-isrepost" ${p.repostOf?'checked':''}> This is a repost of an older video</label>
       <div id="pe-orig-wrap" ${p.repostOf?'':'hidden'}><label class="f" for="pe-orig">Original video</label>
         <select id="pe-orig"><option value="">Choose the original…</option>${S.posts.filter(x => x.id!==p.id && !x.repostOf && (isPosted(x)||x.source==='manual')).sort((a,b)=>a.title.localeCompare(b.title)).map(o=>`<option value="${o.id}" ${o.id===p.repostOf?'selected':''}>${esc(o.title)}${o.date?' · '+fmtDate(o.date):''}</option>`).join('')}</select>
@@ -1737,6 +1753,7 @@ function openPostEditor(post={}, opts={}){
     p.funnelId = $('#pe-funnel',m).value; p.typeId = $('#pe-type',m).value; p.notes = $('#pe-notes',m).value.trim(); p.recycle = $('#pe-recycle',m).value;
     p.lastPosted = $('#pe-last',m).value; let lk = $('#pe-link',m).value.trim(); if (lk && !/^https?:\/\//i.test(lk)) lk = 'https://' + lk; p.link = lk;
     const err = t => { $('#pe-err',m).textContent = t; };
+    if ($('#pe-recipe',m)) p.recipe = $('#pe-recipe',m).checked;
     const rpb = $('#pe-isrepost',m); p.repostOf = rpb && rpb.checked ? $('#pe-orig',m).value : '';
     if (rpb && rpb.checked && !p.repostOf) return err('Choose the original video, or untick "This is a repost".');
     if (!p.title) return err('Add a title.');
@@ -2288,16 +2305,23 @@ function openYTEditor(y={}){
 function lastDate(p){ const t = todayISO(); const ds = [p.lastPosted, p.date, ...repostsOf(p.id).filter(isPosted).map(x=>x.date)].filter(d => d && d <= t).sort(); return ds.pop() || p.date || ''; }
 const coverOf = p => p.thumbId || p.screenshotId || (p.repostOf ? (S.posts.find(x=>x.id===p.repostOf)?.thumbId || S.posts.find(x=>x.id===p.repostOf)?.screenshotId || '') : '');
 function viewLibrary(){
-  const {funnel, recycle, format, sort, q} = S.lf; const ql = q.toLowerCase();
+  const {funnel, recycle, format, sort, q, cat, from, to, group} = S.lf; const ql = q.toLowerCase();
   let all = S.posts.filter(p => (isPosted(p) || p.source==='manual') && !isRepostEntry(p) && !p.mergedInto
     && (funnel==='all' || p.funnelId===funnel)
+    && (cat==='all' || (cat==='recipe' ? isRecipe(p) : cat==='norecipe' ? !isRecipe(p) : p.typeId===cat))
+    && (!from || (p.date && p.date >= from)) && (!to || (p.date && p.date <= to))
     && (format==='all' || (p.format||'reel')===format)
     && (recycle==='all' || (p.recycle||'')===recycle)
     && (!ql || [p.title,p.notes,p.link].join(' ').toLowerCase().includes(ql)));
   const dk = p => lastDate(p) || '0000-00-00';
   const olds = all.filter(igOld).sort((a,b)=>a.title.localeCompare(b.title));
   let list = all.filter(p => !igOld(p));
-  list.sort(sort==='old' ? (a,b)=>dk(a).localeCompare(dk(b)) : sort==='views' ? (a,b)=>totalViews(b)-totalViews(a) : (a,b)=>dk(b).localeCompare(dk(a)));
+  const fp = p => p.date || '0000-00-00';
+  const SORTS = { old:(a,b)=>dk(a).localeCompare(dk(b)), first_new:(a,b)=>fp(b).localeCompare(fp(a)), first_old:(a,b)=>fp(a).localeCompare(fp(b)),
+    az:(a,b)=>a.title.localeCompare(b.title), za:(a,b)=>b.title.localeCompare(a.title), eng:(a,b)=>libEng(b)-libEng(a) };
+  ['views','likes','saves','shares','comments'].forEach(k => SORTS[k] = (a,b)=>libTot(b,k)-libTot(a,k));
+  list.sort(SORTS[sort] || ((a,b)=>dk(b).localeCompare(dk(a))));
+  const ranked = group === 'none';
   const ready = list.filter(repostReady).sort((a,b)=>lastDate(a).localeCompare(lastDate(b)));
   const readyCount = ready.length;
   const readySec = sec('lib-ready', `<span class="fdot" style="background:var(--warn);color:var(--warn)"></span><h3>Ready to repost</h3><span class="cnt warn">${readyCount}</span>`,
@@ -2305,7 +2329,8 @@ function viewLibrary(){
       : `<div class="tiny">Nothing is due yet. Videos show up here once they were last posted ${S.settings.repostWeeks}+ weeks ago.</div>`, {cls:'fsec', style:'--fc:var(--warn)', def:true});
   const funnels = [...S.settings.funnels];
   if (list.some(p=>!S.settings.funnels.some(f=>f.id===p.funnelId))) funnels.push({id:'__none', name:'Unassigned', color:'#7d8a87'});
-  const groups = funnels.filter(f => funnel==='all' || f.id===funnel).map(f => {
+  const groups = ranked ? (list.length ? sec('lib-ranked', `<span class="fdot" style="background:var(--mint)"></span><h3>${cat==='recipe'?'🍳 Recipes':'All videos'}</h3><span class="cnt">${list.length}</span>`,
+      `<div class="lrows ranked">${list.map((p,i)=>libRow(p,i+1)).join('')}</div>`, {cls:'fsec', style:'--fc:var(--mint)', def:true}) : '') : funnels.filter(f => funnel==='all' || f.id===funnel).map(f => {
     const items = list.filter(p => f.id==='__none' ? !S.settings.funnels.some(x=>x.id===p.funnelId) : p.funnelId===f.id);
     if (!items.length) return '';
     return sec(`lib-${f.id}`, `<span class="fdot" style="background:${esc(f.color)}"></span><h3>${esc(f.name)}</h3><span class="cnt">${items.length}</span>`,
@@ -2324,15 +2349,21 @@ function viewLibrary(){
     <select id="lf-funnel" data-chg="lfFunnel"><option value="all">All funnels</option>${S.settings.funnels.map(f=>`<option value="${f.id}" ${f.id===funnel?'selected':''}>${esc(f.name)}</option>`).join('')}</select>
     <select id="lf-recycle" data-chg="lfRecycle"><option value="all">Any next step</option>${Object.entries(RECYCLE).map(([k,v])=>`<option value="${k}" ${k===recycle?'selected':''}>${v}</option>`).join('')}</select>
     <select id="lf-format" data-chg="lfFormat"><option value="all">Reels, carousels & posts</option>${FORMATS.map(([k,n,i])=>`<option value="${k}" ${k===format?'selected':''}>${i} ${n}s only</option>`).join('')}</select>
-    <select id="lf-sort" data-chg="lfSort"><option value="new" ${sort==='new'?'selected':''}>Most recently posted</option><option value="old" ${sort==='old'?'selected':''}>Longest since posted</option><option value="views" ${sort==='views'?'selected':''}>Most views</option></select>
+    <select id="lf-cat" data-chg="lfCat"><option value="all">All categories</option><option value="recipe" ${cat==='recipe'?'selected':''}>🍳 Recipes only</option><option value="norecipe" ${cat==='norecipe'?'selected':''}>Not recipes</option>${S.settings.funnels.flatMap(f=>f.types||[]).filter(t=>t.id!=='t_recipe').map(t=>`<option value="${t.id}" ${t.id===cat?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+    <select id="lf-sort" data-chg="lfSort">${[['new','Most recently posted'],['old','Longest since posted'],['first_new','Newest first posted'],['first_old','Oldest first posted'],['views','Most views (all platforms)'],['likes','Most likes'],['saves','Most saves'],['shares','Most shares'],['comments','Most comments'],['eng','Highest engagement %'],['az','A – Z'],['za','Z – A']].map(([k,n])=>`<option value="${k}" ${sort===k?'selected':''}>${n}</option>`).join('')}</select>
+    <select id="lf-group" data-chg="lfGroup"><option value="funnel" ${group!=='none'?'selected':''}>Grouped by funnel</option><option value="none" ${group==='none'?'selected':''}>One ranked list</option></select>
+    <label class="lf-date">From <input type="date" value="${esc(from)}" data-chg="lfFrom"></label>
+    <label class="lf-date">To <input type="date" value="${esc(to)}" data-chg="lfTo"></label>
+    ${cat!=='all'||from||to||sort!=='new'||group!=='funnel'?`<button class="btn sm ghost" data-act="lfReset">Clear</button>`:''}
   </div>
+  <div class="lf-quick"><button class="chip-btn ${cat==='recipe'?'on':''}" data-act="lfRecipes">🍳 Recipes</button>${cat==='recipe'?`<span class="tiny">${list.length+olds.length} recipe video${list.length+olds.length===1?'':'s'} · ${fmtNum(list.reduce((a,p)=>a+libTot(p,'views'),0))} views across all platforms, reposts included</span>`:`<span class="tiny">Tick “Recipe” on any video (open its row, or in Edit) to add it here or take it out.</span>`}</div>
   ${list.length ? readySec : ''}
   ${groups}
   ${oldSec}
   ${groups || oldSec ? '' : `<div class="card empty">Nothing here yet. Posts you mark as Posted land here automatically, and you can add older videos with “+ Add old video” or “Import videos”.</div>`}`;
 }
 const openRows = new Set();
-function libRow(p){
+function libRow(p, rank){
   const f = funnelOf(p.funnelId), img = coverOf(p), ld = lastDate(p), op = openRows.has(p.id), tr = timesReposted(p);
   const pls = p.platforms || [];
   const tot = k => pls.reduce((a,pl)=>a+(p.stats?.[pl]?.[k]||0),0);
@@ -2340,16 +2371,16 @@ function libRow(p){
   const igp = p.igPosts || [];
   const igLine = igp.length ? `<span class="ig">· IG ${igp.length>1?igp.length+'× ':''}${fmtDate(igp[igp.length-1].d)}${igp.some(x=>x.c)?' <span class="chk-flag">check</span>':''}</span>` : '';
   const igTable = igp.length ? `<div><div class="tiny" style="margin-bottom:6px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)">On Instagram (@danieldavey)</div><div class="igp">${igp.map(x=>`<div class="igp-row"><span>${fmtDate(x.d)}</span><span><b>${fmtNum(x.v)}</b> views</span>${x.r!=null?`<span><b>${fmtNum(x.r)}</b> reach</span>`:''}${x.sv!=null?`<span><b>${fmtNum(x.sv)}</b> saves</span>`:''}${x.sh!=null?`<span><b>${fmtNum(x.sh)}</b> shares</span>`:''}${x.wt!=null?`<span>${x.wt.toFixed(1)}s avg watch</span>`:''}${x.c?`<span class="chk-flag" title="Best guess from the caption: check this is the same video">⚠ check match</span>`:''}<a href="${esc(x.u)}" target="_blank" rel="noopener" data-act="extLink">${x.u.includes('/p/')?'Open post':'Open reel'} ↗</a></div>`).join('')}</div></div>` : '';
-  const stats = has ? `<span><b>${fmtNum(tot('views'))}</b> views</span><span><b>${fmtNum(tot('comments'))}</b> comments</span><span><b>${fmtNum(tot('follows'))}</b> follows</span>` : `<span class="na">No stats yet</span>`;
+  const stats = has ? `<span><b>${fmtNum(libTot(p,'views'))}</b> views</span><span><b>${fmtNum(libTot(p,'likes'))}</b> likes</span><span><b>${fmtNum(libTot(p,'saves'))}</b> saves</span><span><b>${fmtNum(libTot(p,'shares'))}</b> shares</span>` : `<span class="na">No stats yet</span>`;
   const statRows = pls.filter(pl=>p.stats?.[pl]).map(pl => { const st = p.stats[pl]; return `<tr><td>${plat(pl).name}</td>${['views','comments','shares','saves','follows'].map(k=>`<td class="num">${plat(pl).metrics.includes(k)?(st[k]==null?'—':fmtNum(st[k])):'·'}</td>`).join('')}<td class="num">${st.avgWatch==null?'—':fmtWatch(st.avgWatch)}</td></tr>`; }).join('');
   return `<details class="lrow" data-row="${p.id}" style="--fc:${esc(f.color)}" ${op?'open':''}>
-    <summary><span class="lr-t">${esc(p.title)}</span>
+    <summary><span class="lr-t">${rank?`<span class="lr-rank">${rank}</span>`:''}${isRecipe(p)?'<span class="lr-rec" title="Recipe">🍳</span>':''}${esc(p.title)}</span>
       <span class="lr-m">${ld?esc(halfWeeks(ld)):'No date'}${tr?`<span class="rp">↻ ${tr}</span>`:''}${igLine}${pendingRepost(p)?` <span class="rp">📅 Reposting ${fmtDate(pendingRepost(p).date)}</span>`:repostReady(p)?` <span class="rdy">♻︎ Ready</span>`:''}</span>
       <span class="lr-s">${stats}</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="lr-b">
       <div class="lr-img">${img?`<img ${op?'data-img':'data-limg'}="${thumb(img)}" data-full="${img}" alt="Thumbnail for ${esc(p.title)}">`:`<div class="noimg">No thumbnail</div>`}</div>
       <div class="lr-d">
-        <div class="row" style="gap:6px">${fmtChip(p)}${fChip(p.funnelId,p.typeId)}${platChips(pls)}${p.recycle?`<span class="chip">♻︎ ${RECYCLE[p.recycle]}</span>`:''}</div>
+        <div class="row" style="gap:6px">${fmtChip(p)}${fChip(p.funnelId,p.typeId)}${platChips(pls)}${p.recycle?`<span class="chip">♻︎ ${RECYCLE[p.recycle]}</span>`:''}<label class="rec-tick"><input type="checkbox" data-chg="libRecipe" data-id="${p.id}" ${isRecipe(p)?'checked':''}> 🍳 Recipe</label></div>
         <dl class="lr-dl">
           <div><dt>First posted</dt><dd>${p.date?fmtDate(p.date):'—'}</dd></div>
           <div><dt>Last posted</dt><dd>${ld && ld!==p.date?fmtDate(ld):'Not reposted'}</dd></div>
@@ -3569,6 +3600,8 @@ document.addEventListener('click', async e => {
     case 'copyHook': { const h = t.dataset.h; try { await navigator.clipboard.writeText(h); toast('Hook copied'); } catch { toast(h); } break; }
     case 'postAgain': { e.stopPropagation(); const o = S.posts.find(x=>x.id===id); if (o) openPostEditor({repostOf: o.id, date:''}, {repostFrom: o.id}); break; }
     case 'repostToday': { e.stopPropagation(); const p = S.posts.find(x=>x.id===id); if (!p) break; const o = p.repostOf ? (S.posts.find(x=>x.id===p.repostOf)||p) : p; openPostEditor({repostOf: o.id, date: todayISO()}, {repostFrom: o.id}); break; } // 2026-12-01: opens a repost on today's calendar instead of only marking it
+    case 'lfRecipes': S.lf.cat = S.lf.cat==='recipe' ? 'all' : 'recipe'; S.lf.group = S.lf.cat==='recipe' ? 'none' : 'funnel'; if (S.lf.cat==='recipe' && ['new','old'].includes(S.lf.sort)) S.lf.sort = 'views'; renderView(); break;
+    case 'lfReset': Object.assign(S.lf, {cat:'all', from:'', to:'', sort:'new', group:'funnel'}); renderView(); break;
     case 'secAll': { const ds = $$('#view details.sec'); const top = ds.filter(d=>!d.classList.contains('sub')); const open = !top.some(d=>d.open);
       ds.forEach(d => { d.open = open; OPEN[d.dataset.sec] = open; }); try { localStorage.setItem('verus_sections', JSON.stringify(OPEN)); } catch {} syncAllLabel(); break; }
     case 'site': S.view = t.dataset.site==='review' ? lastReview : SITES[t.dataset.site].views[0][0]; setHash(S.view); closeModal(false,true); renderShell(); renderView(); window.scrollTo(0,0); break;
@@ -3781,7 +3814,12 @@ document.addEventListener('change', async e => {
       await store.update('ideas', x.id, {filmed:on, filmedAt: on ? ((x.filmDate && x.filmDate <= todayISO()) ? x.filmDate : todayISO()) : ''}); toast(on ? 'Marked as filmed' : 'Marked as not filmed'); break; }
     case 'lfFunnel': S.lf.funnel = t.value; renderView(); break;
     case 'lfRecycle': S.lf.recycle = t.value; renderView(); break;
-    case 'lfSort': S.lf.sort = t.value; renderView(); break;
+    case 'lfSort': S.lf.sort = t.value; if (!['new','old'].includes(t.value)) S.lf.group = 'none'; renderView(); break;
+    case 'lfCat': S.lf.cat = t.value; if (t.value!=='all') S.lf.group = 'none'; renderView(); break;
+    case 'lfGroup': S.lf.group = t.value; renderView(); break;
+    case 'lfFrom': S.lf.from = t.value; renderView(); break;
+    case 'lfTo': S.lf.to = t.value; renderView(); break;
+    case 'libRecipe': { const on = t.checked; await store.update('posts', t.dataset.id, {recipe: on}); toast(on ? 'Marked as a recipe' : 'Taken out of recipes'); break; }
     case 'lfFormat': S.lf.format = t.value; renderView(); break;
     case 'lfReady': S.lf.ready = t.checked; renderView(); break;
     case 'rvPlatform': S.rv.platform = t.value; renderView(); break;
