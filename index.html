@@ -2325,7 +2325,7 @@ function viewLibrary(){
   const ready = list.filter(repostReady).sort((a,b)=>lastDate(a).localeCompare(lastDate(b)));
   const readyCount = ready.length;
   const readySec = sec('lib-ready', `<span class="fdot" style="background:var(--warn);color:var(--warn)"></span><h3>Ready to repost</h3><span class="cnt warn">${readyCount}</span>`,
-    readyCount ? `<p class="tiny" style="margin:0 0 10px">Last posted ${S.settings.repostWeeks}+ weeks ago, longest first. Change the number of weeks in Settings.</p><div class="lrows">${ready.map(libRow).join('')}</div>`
+    readyCount ? `<p class="tiny" style="margin:0 0 10px">Last posted ${S.settings.repostWeeks}+ weeks ago, longest first. Change the number of weeks in Settings.</p><div class="lrows">${ready.map(p=>libRow(p)).join('')}</div>`
       : `<div class="tiny">Nothing is due yet. Videos show up here once they were last posted ${S.settings.repostWeeks}+ weeks ago.</div>`, {cls:'fsec', style:'--fc:var(--warn)', def:true});
   const funnels = [...S.settings.funnels];
   if (list.some(p=>!S.settings.funnels.some(f=>f.id===p.funnelId))) funnels.push({id:'__none', name:'Unassigned', color:'#7d8a87'});
@@ -2334,11 +2334,11 @@ function viewLibrary(){
     const items = list.filter(p => f.id==='__none' ? !S.settings.funnels.some(x=>x.id===p.funnelId) : p.funnelId===f.id);
     if (!items.length) return '';
     return sec(`lib-${f.id}`, `<span class="fdot" style="background:${esc(f.color)}"></span><h3>${esc(f.name)}</h3><span class="cnt">${items.length}</span>`,
-      `<div class="lrows">${items.map(libRow).join('')}</div>`, {style:`--fc:${esc(f.color)}`, cls:'fsec'});
+      `<div class="lrows">${items.map(p=>libRow(p)).join('')}</div>`, {style:`--fc:${esc(f.color)}`, cls:'fsec'});
   }).join('');
   const ig = window.IG_SYNC;
   const oldSec = olds.length ? sec('lib-igold', `<span class="fdot" style="background:var(--ink3);color:var(--ink3)"></span><h3>Older than 6 months / not found on Instagram</h3><span class="cnt">${olds.length}</span>`,
-    `<p class="tiny" style="margin:0 0 10px">No post of these on @danieldavey's Instagram since ${ig?fmtDate(ig.since):'May 2026'}. Either they went out before that or they were never posted as a reel. Checked ${ig?fmtDate(ig.scraped):''}.</p><div class="lrows">${olds.map(libRow).join('')}</div>`, {cls:'fsec igold', style:'--fc:var(--ink3)', def:false}) : '';
+    `<p class="tiny" style="margin:0 0 10px">No post of these on @danieldavey's Instagram since ${ig?fmtDate(ig.since):'May 2026'}. Either they went out before that or they were never posted as a reel. Checked ${ig?fmtDate(ig.scraped):''}.</p><div class="lrows">${olds.map(p=>libRow(p)).join('')}</div>`, {cls:'fsec igold', style:'--fc:var(--ink3)', def:false}) : '';
   return `
   <div class="vhead"><h2>Library</h2><span class="muted">${list.length+olds.length} video${list.length+olds.length===1?'':'s'}${readyCount?` · <b style="color:var(--warn)">${readyCount}</b> ready to repost`:''}</span>
     ${allToggle()}
