@@ -215,6 +215,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .rec-tick{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px dashed var(--line,#2a3a3c);cursor:pointer}
 .rec-tick input{width:auto;margin:0}
 .rec-line{margin-bottom:12px}
+.fl-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px}
 .filters label.chk{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;flex:0 0 auto;min-width:0;color:var(--ink2)}
 /* ---------- weekly / plan / reflections ---------- */
 .wk-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
@@ -1912,7 +1913,8 @@ function viewIdeas(){
   const base = pre.filter(i => byWho(i, who) && (showScheduled || i.status!=='scheduled') && (!series || i.series===series) &&
     (!ql || [i.title,i.description,i.series,i.research,i.notes,i.facts,i.locations,i.hook].join(' ').toLowerCase().includes(ql)));
   const ff = S.idf.film || 'all';
-  const list = base.filter(i => (rv==='all' || revOf(i)===rv) && filmOk(i, ff));
+  const list = base.filter(i => (rv==='all' || revOf(i)===rv) && filmOk(i, ff) && !i.filmList); // FILMLIST 2026-12-21
+  const onFilmList = base.filter(i => i.filmList && !i.filmed).length;
   const funnels = [...S.settings.funnels];
   const orphan = list.filter(i=>!S.settings.funnels.some(f=>f.id===i.funnelId));
   if (orphan.length) funnels.push({id:'__none', name:'Unassigned', color:'#7d8a87', types:[]});
@@ -1937,6 +1939,7 @@ function viewIdeas(){
     <select data-chg="idfFilm" aria-label="Filming">${FILM_F.map(([k,l])=>`<option value="${k}" ${k===ff?'selected':''}>${l}</option>`).join('')}</select>
     <label class="chk"><input type="checkbox" data-chg="idfSched" ${showScheduled?'checked':''}> Show scheduled</label>
   </div>
+  ${onFilmList?`<div class="fl-note">🎥 <b>${onFilmList}</b> idea${onFilmList===1?' is':'s are'} on the filming list, so they're not shown here. <button class="btn sm" data-act="nav" data-v="filming">Open Filming days →</button></div>`:''}
   <div class="ideas-cols" style="--cols:${Math.min(funnels.length,4)}">${cols}</div>`;
 }
 const OPEN_IDEAS = new Set();
@@ -1949,7 +1952,7 @@ function ideaBody(i){
       <label class="chk-line"><input type="checkbox" data-chg="ideaFilmed" data-id="${i.id}" ${i.filmed?'checked':''}> 🎬 Filmed</label>
     </div>
     ${ibBlock('Hook', i.hook)}${ibBlock('How to film it / notes', i.notes)}${ibBlock('People, props & kit', i.people)}${ibBlock('Locations', i.locations)}${ibBlock('Facts & numbers', i.facts)}${ibBlock('Research', i.research)}
-    <div class="idrop-act"><button type="button" class="btn sm" data-act="openIdea" data-id="${i.id}">✎ Edit idea</button><button type="button" class="btn sm ghost" data-act="toggleFav" data-coll="ideas" data-id="${i.id}">${isFav(i)?'★ In my favourites':'☆ Add to my favourites'}</button></div>
+    <div class="idrop-act"><button type="button" class="btn sm" data-act="openIdea" data-id="${i.id}">✎ Edit idea</button><button type="button" class="btn sm ghost" data-act="toggleFav" data-coll="ideas" data-id="${i.id}">${isFav(i)?'★ In my favourites':'☆ Add to my favourites'}</button><button type="button" class="btn sm ${i.filmList?'':'primary'}" data-act="filmList" data-id="${i.id}" data-on="${i.filmList?'0':'1'}">${i.filmList?'↩ Move back to Ideas':'🎥 Move to filming ideas'}</button></div>
   </div>`;
 }
 function ideaCard(i){
@@ -1957,7 +1960,7 @@ function ideaCard(i){
   return `<details class="idrop" data-idea="${i.id}" ${OPEN_IDEAS.has(i.id)?'open':''}><summary class="icard rvc-${revOf(i)} ${i.status==='scheduled'?'done':''} ${i.filmed?'filmed':''}">
     <div class="ib"><div class="it-row"><div class="it">${esc(i.title)}</div>${favBtn(i)}</div>${i.description?`<div class="id">${esc(i.description)}</div>`:''}
     ${revOf(i)==='refine'&&i.refineNote?`<div class="rnote">✎ ${esc(i.refineNote)}</div>`:''}
-    <div class="im">${reviewBadge(i)}${filmChips(i)}${favsOf(i).length?`<span class="chip favs" title="Favourited by ${esc(favsOf(i).join(', '))}">★ ${esc(favsOf(i).join(', '))}</span>`:''}${hasNotes(i)?`<span class="chip">📝 Notes</span>`:''}${i.series?`<span class="chip">📺 ${esc(i.series)}</span>`:''}${i.status==='scheduled'?`<span class="chip">📅 Scheduled</span>`:''}${(S.comments.filter(c=>c.parentId===i.id).length)?`<span class="chip">💬 ${S.comments.filter(c=>c.parentId===i.id).length}</span>`:''}<span class="tiny">${esc(i.createdBy||'')}</span>${quickReview(i,'ideas')}</div></div>
+    <div class="im">${reviewBadge(i)}${i.filmList&&!i.filmed?'<span class="chip film">🎥 Filming list</span>':''}${filmChips(i)}${favsOf(i).length?`<span class="chip favs" title="Favourited by ${esc(favsOf(i).join(', '))}">★ ${esc(favsOf(i).join(', '))}</span>`:''}${hasNotes(i)?`<span class="chip">📝 Notes</span>`:''}${i.series?`<span class="chip">📺 ${esc(i.series)}</span>`:''}${i.status==='scheduled'?`<span class="chip">📅 Scheduled</span>`:''}${(S.comments.filter(c=>c.parentId===i.id).length)?`<span class="chip">💬 ${S.comments.filter(c=>c.parentId===i.id).length}</span>`:''}<span class="tiny">${esc(i.createdBy||'')}</span>${quickReview(i,'ideas')}</div></div>
     ${img?`<img data-img="${thumb(img)}" alt="">`:''}<span class="ichev" aria-hidden="true"></span>
   </summary>${ideaBody(i)}</details>`;
 }
@@ -1973,11 +1976,13 @@ function viewFilming(){
   const dated = S.ideas.filter(i=>i.filmDate);
   const days = [...new Set(dated.map(i=>i.filmDate))];
   const up = days.filter(d=>d>=t).sort(), past = days.filter(d=>d<t).sort().reverse();
-  const ready = S.ideas.filter(i=>!i.filmDate && !i.filmed && favsOf(i).length && revOf(i)!=='denied').sort(favSort);
+  const ready = S.ideas.filter(i=>!i.filmDate && !i.filmed && !i.filmList && favsOf(i).length && revOf(i)!=='denied').sort(favSort);
+  const flist = S.ideas.filter(i=>i.filmList && !i.filmDate && !i.filmed).sort((a,b)=>(a.flOrder??999)-(b.flOrder??999) || (b.createdAt||0)-(a.createdAt||0));
   const upBody = up.length ? up.map(d=>filmDaySec(d, dated.filter(i=>i.filmDate===d))).join('') : `<div class="empty">No filming days planned yet. Pick a date above, or set a filming day inside any idea.</div>`;
   return `
   <div class="vhead"><h2>Filming days</h2>${allToggle()}
     <div class="fm-plan"><input type="date" id="fm-date" value="${t}" aria-label="Filming date"><button class="btn primary" data-act="fmPlan">🎥 Plan a filming day</button></div></div>
+  ${sec('film-list', `<h3>🎥 Filming ideas</h3><span class="cnt">${flist.length}</span>`, flist.length ? `<p class="tiny" style="margin:0 0 10px">Ready to film, no date yet. Open one to read the full brief, give it a filming day, or move it back to Ideas.</p><div class="fm-grid">${flist.map(ideaCard).join('')}</div>` : `<div class="empty">Nothing on the filming list. Use “🎥 Move to filming ideas” on any idea.</div>`)}
   ${sec('film-up', `<h3>Coming up</h3><span class="cnt">${up.length} day${up.length===1?'':'s'} · ${dated.filter(i=>i.filmDate>=t).length} ideas</span>`, upBody)}
   ${sec('film-ready', `<h3>★ Favourites without a filming day</h3><span class="cnt">${ready.length}</span>`, ready.length ? `<p class="tiny" style="margin:0 0 10px">Open an idea and pick a filming day, or use 🎥＋ on a day above.</p><div class="fm-grid">${ready.map(ideaCard).join('')}</div>` : `<div class="empty">Every favourite has a filming day (or is filmed).</div>`)}
   ${sec('film-past', `<h3>Past filming days</h3><span class="cnt">${past.length}</span>`, past.length ? past.map(d=>filmDaySec(d, dated.filter(i=>i.filmDate===d), false)).join('') : `<div class="empty">Nothing yet.</div>`, {def:false})}`;
@@ -2015,7 +2020,7 @@ function openIdeaEditor(idea={}){
     <div class="field"><label class="f" for="ie-title">Rough title</label><input id="ie-title" value="${esc(d.title)}"></div>
     ${reviewPicker(revOf(d), d.refineNote)}
     <div class="grid2">
-      <div class="field"><label class="f" for="ie-filmdate">Filming day</label><input type="date" id="ie-filmdate" value="${esc(d.filmDate||'')}"><div class="tiny" style="margin-top:4px">If you decide to film it on a set day. It shows on the calendar.</div></div>
+      <div class="field"><label class="f" for="ie-filmdate">Filming day</label><input type="date" id="ie-filmdate" value="${esc(d.filmDate||'')}"><div class="tiny" style="margin-top:4px">If you decide to film it on a set day. It shows on the calendar.</div><label class="chk-line" style="margin-top:8px"><input type="checkbox" id="ie-filmlist" ${d.filmList?'checked':''}> 🎥 On the filming ideas list (off = back in Ideas)</label></div>
       <div class="field"><label class="f">Filmed</label><label class="chk-line" style="min-height:40px"><input type="checkbox" id="ie-filmed" ${d.filmed?'checked':''}> Filmed${d.filmed&&d.filmedAt?` (${fmtDay(d.filmedAt)})`:''}</label></div>
     </div>
     <div class="field"><label class="chk-line"><input type="checkbox" id="ie-fav" ${isFav(d)?'checked':''}> ★ In my favourites${S.me?.name?` (${esc(S.me.name)})`:''}</label>${favsOf(d).filter(n=>n!==S.me?.name).length?`<div class="tiny" style="margin-top:4px">Also favourited by ${esc(favsOf(d).filter(n=>n!==S.me?.name).join(', '))}</div>`:''}</div>
@@ -2059,6 +2064,7 @@ function openIdeaEditor(idea={}){
   const op = $('[data-openpost]',m); if (op) op.onclick = e => { e.preventDefault(); closeModal(true); openPostEditor(linked); };
   const collect = () => { d.title=$('#ie-title',m).value.trim(); d.description=$('#ie-desc',m).value.trim(); d.funnelId=$('#ie-funnel',m).value; d.typeId=$('#ie-type',m).value; d.series=$('#ie-series',m).value.trim(); d.research=$('#ie-research',m).value.trim();
     d.review = readReview(m); d.refineNote = d.review==='refine' ? $('#rv-note',m).value.trim() : (d.refineNote||''); Object.assign(d, readNotes(m,'ie'));
+    if ($('#ie-filmlist',m)) d.filmList = $('#ie-filmlist',m).checked;
     d.filmDate = $('#ie-filmdate',m).value || ''; const wasFilmed = !!d.filmed; d.filmed = $('#ie-filmed',m).checked;
     if (d.filmed && !wasFilmed) d.filmedAt = (d.filmDate && d.filmDate <= todayISO()) ? d.filmDate : todayISO(); if (!d.filmed) d.filmedAt = '';
     const me = S.me?.name; if (me) { const f = new Set(favsOf(d)); if ($('#ie-fav',m).checked) f.add(me); else f.delete(me); d.favs = [...f]; } };
@@ -3645,6 +3651,7 @@ document.addEventListener('click', async e => {
     case 'newIdea': openIdeaEditor({funnelId: t.dataset.f || S.settings.funnels[0]?.id}); break;
     case 'openIdea': { const i = S.ideas.find(x=>x.id===id); if (i) openIdeaEditor(i); break; }
     case 'planFilm': openFilmPicker(t.dataset.date); break;
+    case 'filmList': { e.stopPropagation(); const on = t.dataset.on==='1'; await store.update('ideas', id, {filmList: on}); toast(on ? 'Moved to Filming ideas' : 'Moved back to Ideas'); break; }
     case 'fmPlan': { const v = $('#fm-date')?.value; if (!v) { toast('Pick a date first','err'); break; } openFilmPicker(v); break; }
     case 'toggleFav': { e.stopPropagation(); const coll = t.dataset.coll || 'ideas'; const x = S[coll].find(z=>z.id===id); const me = S.me?.name; if (!x || !me) break;
       const f = new Set(favsOf(x)); const on = !f.has(me); if (on) f.add(me); else f.delete(me); await store.update(coll, id, {favs:[...f]}); toast(on ? 'Added to your favourites' : 'Removed from your favourites'); break; }
